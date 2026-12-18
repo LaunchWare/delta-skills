@@ -34,7 +34,7 @@ Read `docs/architecture/overview.md`, the `accepted` decisions in the area, the 
 
 Before breaking the work down, list the decisions every story will rely on and that are unlikely to change while it is built: route paths, schema shapes, model names, contracts with other systems, where new code lives. Settle each one with the user, one question at a time, with your recommendation and the alternatives you weighed.
 
-Each decision a future reader would need to know, and that no `accepted` record already makes, becomes a record ([REFERENCE.md](REFERENCE.md#decision-records)). A detail only this change cares about stays a line in `design.md`.
+Only a consequential decision becomes a record ([REFERENCE.md](REFERENCE.md#decision-records)): one that constrains later changes, is costly to reverse, or rules out an approach someone will propose again, and that no `accepted` record already makes. Everything else, including product choices the spec changes already state, stays a line in `design.md`. When unsure, make it a line.
 
 ### Decide whether there is a Target Design
 

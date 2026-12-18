@@ -26,7 +26,7 @@ Cut each user story as a thin vertical slice (a tracer bullet). The term is guid
 - **It cuts through every layer** the change touches (schema, server, interface, tests, docs), not one layer at a time. A story that only adds a table or only adds a screen is horizontal; fold it into the story that first uses it, or, if it must land first, make it a chore and say which story needs it.
 - **It is demoable or verifiable on its own,** once merged, with no later story.
 - **It ships as one PR**, which also applies the spec-change entries it ships and updates `docs/architecture/` if it changes the structure.
-- **Many thin stories beat a few thick ones.** The first is the thinnest path that proves the design end to end; later stories add the edge cases, errors and polish.
+- **At most about three days of one person's work.** A story bigger than that is broken down; a story much smaller than a day is usually part of another. The first is the thinnest path that proves the design end to end; later stories add the edge cases, errors and polish.
 - **No file or function names** that later stories are likely to change. Do name durable things: route paths, schema shapes, model names.
 
 Write each story as the design template shows for its type:
