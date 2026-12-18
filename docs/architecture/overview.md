@@ -26,6 +26,6 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 - Skills follow the ai-skills design principles: harness-agnostic, no harness-specific paths or invocation syntax, `name` and `description` frontmatter only, and dependencies declared in a `## Prerequisites` section.
 - A template changes in the same PR as the part of `STANDARD.md` that defines its format.
 - A skill's bundled templates are identical to `templates/` (`scripts/sync-skill-templates.sh --check`).
-- `STANDARD.md`, `templates/` and `skills/` are open and name no proprietary product.
+- `STANDARD.md`, `templates/` and `skills/` are open, under the [MIT license](../decisions/20261218-open-source-under-mit.md), and name no proprietary product.
 - Every markdown file outside `docs/archive/` passes `pnpm check`: formatted by Prettier with one paragraph per line, and clean under markdownlint ([decision](../decisions/20261218-prettier-and-markdownlint-one-paragraph-per-line.md)).
 - `STANDARD.md` carries a semantic version, by the rules in its introduction. A change to a format bumps the version in the same PR, and a repository's `AGENTS.md` names it.
