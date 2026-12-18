@@ -1,4 +1,4 @@
-# 0003. Docs Update in Each PR, Enforced as a Lint
+# Docs Update in Each PR, Enforced as a Lint
 
 | Status | accepted |
 | :-- | :-- |

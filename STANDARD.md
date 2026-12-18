@@ -1,6 +1,6 @@
 # The Delta Documentation Standard
 
-Version 0.1.0 (draft, 2026-12-18)
+Version 0.2.0 (draft, 2026-12-18)
 
 A convention for keeping a repository's documentation true as the software changes. It is
 plain markdown in the repository, needs no tool to adopt, and works on existing codebases.
@@ -69,7 +69,7 @@ docs/
   architecture/
     overview.md                 current structure: components, domain model, contracts
   decisions/
-    NNNN-<title>.md             architecture decision records
+    YYYYMMDD-<title>.md         architecture decision records
   changes/
     <id>/
       prd.md
@@ -117,8 +117,12 @@ several files in `docs/architecture/` and keep `overview.md` as the entry point.
 
 ### 4.4 Decisions
 
-`docs/decisions/NNNN-<title>.md`, numbered from 0001, using `templates/decision.md`.
+`docs/decisions/YYYYMMDD-<title>.md`, using `templates/decision.md`.
 
+- **The file name** is the date the record is written, then a slug of its title. Dates, not
+  sequence numbers, so that records written on different branches never collide. A record
+  is referred to by its full file name stem, for example `20261218-polling-not-webhooks`.
+  The Date row inside the record is when the decision was made, which can be earlier.
 - **Status** is one of `proposed`, `accepted` or `superseded`.
   - `accepted` decisions are binding.
   - `proposed` decisions are context, not rules.

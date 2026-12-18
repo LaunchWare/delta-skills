@@ -1,4 +1,4 @@
-# 0005. No Coverage Globs on Capability Specs
+# No Coverage Globs on Capability Specs
 
 | Status | accepted |
 | :-- | :-- |

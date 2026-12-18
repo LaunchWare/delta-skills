@@ -1,4 +1,4 @@
-# 0004. A Plain-Markdown Convention, Not the OpenSpec CLI
+# A Plain-Markdown Convention, Not the OpenSpec CLI
 
 | Status | accepted |
 | :-- | :-- |

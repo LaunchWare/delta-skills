@@ -1,4 +1,4 @@
-# 0007. Skills Named delta-<stage>, Order Documented Rather Than Numbered
+# Skills Named delta-<stage>, Order Documented Rather Than Numbered
 
 | Status | accepted |
 | :-- | :-- |

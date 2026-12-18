@@ -28,11 +28,11 @@ follow it by hand, with agent skills, or through delta-v, which runs the skills 
 
 - A CLI or framework that a repository must install to follow the standard.
 - A mechanism for overriding skills. Customization happens in delta-v's per-verb prompts
-  ([0006](../decisions/0006-per-verb-prompts-not-skill-overrides.md)).
+  ([decision](../decisions/20261218-per-verb-prompts-not-skill-overrides.md)).
 - Declaring which code each spec covers
-  ([0005](../decisions/0005-no-coverage-globs-on-specs.md)).
+  ([decision](../decisions/20261218-no-coverage-globs-on-specs.md)).
 - Writing documentation content into issue trackers
-  ([0002](../decisions/0002-repository-is-the-source-of-truth.md)).
+  ([decision](../decisions/20261218-repository-is-the-source-of-truth.md)).
 
 ## Glossary
 

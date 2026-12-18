@@ -1,4 +1,4 @@
-# 0008. Spec Changes Live in spec-changes.md
+# Spec Changes Live in spec-changes.md
 
 | Status | accepted |
 | :-- | :-- |

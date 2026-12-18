@@ -7,12 +7,12 @@
 - **Skill layout:** `skills/delta-<stage>/SKILL.md`, with bundled references and scripts
   beside it. Directory name and skill name are the same.
 - **Skill descriptions** state the skill's position in the lifecycle and which skill comes
-  before and after it ([0007](../../decisions/0007-skills-named-by-lifecycle-stage.md)).
+  before and after it ([skills named by lifecycle stage](../../decisions/20261218-skills-named-by-lifecycle-stage.md)).
 - **Templates** are read from this repository's `templates/` when available, and each skill
   bundles a copy as a fallback so it works when installed alone.
 - **Deterministic steps** (the lint, applying spec changes) are scripts in `scripts/`, called
   by the skills and later by delta-v
-  ([0004](../../decisions/0004-plain-markdown-not-the-openspec-cli.md)).
+  ([plain markdown, not the OpenSpec CLI](../../decisions/20261218-plain-markdown-not-the-openspec-cli.md)).
 - **Installation** uses the same `skills` CLI setup as `~/work/ai-skills`. The migrated skills
   are removed from ai-skills once their delta-* replacements are installed.
 

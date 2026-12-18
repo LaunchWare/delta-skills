@@ -1,4 +1,4 @@
-# 0001. Separate Living Documentation from Changes
+# Separate Living Documentation from Changes
 
 | Status | accepted |
 | :-- | :-- |

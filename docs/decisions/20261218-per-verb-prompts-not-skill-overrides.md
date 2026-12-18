@@ -1,4 +1,4 @@
-# 0006. delta-v Customizes Per-Verb Prompts; No Skill-Override Layer
+# delta-v Customizes Per-Verb Prompts; No Skill-Override Layer
 
 | Status | accepted |
 | :-- | :-- |

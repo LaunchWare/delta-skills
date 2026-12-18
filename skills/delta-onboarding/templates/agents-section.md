@@ -1,6 +1,6 @@
 ## Documentation
 
-This repository follows the Delta Documentation Standard (version 0.1).
+This repository follows the Delta Documentation Standard (version 0.2).
 
 - **Read first:** `docs/product/overview.md` and `docs/architecture/overview.md`. Capability
   specs are in `docs/product/capabilities/`. These describe the system as it is now.

@@ -71,9 +71,10 @@ In this order, so each step can link to the one before:
 1. **Archive** each source document with `git mv`, unchanged, to
    `docs/changes/archive/<YYYY-MM-DD>-<slug>/<original filename>`, dated by its last commit.
    Commit the move on its own, so the history shows a rename and not a rewrite.
-2. **Decisions:** `docs/decisions/NNNN-<title>.md` from `templates/decision.md`, status
-   `accepted`, `Change` set to `none (recorded at onboarding from <archived path>)`. Keep
-   the rejected alternatives.
+2. **Decisions:** `docs/decisions/YYYYMMDD-<title>.md` from `templates/decision.md`, status
+   `accepted`, `Change` set to `none (recorded at onboarding from <archived path>)`. The
+   file name carries today's date; the Date row carries when the decision was made, from
+   `git log` of the passage that states it. Keep the rejected alternatives.
 3. **Product overview**, then **capability specs** for behavior that exists today.
 4. **Architecture overview:** current structure only.
 5. **Open change**, if there is planned work: `docs/changes/<id>/prd.md`, `design.md` and

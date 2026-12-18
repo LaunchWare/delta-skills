@@ -1,4 +1,4 @@
-# 0002. The Repository Is the Source of Truth
+# The Repository Is the Source of Truth
 
 | Status | accepted |
 | :-- | :-- |

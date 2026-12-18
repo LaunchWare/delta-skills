@@ -66,12 +66,12 @@ Write it as one markdown file, in this shape:
 | Source section | Destination | Notes |
 |---|---|---|
 | §1 Scope (intro) | changes/v1/prd.md: Goals | |
-| §2 "Execution" | decisions/0001-... (accepted) | alternatives: ... |
+| §2 "Execution" | decisions/YYYYMMDD-<title> (accepted) | alternatives: ... |
 
 ## New files
 
 - `docs/product/overview.md`: <one line>
-- `docs/decisions/0001-<title>.md`: <decision in one line>
+- `docs/decisions/YYYYMMDD-<title>.md`: <decision in one line>
 - ...
 
 ## Edits to existing files
