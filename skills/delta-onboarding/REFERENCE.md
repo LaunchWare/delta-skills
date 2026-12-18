@@ -7,7 +7,7 @@ Ask these in order. The first "yes" decides.
 | # | Question | Destination |
 |---|---|---|
 | 1 | Is it a choice between alternatives that is settled, with or without the alternatives written down? ("We use X", "X, not Y", stack choices, "chosen over") | Decision record, `accepted`. One record per decision, not per section |
-| 2 | Is it a constraint on shape or scope that the team commits to, but that is not a behavior? ("the worker may not depend on verbs", "no plugin registry") | Decision record if it rules something out; an invariant in the architecture overview if the code or a lint enforces it today |
+| 2 | Is it a constraint on shape or scope that the team commits to, but that is not a behavior? ("the UI may not import the database layer", "no plugin registry") | Decision record if it rules something out; an invariant in the architecture overview if the code or a lint enforces it today |
 | 3 | Is it something deliberately not done, now or in this version? | Non-goals in `docs/product/overview.md`. Boundaries kept for a later version belong here too |
 | 4 | Does it describe behavior a user or another system can rely on, **and does the code on the default branch do it today**? | Capability spec requirement |
 | 5 | Does it describe behavior that is planned but not built (or only partly built)? | ADDED requirement in the open change's `spec-changes.md` |

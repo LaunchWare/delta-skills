@@ -4,7 +4,7 @@ Version 0.2.0 (draft, 2026-12-18)
 
 A convention for keeping a repository's documentation true as the software changes. It is
 plain markdown in the repository, needs no tool to adopt, and works on existing codebases.
-The `delta-*` skills in this repository carry it out, and delta-v runs them by default.
+The `delta-*` skills in this repository carry it out.
 
 The words SHALL, SHALL NOT and SHOULD in this document are used as in RFC 2119.
 
@@ -142,7 +142,7 @@ decisions and the change archive.
 
 ### 5.1 Identity
 
-A change's id is a short slug, for example `plan-verb`. A tracker id, if there is one, is
+A change's id is a short slug, for example `saved-searches`. A tracker id, if there is one, is
 recorded inside `prd.md`, not in the folder name. When archived, the folder moves to
 `docs/archive/YYYYMMDD-<id>/`, dated on the day it closes. The archive sits beside
 `docs/changes/`, not inside it, so a change folder keeps its depth when it moves and its
@@ -222,7 +222,7 @@ Docs are updated in each PR by intent. When intent fails, three tiers catch it:
 |---|---|---|---|
 | 1 | Structural checks: `spec-changes.md` entries refer to requirements that exist (or are ADDED); decision status is valid and superseded records name their replacement; internal links and referenced paths resolve | A script in CI, no model | Blocks the merge |
 | 1 | A PR changes source files and nothing under `docs/` | Same script | Warning. A line "No behavior change" in the PR description clears it |
-| 2 | Did behavior change in a way the docs no longer describe? The model reads the diff and the docs index, then the specs it judges relevant | `delta-review` (delta-v's `review` verb) | Advisory finding, screened by a person before it is posted |
+| 2 | Did behavior change in a way the docs no longer describe? The model reads the diff and the docs index, then the specs it judges relevant | `delta-review` | Advisory finding, screened by a person before it is posted |
 | 3 | Specs and architecture compared against the whole codebase | `delta-audit`, periodically | Findings, triaged into changes or fixes |
 
 A repository that is still adopting the standard runs Tier 1 as warnings only, and turns on
@@ -245,10 +245,3 @@ it makes untrue. It links to the docs rather than repeating them.
 - Work that is planned but not built becomes an open change folder.
 - Old documents are moved as-is to `docs/archive/YYYYMMDD-<name>/<original file name>`,
   dated by their last commit, so nothing is lost and nothing stale is left looking current.
-
-## 10. Relationship to delta-v
-
-Each delta-v verb has a default prompt that runs these skills: `plan` runs steps 2 and 3,
-`review` runs step 5, and `archive` runs step 6. A repository can supply its own prompt for a
-verb, with or without the skills. This standard does not depend on delta-v. A repository can
-follow it with the skills alone, or by hand.
