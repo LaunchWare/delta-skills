@@ -72,3 +72,17 @@ A PR that changes no behavior says "No behavior change" in its description inste
 Run every gate on the whole branch. Push it and open the PR with a description from `templates/pull-request.md`: what and why, the reading guide (one line per commit, saying what the reviewer learns from it), the proof, and the review focus. Keep it short; it is read before the diff, and the commits carry the detail.
 
 When CI finishes, read its result. If it produced screenshots, e2e recordings or traces, add their links to the Proof section; put a screenshot inline only where it shows the story's user-facing outcome. A CI failure is fixed with a new commit.
+
+### Address review findings
+
+When the user brings findings on an open PR, from an agent review or a person's, take each one they chose to act on:
+
+- **Fix:** a new commit on the branch, with its tests and doc lines like any other. Never rewrite or force-push commits a reviewer has read, so they reread only what changed. Add the new commit to the description's reading guide.
+- **Accept as a risk:** one line in the description's Review focus, saying what the finding is and why it stays.
+- **Dismiss:** nothing to record.
+
+Run the gates again and push.
+
+### Finish
+
+Report the PR, the criteria it ticked and any left open, and anything the build changed from the plan. The next stage in the lifecycle is `delta-agent-review`; name it, and do not run it.

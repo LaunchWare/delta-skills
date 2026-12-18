@@ -4,7 +4,7 @@ A documentation standard and the agent skills that carry it out, so a repository
 
 - **[STANDARD.md](STANDARD.md)** is the standard. Start with its first section, The lifecycle.
 - **[templates/](templates/)** holds a template for each document the standard defines.
-- **[skills/](skills/)** holds the `delta-*` skills. `delta-onboarding`, `delta-requirements` and `delta-design` are done; the rest are being built in the open change [first-skills](docs/changes/first-skills/prd.md).
+- **[skills/](skills/)** holds the `delta-*` skills. `delta-onboarding`, `delta-requirements`, `delta-design` and `delta-implementation` are done; the rest are being built in the open change [first-skills](docs/changes/first-skills/prd.md).
 
 ## The idea in one paragraph
 
@@ -32,7 +32,7 @@ delta-v is LaunchWare's proprietary software factory. Its verbs run these skills
 
 The same as [ai-skills](https://github.com/dpickett/ai-skills):
 
-- **Harness-agnostic:** no harness-specific paths or invocation syntax. A skill hands off to another by naming it.
+- **Harness-agnostic:** no harness-specific paths or invocation syntax. A skill ends by naming the next skill in the lifecycle, and never runs it: each stage stays separate, so it can run in its own process.
 - **Frontmatter is `name` and `description` only.** The description states the skill's place in the lifecycle.
 - **Installable dependencies are declared** in a `## Prerequisites` section, split into required and optional, and each optional one names its fallback.
 - **Templates are bundled.** A skill that writes a document keeps a copy of its template, so it works when installed alone. `scripts/sync-skill-templates.sh` keeps the copies in step with `templates/`.

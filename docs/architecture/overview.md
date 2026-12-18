@@ -16,7 +16,7 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 | --- | --- |
 | `STANDARD.md` | The standard itself, versioned. The source of every rule the skills and templates follow |
 | `templates/` | One template per document type |
-| `skills/` | The `delta-*` skills, one directory each, with a `SKILL.md`. Each bundles copies of the templates it uses in its own `templates/`. Built so far: `delta-onboarding`, `delta-requirements` and `delta-design`; the rest arrive with the open change [first-skills](../changes/first-skills/prd.md) |
+| `skills/` | The `delta-*` skills, one directory each, with a `SKILL.md`. Each bundles copies of the templates it uses in its own `templates/`. Built so far: `delta-onboarding`, `delta-requirements`, `delta-design` and `delta-implementation`; the rest arrive with the open change [first-skills](../changes/first-skills/prd.md) |
 | `scripts/` | Deterministic helpers shared by the skills and the tools that run them. `sync-skill-templates.sh` refreshes each skill's bundled templates from `templates/`, and with `--check` fails when one is out of date |
 | `docs/` | This repository's own documentation, following the standard |
 | `package.json`, `.prettierrc.json`, `.markdownlint.jsonc`, `.markdownlint-cli2.jsonc` | Formatting and linting for every markdown file outside `docs/archive/`. `pnpm check` runs Prettier, markdownlint and the template sync check, and `.github/workflows/check.yml` runs it on every PR. `templates/.markdownlint.jsonc` allows placeholders and fragments in templates and is bundled with them |
@@ -24,6 +24,7 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 ## Invariants
 
 - Skills follow the ai-skills design principles: harness-agnostic, no harness-specific paths or invocation syntax, `name` and `description` frontmatter only, and dependencies declared in a `## Prerequisites` section.
+- A skill names the next skill in the lifecycle and never runs it, so each stage can run in its own process.
 - A template changes in the same PR as the part of `STANDARD.md` that defines its format.
 - A skill's bundled templates are identical to `templates/` (`scripts/sync-skill-templates.sh --check`).
 - `STANDARD.md`, `templates/` and `skills/` are open, under the [MIT license](../decisions/20261218-open-source-under-mit.md), and name no proprietary product.
