@@ -2,6 +2,7 @@
   "name": "delta-skills",
   "private": true,
   "description": "The Delta Documentation Standard, its templates and the delta-* skills",
+  "license": "MIT",
   "scripts": {
     "format": "prettier --write . && markdownlint-cli2 --fix",
     "check": "prettier --check . && markdownlint-cli2 && scripts/sync-skill-templates.sh --check"

@@ -37,3 +37,7 @@ The same as [ai-skills](https://github.com/dpickett/ai-skills):
 - **Templates are bundled.** A skill that writes a document keeps a copy of its template, so it works when installed alone. `scripts/sync-skill-templates.sh` keeps the copies in step with `templates/`.
 
 This repository follows its own standard: see [docs/](docs/).
+
+## License
+
+[MIT](LICENSE).
