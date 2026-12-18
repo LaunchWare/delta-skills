@@ -83,7 +83,7 @@ These paths are the default. A repository that cannot use them names its own in 
 
 ### Product overview
 
-`docs/product/overview.md`, one page: vision, users, non-goals, known limitations and a glossary of domain terms. Later-version boundaries belong in the non-goals. Known limitations are the ways the product falls short today that are not planned in any change: each says what happens and, where there is one, the workaround.
+`docs/product/overview.md`, one page: vision, users, non-goals, known limitations and a glossary of domain terms. The glossary picks one word per concept and SHOULD list the synonyms to avoid, so specs and code use the same language. Later-version boundaries belong in the non-goals. Known limitations are the ways the product falls short today that are not planned in any change: each says what happens and, where there is one, the workaround.
 
 ### Capability specs
 
@@ -140,7 +140,7 @@ New decisions start as `proposed` records in `docs/decisions/`, linked from `des
 - **Bug:** what happens, what should happen, and how to reproduce it, with acceptance criteria.
 - **Chore:** work with no user-facing outcome of its own (tooling, upgrades, restructuring), with why it is needed and acceptance criteria.
 
-Acceptance criteria state functional outcomes, not interface elements or implementation. Each story ships as one PR and is demoable or verifiable on its own once merged.
+Acceptance criteria state functional outcomes, not interface elements or implementation. Each story names the stories that block it, so stories with no blocker between them can be built in parallel. Each story ships as one PR and is demoable or verifiable on its own once merged.
 
 ### spec-changes.md
 

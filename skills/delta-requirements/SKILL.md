@@ -35,9 +35,11 @@ Also check the product overview's known limitations: if one describes this probl
 
 ### Interview
 
-Interview the user until the problem, the people it serves and the boundaries are clear, using the checklist in [REFERENCE.md](REFERENCE.md#the-interview). Ask one question at a time, and give your recommended answer with each.
+Interview the user until the problem, the people it serves and the boundaries are clear, covering the checklist in [REFERENCE.md](REFERENCE.md#the-interview). Ask in rounds, each round every question you can ask now, with your recommended answers ([REFERENCE.md](REFERENCE.md#asking-in-rounds)).
 
 - Check every claim about current behavior against the code and the capability specs before relying on it. Where they disagree, say so: a spec the code contradicts is drift for `delta-audit`, or a fix inside this change if the user wants one.
+- Hold the language to the glossary in `docs/product/overview.md` ([REFERENCE.md](REFERENCE.md#language)). When the user's word conflicts with it, or is vague or overloaded, say so and propose the precise term.
+- Test the boundaries with concrete scenarios you invent: the edge cases that force a choice between two readings. Each answer becomes a scenario in `spec-changes.md`.
 - Resolve each fork before moving on. A question left open is either answered or written into the PRD as an open question, never silently assumed.
 - Stay on why and what. When the conversation reaches how (modules, schemas, routes), note it for `delta-design` and move on.
 

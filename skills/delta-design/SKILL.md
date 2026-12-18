@@ -32,9 +32,9 @@ Read `docs/architecture/overview.md`, the `accepted` decisions in the area, the 
 
 ### Settle the durable decisions
 
-Before breaking the work down, list the decisions every story will rely on and that are unlikely to change while it is built: route paths, schema shapes, model names, contracts with other systems, where new code lives. Settle each one with the user, one question at a time, with your recommendation and the alternatives you weighed.
+Before breaking the work down, list the decisions every story will rely on and that are unlikely to change while it is built: route paths, schema shapes, model names, contracts with other systems, where new code lives, and the **test seams**: the interfaces the change is tested through, preferring seams that exist, as few and as high as possible (ideally one). Settle them with the user in rounds ([REFERENCE.md](REFERENCE.md#asking-in-rounds)), each question with your recommendation and the alternatives you weighed.
 
-Only a consequential decision becomes a record ([REFERENCE.md](REFERENCE.md#decision-records)): one that constrains later changes, is costly to reverse, or rules out an approach someone will propose again, and that no `accepted` record already makes. Everything else, including product choices the spec changes already state, stays a line in `design.md`. When a decision's consequence is unclear, ask the user whether it deserves a record, with your reasoning; never settle it by default either way.
+Only a consequential decision becomes a record ([REFERENCE.md](REFERENCE.md#decision-records)): one that is hard to reverse, would surprise a future reader without its context, and came from a real trade-off between alternatives, all three, and that no `accepted` record already makes. Everything else, including product choices the spec changes already state, stays a line in `design.md`. When a decision's consequence is unclear, ask the user whether it deserves a record, with your reasoning; never settle it by default either way.
 
 ### Decide whether there is a Target Design
 
@@ -42,11 +42,11 @@ The structure changes when the change adds, removes or reshapes a component, a d
 
 ### Draft the stories
 
-Break the change into user stories, bugs and chores with the rules in [REFERENCE.md](REFERENCE.md#stories). Every `spec-changes.md` entry is shipped by exactly one story, and every new glossary term the PRD lists is assigned to the story that introduces it.
+Break the change into user stories, bugs and chores with the rules in [REFERENCE.md](REFERENCE.md#stories), and give each the stories that block it. Look first for prefactoring that makes the change easy, and put it first as chores. Every `spec-changes.md` entry is shipped by exactly one story, and every new glossary term the PRD lists is assigned to the story that introduces it.
 
 ### Review the breakdown, and wait
 
-Present the breakdown in build order: each story's type and title, its user story (or a bug's expected behavior, or a chore's reason), and the spec-change entries it ships. Ask whether the granularity is right, and whether any story should be merged or split.
+Present the breakdown in build order: each story's type and title, what blocks it, its user story (or a bug's expected behavior, or a chore's reason), and the spec-change entries it ships. Ask whether the granularity is right, whether each blocker genuinely gates the story, and whether any story should be merged or split.
 
 - **Plannotator available:** write the breakdown to a file outside the repository and invoke the `plannotator-annotate` skill on it, then act on the annotations.
 - **Otherwise:** print it inline and ask for changes.
@@ -56,13 +56,13 @@ Iterate until the user approves. Write no file before approval.
 ### Write
 
 1. **Decision records:** `docs/decisions/YYYYMMDD-<title>.md` from `templates/decision.md`, dated today, status `proposed`, `Change` set to the change id.
-2. **`docs/changes/<id>/design.md`** from `templates/design.md`: the durable decisions, each linking its record; the Target Design if there is one; the approved stories under `## Stories`, each headed by its type, with unticked acceptance criteria and the spec-change entries each ships. Leave each story's tracker item line for the next step.
+2. **`docs/changes/<id>/design.md`** from `templates/design.md`: the durable decisions, each linking its record; the Target Design if there is one; the approved stories under `## Stories`, each headed by its type, with what blocks it, unticked acceptance criteria and the spec-change entries each ships. Leave each story's tracker item line for the next step.
 3. **`spec-changes.md`:** revise it where the design settled something the requirements left open, or found a requirement that needs to change. Tell the user what changed and why; the PRD's agreement covered the earlier version.
 
 ### Create the stories' tracker items
 
-One item per story, of the matching type where the tracker has types, following [REFERENCE.md](REFERENCE.md#tracker-items), each linked to the change folder and, where the tracker supports it, a sub-item of the change's item. Write each item into its story's tracker item line. With no tracker or no `gh`, print them.
+One item per story, of the matching type where the tracker has types, following [REFERENCE.md](REFERENCE.md#tracker-items), each linked to the change folder and, where the tracker supports it, a sub-item of the change's item. Create them blockers first, so each item's blocking links can name real items, and use the tracker's own blocking links where it has them. Write each item into its story's tracker item line. With no tracker or no `gh`, print them.
 
 ### Hand off
 
-Commit the design, the decision records and any spec-change revisions on the change's branch, then open one PR for the change's planning (with what `delta-requirements` committed), stating "No behavior change". Name `delta-implementation` as the next step, starting with the first story once the PR merges.
+Commit the design, the decision records and any spec-change revisions on the change's branch, then open one PR for the change's planning (with what `delta-requirements` committed), stating "No behavior change". Name `delta-implementation` as the next step once the PR merges, starting with any story that nothing blocks.

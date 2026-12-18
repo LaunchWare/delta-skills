@@ -15,6 +15,8 @@
 
 ### User story: Onboard nextnotes
 
+**Blocked by:** none.
+
 **As a** developer running the lifecycle by hand\
 **I want to** run `delta-onboarding` on nextnotes and get a living layer\
 **So that** a PRD and eight software design documents, written one change at a time, stop being the only description of the system
@@ -31,6 +33,8 @@ The skill reads the code and the existing documents, proposes the living layer f
 The work is nextnotes PR #139. The run also changed the standard (0.2 to 0.4) and the skill; the frictions behind each change are in the commit history of this change.
 
 ### User story: Requirements and design
+
+**Blocked by:** none.
 
 **As a** developer running the lifecycle by hand\
 **I want to** shape a change into a PRD, spec changes and a design of user stories, bugs and chores inside `docs/changes/<id>/`\
@@ -50,6 +54,8 @@ Both skills are run by hand on one real nextnotes change: which status counts as
 
 ### User story: Implementation and review
 
+**Blocked by:** Requirements and design.
+
 **As a** developer running the lifecycle by hand\
 **I want to** have each story's PR carry its doc updates\
 **So that** the living docs stay true, with review flagging the PRs that don't
@@ -66,6 +72,8 @@ The lint is built as markdownlint custom rules beside this repository's markdown
 
 ### User story: Archive
 
+**Blocked by:** Implementation and review.
+
 **As a** developer running the lifecycle by hand\
 **I want to** close a change\
 **So that** the living layer, decisions and changelog are brought up to date
@@ -79,6 +87,8 @@ Adds `delta-archive` and the script that applies spec changes.
 - [ ] The folder moves to `docs/archive/YYYYMMDD-<id>/`, and its tracker items point there
 
 ### User story: Discovery and audit
+
+**Blocked by:** none.
 
 **As a** developer running the lifecycle by hand\
 **I want to** shape an idea before it is a change, and check the docs against the code from time to time\

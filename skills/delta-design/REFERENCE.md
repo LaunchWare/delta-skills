@@ -1,6 +1,44 @@
 # delta-design reference
 
+## Asking in rounds
+
+Treat the open questions as a tree: each decision unlocks the ones that hang off it. The **frontier** is every question whose prerequisites are already settled, the ones you can ask now without guessing at answers you haven't heard.
+
+- **Ask the whole frontier in one round.** Number each question, give it a short bold title, and put your recommended answer under it, worded so that "yes" accepts it. Then wait.
+- **Recompute after each round.** Answers settle branches and open new ones. A question that depends on another still open belongs to a later round, not this one.
+- **Facts are yours to find; decisions are the user's.** Never ask the user something the code, the docs, the tracker or the git history can answer: look it up, with a helper agent if the search is wide. Put every decision to the user, even when you are confident of the answer.
+- **Skip what is already settled** in the conversation, the tracker item or the living layer, and say that you did.
+- **Done when the frontier is empty:** every branch visited, every fact looked up, nothing silently assumed. Confirm with the user that you share an understanding before writing anything.
+
+```text
+1. **<Question title>**: <the question, with the options where there are several>
+   Recommended: <your answer>
+```
+
 ## Decision records
+
+### When a decision deserves a record
+
+All three must be true:
+
+1. **Hard to reverse:** changing your mind later has a real cost.
+2. **Surprising without context:** a future reader, looking at the code, would wonder why it was done this way.
+3. **The result of a real trade-off:** there were genuine alternatives, and one was chosen for specific reasons.
+
+If any is missing, the decision is a line in `design.md`. If you can't tell whether one holds, ask the user, with your reasoning.
+
+Decisions that usually qualify:
+
+- **Architectural shape:** how the system is divided, and how its parts communicate.
+- **Technology that carries lock-in:** a database, a message bus, an authentication provider, a deployment target. Not every library: the ones that would take months to replace.
+- **Boundaries and scope:** which part owns which data, and what is deliberately not done. The noes are as valuable as the yeses.
+- **Deliberate deviations from the obvious path:** anything a reasonable reader would assume was done the other way, so nobody "fixes" it.
+- **Constraints the code doesn't show:** compliance, a partner's contract, a performance budget.
+- **Non-obvious rejections:** an alternative someone will propose again unless the reason it lost is written down.
+
+When a decision contradicts an `accepted` record, say so explicitly ("contradicts `<record>`, worth reopening because …"), and only supersede it with the user's agreement.
+
+### Writing the record
 
 The standard's Decisions section is the source of these rules.
 
@@ -26,8 +64,12 @@ Cut each user story as a thin vertical slice (a tracer bullet). The term is guid
 - **It cuts through every layer** the change touches (schema, server, interface, tests, docs), not one layer at a time. A story that only adds a table or only adds a screen is horizontal; fold it into the story that first uses it, or, if it must land first, make it a chore and say which story needs it.
 - **It is demoable or verifiable on its own,** once merged, with no later story.
 - **It ships as one PR**, which also applies the spec-change entries it ships and updates `docs/architecture/` if it changes the structure.
-- **At most about three days of one person's work.** A story bigger than that is broken down; a story much smaller than a day is usually part of another. The first is the thinnest path that proves the design end to end; later stories add the edge cases, errors and polish.
+- **At most about three days of one person's work, and small enough for an agent to build in one session.** A story bigger than that is broken down; a story much smaller than a day is usually part of another. The first is the thinnest path that proves the design end to end; later stories add the edge cases, errors and polish.
+- **Prefactor first.** Make the change easy, then make the easy change: restructuring that later stories need goes first, as chores they are blocked by.
+- **Blocked by** names the stories that must merge first, and only those that genuinely gate it. Stories with no blocker between them can be built in parallel.
 - **No file or function names** that later stories are likely to change. Do name durable things: route paths, schema shapes, model names.
+
+**Wide refactors are the exception to vertical cutting.** One mechanical change whose blast radius spans the codebase (renaming a column, retyping a shared type) breaks every caller at once, so no vertical story can land green. Sequence it as expand–contract chores: first add the new form beside the old; then migrate callers in batches sized by blast radius (per package or directory), each blocked by the expand; then delete the old form, blocked by every batch.
 
 Write each story as the design template shows for its type:
 
@@ -54,29 +96,37 @@ The link to the change folder is its URL on the default branch, `https://github.
 
 ### GitHub Issues
 
-Create one item per story, labelled by its type where the repository has labels for them (`enhancement` for a user story, `bug`, and a chore label if one exists):
+Before the first item, confirm the target: `gh repo view --json nameWithOwner`. In a fork, `gh` can default to the upstream repository; if the target is not the user's repository, ask before creating anything. Never edit the change's own item here.
+
+Create the items blockers first, one per story, labelled by its type where the repository has labels for them (`enhancement` for a user story, `bug`, and a chore label if one exists). With `gh` 2.94 or later (`gh --version`), one call makes it a sub-issue of the change's item and sets its native blocking links:
 
 ```sh
-gh issue create --title "<story title>" --label <type label> --body "<the user story, the bug's expected behavior, or the chore's reason>
+gh issue create --title "<story title>" --label <type label> \
+  --parent <change item> --blocked-by <item>,<item> \
+  --body "<the user story, the bug's expected behavior, or the chore's reason>
 
-A story of [docs/changes/<id>](<folder url>). Part of #<change item>."
+A story of [docs/changes/<id>](<folder url>)."
 ```
 
-Make it a sub-issue of the change's item. The API takes the story item's id, not its number:
+Leave out `--blocked-by` for a story nothing blocks.
+
+With an older `gh`, use the API, which takes an item's database id rather than its number:
 
 ```sh
-id=$(gh api repos/<owner>/<repo>/issues/<story item> --jq .id)
-gh api repos/<owner>/<repo>/issues/<change item>/sub_issues -F sub_issue_id="$id"
+id() { gh api repos/<owner>/<repo>/issues/"$1" --jq .id; }
+gh api --method POST repos/<owner>/<repo>/issues/<change item>/sub_issues -F sub_issue_id="$(id <story item>)"
+gh api --method POST repos/<owner>/<repo>/issues/<story item>/dependencies/blocked_by -F issue_id="$(id <blocker>)"
 ```
 
-If the sub-issue call fails (the feature is unavailable on the repository), the "Part of" line is enough. Say so.
+Where sub-issues or dependencies are unavailable on the repository, put `Part of #<change item>` and `Blocked by: #<n>, #<n>` at the top of the body instead, and say so.
 
 ### No tracker
 
-Print, for the user to file:
+Print, for the user to file, blockers first:
 
 ```text
 <Type> for <id>: <story title>
+Blocked by: <stories, or none>
 Summary: <the user story, the bug's expected behavior, or the chore's reason>
 Link: <folder url>
 ```

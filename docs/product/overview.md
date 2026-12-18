@@ -36,5 +36,5 @@ None recorded.
 - **Requirement:** a SHALL statement in a capability spec, with at least one scenario.
 - **Spec changes:** the exact edits a change makes to the capability specs, in `spec-changes.md`.
 - **Decision:** an architecture decision record in `docs/decisions/`, with a status of proposed, accepted or superseded.
-- **Story:** a user story, bug or chore in a change's design, which ships as one PR.
+- **Story:** a user story, bug or chore in a change's design, which ships as one PR. _Avoid:_ slice, ticket, task.
 - **Verb:** a unit of SDLC work delta-v, LaunchWare's proprietary software factory, performs, such as `plan` or `review`.
