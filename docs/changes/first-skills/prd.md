@@ -24,11 +24,11 @@ The rule for the order: do each step by hand before delta-v automates it.
   - `delta-human-review`, new
   - `delta-archive`, new
 - `delta-audit`, from the drift-finding part of `improve-architecture`.
-- The Tier 1 lint script, and a CI step for it in nextnotes.
 - A GitHub tracker adapter and the print-the-links fallback.
 
 ## What This Change Isn't
 
+- The Tier 1 lint, and a script that applies spec changes. Deterministic tooling lives in its own repository ([decision](../../decisions/20261218-deterministic-tooling-outside-the-skills-repository.md)), and is a later change.
 - Wiring delta-v's verbs to the skills. That lands with delta-v's own stories.
 - A Shortcut adapter. It arrives when Synchrony is onboarded.
 - Onboarding client repositories.
@@ -59,7 +59,6 @@ See [spec-changes.md](spec-changes.md) for the requirements. Features:
 
 - **Onboarding** an existing repository (needed for launch)
 - **The change lifecycle skills** (needed for launch)
-- **The Tier 1 lint** (needed for launch)
 - **Audit** (after launch)
 
 ## Milestones
@@ -70,4 +69,4 @@ _nextnotes' docs folder follows the standard, its old PRD and design documents a
 
 ### Milestone 2: the lifecycle runs end to end
 
-_One real nextnotes change goes from `delta-requirements` through `delta-archive`, and the Tier 1 lint runs in its CI._
+_One real nextnotes change goes from `delta-requirements` through `delta-archive`._
