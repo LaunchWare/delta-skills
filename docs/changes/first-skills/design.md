@@ -42,7 +42,7 @@ Both skills are run by hand on one real nextnotes change: which status counts as
 - [ ] `delta-design` creates `proposed` decision records for durable decisions
 - [ ] Tracker items link back to the change folder
 - [ ] `delta-requirements` links an existing tracker item instead of filing a second one
-- [ ] Applying the change removes the known limitation it fixes from the product overview
+- [ ] Opening the change removes the known limitation it plans to fix from the product overview, since a known limitation is one no change plans
 
 ### Slice 3: Implementation and review
 
