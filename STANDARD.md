@@ -10,7 +10,7 @@ The words SHALL, SHALL NOT and SHOULD in this document are used as in RFC 2119.
 
 ---
 
-## 1. The lifecycle
+## The lifecycle
 
 Read this section first. Everything else in the standard serves it.
 
@@ -48,7 +48,7 @@ Outside any change:
 
 Refactors that change no behavior skip the change lifecycle.
 
-## 2. Two layers
+## Two layers
 
 Documentation entropy comes from treating point-in-time documents as if they were current.
 The standard separates the two kinds:
@@ -59,7 +59,7 @@ The standard separates the two kinds:
   A change is allowed to go stale once it ships, because it is a dated record. It is archived,
   never edited again, and never read as a description of the current system.
 
-## 3. Layout
+## Layout
 
 ```
 docs/
@@ -84,14 +84,16 @@ AGENTS.md                       includes the documentation section (templates/ag
 These paths are the default. A repository that cannot use them names its own in the
 documentation section of `AGENTS.md`, and the skills read them from there.
 
-## 4. The living layer
+## The living layer
 
-### 4.1 Product overview
+### Product overview
 
-`docs/product/overview.md`, one page: vision, users, non-goals and a glossary of domain terms.
-Later-version boundaries belong in the non-goals.
+`docs/product/overview.md`, one page: vision, users, non-goals, known limitations and a
+glossary of domain terms. Later-version boundaries belong in the non-goals. Known limitations
+are the ways the product falls short today that are not planned in any change: each says
+what happens and, where there is one, the workaround.
 
-### 4.2 Capability specs
+### Capability specs
 
 `docs/product/capabilities/<name>.md`, one per capability. A capability is something the
 system does that a user or another system relies on, not a feature or a ticket. One feature
@@ -108,14 +110,14 @@ usually touches several capabilities.
 - The first line under the title is a one-sentence summary. The docs index that agents scan is
   built from these lines.
 
-### 4.3 Architecture overview
+### Architecture overview
 
 `docs/architecture/overview.md` describes what is: context, the major components and how they
 connect, the domain model, key contracts and invariants. It holds no rationale (that is in
 the decisions) and no plans (those are in changes). When it grows too long, split it into
 several files in `docs/architecture/` and keep `overview.md` as the entry point.
 
-### 4.4 Decisions
+### Decisions
 
 `docs/decisions/YYYYMMDD-<title>.md`, using `templates/decision.md`.
 
@@ -123,6 +125,9 @@ several files in `docs/architecture/` and keep `overview.md` as the entry point.
   sequence numbers, so that records written on different branches never collide. A record
   is referred to by its full file name stem, for example `20261218-polling-not-webhooks`.
   The Date row inside the record is when the decision was made, which can be earlier.
+- **Records written during onboarding** date their file by when the decision was made (the
+  Date row), not the day they are written, so the folder keeps the order the decisions were
+  made in.
 - **Status** is one of `proposed`, `accepted` or `superseded`.
   - `accepted` decisions are binding.
   - `proposed` decisions are context, not rules.
@@ -132,15 +137,15 @@ several files in `docs/architecture/` and keep `overview.md` as the entry point.
   records are not rewritten, except to change their status.
 - The rejected alternatives belong in the record. Agents need to know what was ruled out.
 
-### 4.5 Writing rule
+### Writing rule
 
 Living docs are always written in the present tense, describing the current state. They never
 carry a history of how they got there ("previously X, now Y"). History lives in git, the
 decisions and the change archive.
 
-## 5. Changes
+## Changes
 
-### 5.1 Identity
+### Identity
 
 A change's id is a short slug, for example `saved-searches`. A tracker id, if there is one, is
 recorded inside `prd.md`, not in the folder name. When archived, the folder moves to
@@ -148,7 +153,7 @@ recorded inside `prd.md`, not in the folder name. When archived, the folder move
 `docs/changes/`, not inside it, so a change folder keeps its depth when it moves and its
 relative links still resolve.
 
-### 5.2 Contents
+### Contents
 
 | File | Written by | Holds |
 |---|---|---|
@@ -158,7 +163,7 @@ relative links still resolve.
 
 New decisions start as `proposed` records in `docs/decisions/`, linked from `design.md`.
 
-### 5.3 spec-changes.md
+### spec-changes.md
 
 Grouped by capability file, then by operation. Each entry carries the full new requirement
 text, so the merge is mechanical.
@@ -180,7 +185,7 @@ Reason: <why>
 
 A capability file that does not exist yet is created by its ADDED entries.
 
-### 5.4 Applying the changes
+### Applying the changes
 
 The living layer is updated **in the same PR as the code**, slice by slice:
 
@@ -191,7 +196,7 @@ The living layer is updated **in the same PR as the code**, slice by slice:
 - If the build departs from the plan, update `spec-changes.md` in the same PR so it describes
   what was actually built.
 
-### 5.5 Archiving
+### Archiving
 
 When the last slice merges, `delta-archive`:
 
@@ -203,7 +208,7 @@ When the last slice merges, `delta-archive`:
 
 Archived changes are never edited.
 
-## 6. Trackers
+## Trackers
 
 The repository is the source of truth. A tracker (GitHub Issues, Shortcut, Linear) only gets
 tracking items: a short summary and a link to `docs/changes/<id>/`, with one item per slice
@@ -214,7 +219,7 @@ The tracker is inferred: a GitHub remote means GitHub Issues. Any other tracker 
 the documentation section of `AGENTS.md`. With no tracker, the skills print the summaries and
 links instead.
 
-## 7. Documentation as a lint
+## Documentation as a lint
 
 Docs are updated in each PR by intent. When intent fails, three tiers catch it:
 
@@ -228,14 +233,14 @@ Docs are updated in each PR by intent. When intent fails, three tiers catch it:
 A repository that is still adopting the standard runs Tier 1 as warnings only, and turns on
 blocking once the team has adopted it.
 
-## 8. Agent entry point
+## Agent entry point
 
 `AGENTS.md` includes the section in `templates/agents-section.md`. The standard names no
 harness-specific file. A harness that needs its own file points it at `AGENTS.md`. It stays
 short: where the docs are, the decision-status rules, and the rule that a PR updates the docs
 it makes untrue. It links to the docs rather than repeating them.
 
-## 9. Adopting the standard in an existing repository
+## Adopting the standard in an existing repository
 
 `delta-onboarding` builds the living layer from the code and any existing documents:
 

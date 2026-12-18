@@ -1,11 +1,11 @@
 # Decision Records Are Named by Date, Not Sequence Number
 
-| Status | accepted |
+| Status | superseded |
 | :-- | :-- |
 | Date | 2026-12-18 |
 | Change | `first-skills` |
 | Supersedes | none |
-| Superseded by | none |
+| Superseded by | 20261218-decision-records-dated-when-made-at-onboarding |
 
 ## Context
 

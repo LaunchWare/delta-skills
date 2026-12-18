@@ -3,7 +3,7 @@
 A documentation standard and the agent skills that carry it out, so a repository's product
 and architecture docs stay true as the software changes.
 
-- **[STANDARD.md](STANDARD.md)** is the standard. Start with §1, the lifecycle.
+- **[STANDARD.md](STANDARD.md)** is the standard. Start with its first section, The lifecycle.
 - **[templates/](templates/)** holds a template for each document the standard defines.
 - **[skills/](skills/)** holds the `delta-*` skills. `delta-onboarding` is done; the rest are
   being built in the open change [first-skills](docs/changes/first-skills/prd.md).

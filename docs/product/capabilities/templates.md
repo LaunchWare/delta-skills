@@ -15,7 +15,7 @@ section of `AGENTS.md`.
 - **Given** a repository that follows the standard
 - **When** someone writes a spec for a new capability
 - **Then** they copy `templates/capability.md`, and its headings match the requirement and
-  scenario format in STANDARD.md §4.2
+  scenario format in STANDARD.md's Capability specs section
 
 ### Requirement: Templates Match the Standard
 

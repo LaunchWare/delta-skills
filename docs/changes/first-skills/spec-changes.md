@@ -5,7 +5,7 @@
 ### ADDED Requirement: Build the Living Layer from an Existing Repository
 
 `delta-onboarding` SHALL build `docs/product`, `docs/architecture` and `docs/decisions` from
-the repository's code and existing documents, following STANDARD.md §9.
+the repository's code and existing documents, following the standard's section on adopting it in an existing repository.
 
 #### Scenario: A large legacy design document
 

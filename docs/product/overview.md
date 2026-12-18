@@ -36,6 +36,10 @@ delta-v, LaunchWare's proprietary software factory.
 - Writing documentation content into issue trackers
   ([decision](../decisions/20261218-repository-is-the-source-of-truth.md)).
 
+## Known limitations
+
+None recorded.
+
 ## Glossary
 
 - **Living layer:** the docs that describe the system as it is now: product overview,

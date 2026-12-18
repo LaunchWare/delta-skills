@@ -2,23 +2,30 @@
 
 ## Classifying a section
 
-Ask these in order. The first "yes" decides.
+Ask these from the top down. The first "yes" decides, with one exception: a settled choice
+that is also behavior a user relies on ("a missed plan is never shown as late") becomes both a
+decision record and a requirement.
 
-| # | Question | Destination |
-|---|---|---|
-| 1 | Is it a choice between alternatives that is settled, with or without the alternatives written down? ("We use X", "X, not Y", stack choices, "chosen over") | Decision record, `accepted`. One record per decision, not per section |
-| 2 | Is it a constraint on shape or scope that the team commits to, but that is not a behavior? ("the UI may not import the database layer", "no plugin registry") | Decision record if it rules something out; an invariant in the architecture overview if the code or a lint enforces it today |
-| 3 | Is it something deliberately not done, now or in this version? | Non-goals in `docs/product/overview.md`. Boundaries kept for a later version belong here too |
-| 4 | Does it describe behavior a user or another system can rely on, **and does the code on the default branch do it today**? | Capability spec requirement |
-| 5 | Does it describe behavior that is planned but not built (or only partly built)? | ADDED requirement in the open change's `spec-changes.md` |
-| 6 | Does it describe structure, components, the domain model, contracts or invariants that exist in the code today? | `docs/architecture/overview.md` |
-| 7 | Does it describe planned structure, a target architecture, a lifecycle or data layout not built yet? | The open change's `design.md`, under a "Target design" section |
-| 8 | Is it a plan: slices, phases, milestones, build order, acceptance criteria? | The open change's `design.md` slices; milestones and hypotheses go in its `prd.md` |
-| 9 | Is it a risk, open question or measurement plan? | The open change's `prd.md` (hypotheses and measures) or `design.md` |
-| 10 | Is it vocabulary? | The glossary in `docs/product/overview.md` |
-| 11 | Is it prior art, research, or the history of how a decision was reached? | The Context section of the decision it informs |
-| 12 | Is it vision, audience or motivation? | Vision and Users in `docs/product/overview.md`, or the open change's PRD goals if it is specific to that change |
-| 13 | None of the above (superseded drafts, correspondence, stale notes) | Archive only. Say so explicitly in the proposal |
+| Question | Destination |
+|---|---|
+| Was it built and later retired, or superseded by a later document? | Archive only. A superseded decision becomes a rejected alternative in the record that replaced it |
+| Is it a choice between alternatives that is settled, with or without the alternatives written down? ("We use X", "X, not Y", stack choices, "chosen over") | Decision record, `accepted`. One record per decision as it stands today, not per section or per numbered decision in the source |
+| Is it a constraint on shape or scope that the team commits to, but that is not a behavior? ("the UI may not import the database layer", "no plugin registry") | Decision record if it rules something out; an invariant in the architecture overview if the code or a lint enforces it today |
+| Is it a coding convention already stated in `AGENTS.md`? | Nothing: it is already where agents read it |
+| Is it something deliberately not done, now or in this version? | Non-goals in `docs/product/overview.md`. Boundaries kept for a later version belong here too |
+| Does it describe behavior a user or another system can rely on, **and does the code on the default branch do it today**? | Capability spec requirement |
+| Does it describe behavior that is planned but not built (or only partly built)? | ADDED requirement in the open change's `spec-changes.md` |
+| Does it describe structure, components, the domain model, contracts or invariants that exist in the code today? | `docs/architecture/`, rewritten from the code |
+| Does it describe planned structure, a target architecture, a lifecycle or data layout not built yet? | The open change's `design.md`, under a "Target design" section |
+| Is it a plan: slices, phases, milestones, build order, acceptance criteria? | Done: archive only. Not done: the open change's `design.md` slices, with milestones and hypotheses in its `prd.md` |
+| Is it a risk? | About planned work: the open change. About something built: Consequences of the decision that carries it, or Known limitations if a user meets it |
+| Is it a way the product falls short today that no change plans to fix? | Known limitations in `docs/product/overview.md` |
+| Is it an open question? | Planned: the open change. Otherwise archive only, and list it in the proposal |
+| Is it a test plan? | Archive only. Scenarios come from it, and a rule a test enforces is an architecture invariant |
+| Is it vocabulary? | The glossary in `docs/product/overview.md` |
+| Is it prior art, research, measurements, or the history of how a decision was reached? | The Context section of the decision it informs |
+| Is it vision, audience or motivation? | Vision and Users in `docs/product/overview.md`, or the open change's PRD goals if it is specific to that change |
+| None of the above (superseded drafts, correspondence, stale notes, work in another repository) | Archive only. Say so explicitly in the proposal |
 
 A section often splits: a paragraph of rationale goes to a decision while the rule it
 justifies goes to a spec. Classify by paragraph when a section mixes kinds.
@@ -35,8 +42,8 @@ justifies goes to a spec. Classify by paragraph when a section mixes kinds.
 
 ### Choosing capabilities
 
-A capability is something the system does that a user or another system relies on (STANDARD
-§4.2), not a section of the old document and not a package. Group requirements by what the
+A capability is something the system does that a user or another system relies on (the standard's
+Capability specs section), not a section of the old document and not a package. Group requirements by what the
 user relies on: "asking a question of a repository", "screening findings", not "the worker".
 Name a spec after a package only where that is natural.
 
@@ -63,10 +70,12 @@ Write it as one markdown file, in this shape:
 
 ## Mapping
 
+### <document>
+
 | Source section | Destination | Notes |
 |---|---|---|
-| §1 Scope (intro) | changes/v1/prd.md: Goals | |
-| §2 "Execution" | decisions/YYYYMMDD-<title> (accepted) | alternatives: ... |
+| Scope (intro) | changes/v1/prd.md: Goals | |
+| Decisions settled: Execution | decisions/YYYYMMDD-<title> (accepted) | alternatives: ... |
 
 ## New files
 
@@ -83,11 +92,20 @@ Write it as one markdown file, in this shape:
 
 <Open PRs and branches that edit an archived document, and what each must edit instead.>
 
+## Where the documents and the code disagree
+
+<Each disagreement, and that the living layer will follow the code.>
+
+## Findings
+
+<Code that looks wrong: possible bugs for the user to triage. None become requirements.>
+
 ## Decisions for you
 
-<Numbered questions the user must answer: ambiguous classifications, the change id,
-whether to replace the README.>
+<Questions the user must answer, each under a short bold name rather than a number, with a
+recommendation: ambiguous classifications, the change id, whether to replace the README.>
 ```
 
-Every section heading of every source document appears in the Mapping table exactly once,
-including the ones that go only to the archive.
+Every section of every source document appears in its Mapping table, named by its heading
+text, including the ones that go only to the archive. Subheadings that repeat under each
+section of a document (a layer name, "Tests") are folded into their section's row.

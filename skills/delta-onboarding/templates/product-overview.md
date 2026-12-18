@@ -21,6 +21,13 @@ version.
 
 - ...
 
+## Known limitations
+
+Ways the product falls short today that no change plans to fix. Each says what happens and,
+where there is one, the workaround.
+
+- ...
+
 ## Glossary
 
 Domain terms, spelled out. Define anything a newcomer would find ambiguous.
