@@ -1,11 +1,11 @@
 ---
 name: delta-design
-description: Step 3 of the Delta change lifecycle, after delta-requirements and before delta-implementation. Turns an agreed PRD in docs/changes/<id>/ into design.md (durable decisions, a target design when the structure changes, and thin vertical slices with acceptance criteria), writes proposed decision records to docs/decisions/, refines spec-changes.md, and creates one tracker item per slice. Use when the user wants to design a change, break a PRD into slices, phases or tracer bullets, or plan the implementation of a change in a repository that follows the Delta Documentation Standard.
+description: Step 3 of the Delta change lifecycle, after delta-requirements and before delta-implementation. Turns an agreed PRD in docs/changes/<id>/ into design.md (durable decisions, a target design when the structure changes, and the user stories, bugs and chores that deliver it, each with acceptance criteria), writes proposed decision records to docs/decisions/, refines spec-changes.md, and creates one tracker item per story. Use when the user wants to design a change, break a PRD into user stories, slices, phases or tracer bullets, or plan the implementation of a change in a repository that follows the Delta Documentation Standard.
 ---
 
 # delta-design
 
-Turns an agreed change into a plan to build it: `docs/changes/<id>/design.md`, a `proposed` decision record for each durable decision, and the slices that `delta-implementation` builds one PR at a time.
+Turns an agreed change into a plan to build it: `docs/changes/<id>/design.md`, a `proposed` decision record for each durable decision, and the stories (user stories, bugs and chores) that `delta-implementation` builds one PR at a time. Stories are the unit product people and trackers already use; never call them slices in anything this skill writes.
 
 **Write scope.** This skill writes only inside `docs/changes/<id>/` and new `proposed` records in `docs/decisions/`. It never edits the living layer or an existing decision record. It writes nothing to the tracker beyond summaries and links.
 
@@ -13,8 +13,8 @@ Turns an agreed change into a plan to build it: `docs/changes/<id>/design.md`, a
 
 ### Optional
 
-- **Plannotator**: check with `command -v plannotator`. Used to review the slice breakdown. If absent, print the breakdown inline and ask for changes in chat. Mention this once.
-- **`gh`, authenticated**: check with `gh auth status`. Used to create the slices' tracker items and open the PR when the tracker is GitHub Issues. If absent, print the items' summaries and links, and leave the PR to the user. Mention this once.
+- **Plannotator**: check with `command -v plannotator`. Used to review the story breakdown. If absent, print the breakdown inline and ask for changes in chat. Mention this once.
+- **`gh`, authenticated**: check with `gh auth status`. Used to create the stories' tracker items and open the PR when the tracker is GitHub Issues. If absent, print the items' summaries and links, and leave the PR to the user. Mention this once.
 
 ## Templates
 
@@ -32,7 +32,7 @@ Read `docs/architecture/overview.md`, the `accepted` decisions in the area, the 
 
 ### Settle the durable decisions
 
-Before slicing, list the decisions every slice will rely on and that are unlikely to change while it is built: route paths, schema shapes, model names, contracts with other systems, where new code lives. Settle each one with the user, one question at a time, with your recommendation and the alternatives you weighed.
+Before breaking the work down, list the decisions every story will rely on and that are unlikely to change while it is built: route paths, schema shapes, model names, contracts with other systems, where new code lives. Settle each one with the user, one question at a time, with your recommendation and the alternatives you weighed.
 
 Each decision a future reader would need to know, and that no `accepted` record already makes, becomes a record ([REFERENCE.md](REFERENCE.md#decision-records)). A detail only this change cares about stays a line in `design.md`.
 
@@ -40,13 +40,13 @@ Each decision a future reader would need to know, and that no `accepted` record 
 
 The structure changes when the change adds, removes or reshapes a component, a data layout, a contract or a lifecycle that `docs/architecture/overview.md` describes, or adds one it would have to describe. If it does, write the Target Design section: the structure as it will be, and how it differs from the overview today. If it does not, leave the section out, and say so to the user.
 
-### Draft the slices
+### Draft the stories
 
-Break the change into thin vertical slices with the rules in [REFERENCE.md](REFERENCE.md#slices). Every `spec-changes.md` entry is shipped by exactly one slice, and every new glossary term the PRD lists is assigned to the slice that introduces it.
+Break the change into user stories, bugs and chores with the rules in [REFERENCE.md](REFERENCE.md#stories). Every `spec-changes.md` entry is shipped by exactly one story, and every new glossary term the PRD lists is assigned to the story that introduces it.
 
 ### Review the breakdown, and wait
 
-Present the breakdown as a numbered list: each slice's title, objective, and the spec-change entries it ships. Ask whether the granularity is right, and whether any slice should be merged or split.
+Present the breakdown in build order: each story's type and title, its user story (or a bug's expected behavior, or a chore's reason), and the spec-change entries it ships. Ask whether the granularity is right, and whether any story should be merged or split.
 
 - **Plannotator available:** write the breakdown to a file outside the repository and invoke the `plannotator-annotate` skill on it, then act on the annotations.
 - **Otherwise:** print it inline and ask for changes.
@@ -56,13 +56,13 @@ Iterate until the user approves. Write no file before approval.
 ### Write
 
 1. **Decision records:** `docs/decisions/YYYYMMDD-<title>.md` from `templates/decision.md`, dated today, status `proposed`, `Change` set to the change id.
-2. **`docs/changes/<id>/design.md`** from `templates/design.md`: the durable decisions, each linking its record; the Target Design if there is one; the approved slices, with unticked acceptance criteria and the spec-change entries each ships. Leave each slice's tracker item line for the next step.
+2. **`docs/changes/<id>/design.md`** from `templates/design.md`: the durable decisions, each linking its record; the Target Design if there is one; the approved stories under `## Stories`, each headed by its type, with unticked acceptance criteria and the spec-change entries each ships. Leave each story's tracker item line for the next step.
 3. **`spec-changes.md`:** revise it where the design settled something the requirements left open, or found a requirement that needs to change. Tell the user what changed and why; the PRD's agreement covered the earlier version.
 
-### Create the slices' tracker items
+### Create the stories' tracker items
 
-One item per slice, following [REFERENCE.md](REFERENCE.md#tracker-items), each linked to the change folder and, where the tracker supports it, a sub-item of the change's item. Write each item into its slice's tracker item line. With no tracker or no `gh`, print them.
+One item per story, of the matching type where the tracker has types, following [REFERENCE.md](REFERENCE.md#tracker-items), each linked to the change folder and, where the tracker supports it, a sub-item of the change's item. Write each item into its story's tracker item line. With no tracker or no `gh`, print them.
 
 ### Hand off
 
-Commit the design, the decision records and any spec-change revisions on the change's branch, then open one PR for the change's planning (with what `delta-requirements` committed), stating "No behavior change". Name `delta-implementation` as the next step, starting with Slice 1 once the PR merges.
+Commit the design, the decision records and any spec-change revisions on the change's branch, then open one PR for the change's planning (with what `delta-requirements` committed), stating "No behavior change". Name `delta-implementation` as the next step, starting with the first story once the PR merges.

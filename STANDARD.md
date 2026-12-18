@@ -1,6 +1,6 @@
 # The Delta Documentation Standard
 
-Version 0.4.1 (draft, 2026-12-18)
+Version 0.5.0 (draft, 2026-12-18)
 
 A convention for keeping a repository's documentation true as the software changes. It is plain markdown in the repository, needs no tool to adopt, and works on existing codebases. The `delta-*` skills in this repository carry it out.
 
@@ -21,7 +21,7 @@ flowchart LR
     direction LR
     D1[1. delta-discovery] --> D2[2. delta-requirements] --> D3[3. delta-design]
     D3 --> D4[4. delta-implementation] --> D5[5. delta-review]
-    D5 -->|next slice| D4
+    D5 -->|next story| D4
     D5 --> D6[6. delta-archive]
   end
   L --> D1
@@ -34,10 +34,10 @@ flowchart LR
 | --- | --- | --- | --- |
 | 1 | `delta-discovery` | A problem or idea needs shaping | Shared understanding; notes for the PRD |
 | 2 | `delta-requirements` | The problem is understood | `changes/<id>/prd.md`, a first `spec-changes.md` |
-| 3 | `delta-design` | The PRD is agreed | `changes/<id>/design.md`, proposed ADRs, tracker items |
-| 4 | `delta-implementation` | A slice is ready to build | Code, plus the living-doc updates, in one PR per slice |
+| 3 | `delta-design` | The PRD is agreed | `changes/<id>/design.md` with its stories, proposed ADRs, tracker items |
+| 4 | `delta-implementation` | A story is ready to build | Code, plus the living-doc updates, in one PR per story |
 | 5 | `delta-review` | A PR is open | Findings, including whether the docs kept up |
-| 6 | `delta-archive` | The last slice has merged | Specs merged, ADRs accepted, a changelog entry, the folder archived |
+| 6 | `delta-archive` | The last story has merged | Specs merged, ADRs accepted, a changelog entry, the folder archived |
 
 Outside any change:
 
@@ -129,10 +129,18 @@ A change's id is a short slug, for example `saved-searches`. A tracker id, if th
 | File | Written by | Holds |
 | --- | --- | --- |
 | `prd.md` | `delta-requirements` | Why and what: goals, users, scope and non-scope, hypotheses, milestones |
-| `design.md` | `delta-design` | How: durable decisions, the target design where the structure changes, and the vertical slices that deliver it |
+| `design.md` | `delta-design` | How: durable decisions, the target design where the structure changes, and the stories that deliver it |
 | `spec-changes.md` | `delta-requirements`, refined by `delta-design` | The exact edits this change makes to the capability specs |
 
 New decisions start as `proposed` records in `docs/decisions/`, linked from `design.md`.
+
+`design.md` breaks the work into **stories**, the same kinds of item a tracker holds, in the order they are built:
+
+- **User story:** behavior a user gains, written as `As <role>, I can <do something>, so <outcome>`, with acceptance criteria.
+- **Bug:** what happens, what should happen, and how to reproduce it, with acceptance criteria.
+- **Chore:** work with no user-facing outcome of its own (tooling, upgrades, restructuring), with why it is needed and acceptance criteria.
+
+Each story ships as one PR and is demoable or verifiable on its own once merged.
 
 ### spec-changes.md
 
@@ -160,16 +168,16 @@ A capability file that does not exist yet is created by its ADDED entries.
 
 ### Applying the changes
 
-The living layer is updated **in the same PR as the code**, slice by slice:
+The living layer is updated **in the same PR as the code**, story by story:
 
-- A slice PR that ships behavior applies the matching entries of `spec-changes.md` to the capability specs, and updates `docs/architecture/` if the structure changed.
-- A slice PR ticks the acceptance criteria it meets in `design.md`, in the same PR. A criterion left unticked after it is met is a doc the PR made untrue.
+- A story PR that ships behavior applies the matching entries of `spec-changes.md` to the capability specs, and updates `docs/architecture/` if the structure changed.
+- A story PR ticks the acceptance criteria it meets in `design.md`, in the same PR. A criterion left unticked after it is met is a doc the PR made untrue.
 - `spec-changes.md` is not edited to record progress. Whether an entry is applied is read from the spec itself: ADDED and MODIFIED text present, REMOVED requirements absent.
 - If the build departs from the plan, update `spec-changes.md` in the same PR so it describes what was actually built.
 
 ### Archiving
 
-When the last slice merges, `delta-archive`:
+When the last story merges, `delta-archive`:
 
 1. Applies any entries of `spec-changes.md` that are not yet in the specs, and reports them.
 2. Moves the change's `proposed` decisions to `accepted`, or to `superseded` if dropped.
@@ -181,7 +189,7 @@ Archived changes are never edited.
 
 ## Trackers
 
-The repository is the source of truth. A tracker (GitHub Issues, Shortcut, Linear) only gets tracking items: a short summary and a link to `docs/changes/<id>/`, with one item per slice when the tracker supports sub-items. When the change is archived, `delta-archive` repoints those links at `docs/archive/YYYYMMDD-<id>/`.
+The repository is the source of truth. A tracker (GitHub Issues, Shortcut, Linear) only gets tracking items: a short summary and a link to `docs/changes/<id>/`, with one item per story, of the matching type, as sub-items when the tracker supports them. When the change is archived, `delta-archive` repoints those links at `docs/archive/YYYYMMDD-<id>/`.
 
 A tracker item MAY exist before its change folder, for work that still needs shaping: an open question, a gap someone noticed, a fix not yet specified. It holds a short statement of the problem and nothing the change will later decide. When `delta-requirements` creates the change folder, it links the item to it, and from then on the item follows the rules above.
 

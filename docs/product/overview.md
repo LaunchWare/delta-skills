@@ -8,7 +8,7 @@ AI-assisted development produces documents fast, and they go stale just as fast.
 
 ## Users
 
-- **The developer running the lifecycle by hand:** shapes changes, builds slices and keeps docs current, with the `delta-*` skills in any agent harness.
+- **The developer running the lifecycle by hand:** shapes changes, builds their stories and keeps docs current, with the `delta-*` skills in any agent harness.
 - **delta-v:** LaunchWare's proprietary software factory. Its verbs run the skills by default, and a repository can replace a verb's prompt. The standard and the skills are open and do not depend on it.
 - **Client teams:** adopt the standard in their own repositories, with or without the skills or delta-v.
 
@@ -36,5 +36,5 @@ None recorded.
 - **Requirement:** a SHALL statement in a capability spec, with at least one scenario.
 - **Spec changes:** the exact edits a change makes to the capability specs, in `spec-changes.md`.
 - **Decision:** an architecture decision record in `docs/decisions/`, with a status of proposed, accepted or superseded.
-- **Slice:** a thin vertical piece of a change that ships as one PR.
+- **Story:** a user story, bug or chore in a change's design, which ships as one PR.
 - **Verb:** a unit of SDLC work delta-v, LaunchWare's proprietary software factory, performs, such as `plan` or `review`.

@@ -50,19 +50,19 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 - **When** it finishes
 - **Then** it names `delta-implementation` as the next step
 
-### ADDED Requirement: Slice PRs Update the Living Docs
+### ADDED Requirement: Story PRs Update the Living Docs
 
-`delta-implementation` SHALL treat updating the living docs a slice makes untrue as part of done, in the same PR as the code, and SHALL tick the slice's acceptance criteria that the PR meets.
+`delta-implementation` SHALL treat updating the living docs a story makes untrue as part of done, in the same PR as the code, and SHALL tick the story's acceptance criteria that the PR meets.
 
-#### Scenario: A slice changes behavior
+#### Scenario: A story changes behavior
 
-- **Given** a slice that ships behavior described in `spec-changes.md`
+- **Given** a story that ships behavior described in `spec-changes.md`
 - **When** its PR is opened
 - **Then** the PR applies those entries to the capability specs
 
-#### Scenario: A slice meets its criteria
+#### Scenario: A story meets its criteria
 
-- **Given** a slice whose PR meets two of its three acceptance criteria
+- **Given** a story whose PR meets two of its three acceptance criteria
 - **When** the PR is opened
 - **Then** those two are ticked in `design.md` and the third is left open
 
@@ -70,9 +70,9 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 
 `delta-archive` SHALL apply any spec changes not yet in the specs, settle the change's proposed decisions, write a `CHANGELOG.md` entry, and move the folder to `docs/archive/YYYYMMDD-<id>/`, repointing its tracker items there. Applying spec changes SHALL be idempotent.
 
-#### Scenario: Some entries were applied by slice PRs
+#### Scenario: Some entries were applied by story PRs
 
-- **Given** a change whose slices applied some of its spec changes
+- **Given** a change whose stories applied some of its spec changes
 - **When** `delta-archive` runs
 - **Then** it applies only the remaining entries and reports which ones they were
 

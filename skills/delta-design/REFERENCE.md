@@ -13,23 +13,29 @@ The standard's Decisions section is the source of these rules.
 - **Alternatives Considered:** the alternatives you and the user weighed, and why each lost. Never invent alternatives nobody considered.
 - **Consequences:** what becomes easier, what becomes harder, and what is now ruled out.
 
-## Slices
+## Stories
 
-Each slice is a tracer bullet:
+Write the work as the kinds of item a tracker holds, in the order they are built:
 
-- **It cuts through every layer** the change touches (schema, server, interface, tests, docs), not one layer at a time. A slice that only adds a table or only adds a screen is horizontal; fold it into the slice that first uses it.
-- **It is demoable or verifiable on its own,** once merged, with no later slice.
+- **User story:** behavior a user gains. Most of a change is user stories.
+- **Bug:** behavior that is wrong today and that this change fixes.
+- **Chore:** work with no user-facing outcome of its own, such as tooling, an upgrade or a restructuring that a later story needs.
+
+Cut each user story as a thin vertical slice (a tracer bullet). The term is guidance for you; it never appears in `design.md` or a tracker item.
+
+- **It cuts through every layer** the change touches (schema, server, interface, tests, docs), not one layer at a time. A story that only adds a table or only adds a screen is horizontal; fold it into the story that first uses it, or, if it must land first, make it a chore and say which story needs it.
+- **It is demoable or verifiable on its own,** once merged, with no later story.
 - **It ships as one PR**, which also applies the spec-change entries it ships and updates `docs/architecture/` if it changes the structure.
-- **Many thin slices beat a few thick ones.** The first slice is the thinnest path that proves the design end to end; later slices add the edge cases, errors and polish.
-- **No file or function names** that later slices are likely to change. Do name durable things: route paths, schema shapes, model names.
+- **Many thin stories beat a few thick ones.** The first is the thinnest path that proves the design end to end; later stories add the edge cases, errors and polish.
+- **No file or function names** that later stories are likely to change. Do name durable things: route paths, schema shapes, model names.
 
-Write each slice as:
+Write each story as the design template shows for its type:
 
-- **Title:** the outcome, short.
-- **Objective:** a user story, `As <role>, I can <do something>, so <outcome>.`
-- **A paragraph** on what the functionality accomplishes and what it leaves to later slices.
-- **Acceptance Criteria:** checkboxes, each one observable and free of implementation detail, unticked. They are ticked in the PR that meets them.
-- **Spec changes applied:** the `spec-changes.md` entries, by heading, that this slice ships.
+- **User story:** `### User story: <title>`, the title naming the outcome. Then `As <role>, I can <do something>, so <outcome>`, a paragraph on what it accomplishes and what it leaves to later stories, and acceptance criteria.
+- **Bug:** `### Bug: <title>`, the title naming the wrong behavior. Then what happens, what should happen, how to reproduce it, and acceptance criteria.
+- **Chore:** `### Chore: <title>`. Then why it is needed, and acceptance criteria.
+
+For every type: acceptance criteria are checkboxes, each observable and free of implementation detail, unticked; they are ticked in the PR that meets them. List the `spec-changes.md` entries, by heading, that the story ships.
 
 ## Tracker items
 
@@ -39,18 +45,18 @@ The link to the change folder is its URL on the default branch, `https://github.
 
 ### GitHub Issues
 
-Create one item per slice:
+Create one item per story, labelled by its type where the repository has labels for them (`enhancement` for a user story, `bug`, and a chore label if one exists):
 
 ```sh
-gh issue create --title "<slice title>" --body "<the slice's objective>
+gh issue create --title "<story title>" --label <type label> --body "<the user story, the bug's expected behavior, or the chore's reason>
 
-Slice <n> of [docs/changes/<id>](<folder url>). Part of #<change item>."
+A story of [docs/changes/<id>](<folder url>). Part of #<change item>."
 ```
 
-Make it a sub-issue of the change's item. The API takes the slice item's id, not its number:
+Make it a sub-issue of the change's item. The API takes the story item's id, not its number:
 
 ```sh
-id=$(gh api repos/<owner>/<repo>/issues/<slice item> --jq .id)
+id=$(gh api repos/<owner>/<repo>/issues/<story item> --jq .id)
 gh api repos/<owner>/<repo>/issues/<change item>/sub_issues -F sub_issue_id="$id"
 ```
 
@@ -61,7 +67,7 @@ If the sub-issue call fails (the feature is unavailable on the repository), the 
 Print, for the user to file:
 
 ```text
-Slice <n> of <id>: <slice title>
-Summary: <the slice's objective>
+<Type> for <id>: <story title>
+Summary: <the user story, the bug's expected behavior, or the chore's reason>
 Link: <folder url>
 ```

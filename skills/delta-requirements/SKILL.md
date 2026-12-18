@@ -55,7 +55,7 @@ Work on a new branch, named as `AGENTS.md` says branches are named (for an issue
 
 Format the files with the repository's own markdown formatter and linter, if it has them, and match how its existing docs are written.
 
-New domain terms are added to the overview's glossary by the slice PR that introduces them, not now. List them in the PRD so `delta-design` can assign them to a slice.
+New domain terms are added to the overview's glossary by the story PR that introduces them, not now. List them in the PRD so `delta-design` can assign them to a story.
 
 ### Agree
 

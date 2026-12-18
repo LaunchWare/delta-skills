@@ -1,6 +1,6 @@
 # Spec Changes: <id>
 
-The exact edits this change makes to the capability specs. Each entry carries the full text it will have in the spec. Slice PRs apply entries as they ship; `delta-archive` applies anything left and then freezes this file in the archive.
+The exact edits this change makes to the capability specs. Each entry carries the full text it will have in the spec. Story PRs apply entries as they ship; `delta-archive` applies anything left and then freezes this file in the archive.
 
 Operations: ADDED, MODIFIED (full replacement text), REMOVED (with a reason), RENAMED.
 
