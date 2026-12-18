@@ -93,9 +93,10 @@ In this order, so each step can link to the one before:
    document's date, or `git log` of the passage or code that settled it. One record per
    decision as it stands today; earlier versions of it are rejected alternatives in its
    Alternatives Considered. An alternative that was deferred rather than rejected goes in
-   Consequences, with what would bring it back.
+   Consequences, with what would bring it back. List only alternatives a source document
+   or the history names; if none were written down, say so rather than supply some.
 3. **Product overview**, including known limitations, then **capability specs** for
-   behavior that exists today.
+   behavior that exists today. Give each behavior one owning spec; others link to it.
 4. **Architecture overview:** current structure only, rewritten from the code. Never copy
    an interface or snippet from a source document; they go stale first.
 5. **Open change**, if there is planned work: `docs/changes/<id>/prd.md`, `design.md` and
@@ -103,7 +104,8 @@ In this order, so each step can link to the one before:
 6. **References:** repoint every citation found during the inventory to the new living doc
    or decision.
 7. **Entry points:** add `templates/agents-section.md` to `AGENTS.md`, below any
-   tool-managed block and without touching it. Apply the same to harness-specific copies of
+   tool-managed block and without touching it, at the heading level the file already uses
+   for its top sections. Apply the same to harness-specific copies of
    `AGENTS.md`. Replace a README that is generator boilerplate, if the user approved it.
 
 Follow the standard's rules for the living layer: present tense, no history in living docs, specs within about three
@@ -116,6 +118,9 @@ pages, a one-sentence summary under each spec title.
   (`git diff -M --stat <base> -- docs/archive/` shows only renames).
 - Every relative link in the new docs resolves.
 - No living doc describes something the code does not do.
+- No new or changed file is left unformatted, if the repository runs a formatter.
+- When several workers wrote the docs, each spec's summary line matches the product
+  overview's line for it, and no requirement name repeats within a spec.
 
 ### Hand off
 

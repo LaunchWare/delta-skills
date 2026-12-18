@@ -37,7 +37,9 @@ unbuilt work becomes an open change, and the old documents are archived.
       change for any planned work
 - [ ] The old PRD and design documents are in `docs/archive/`, unchanged
 - [ ] nextnotes' `AGENTS.md` has the documentation section
-- [ ] Dan reviewed the proposed split before it was written
+- [x] Dan reviewed the proposed split before it was written
+
+The first three are met in nextnotes PR #139, open for review.
 
 ### Slice 2: Requirements and design
 
