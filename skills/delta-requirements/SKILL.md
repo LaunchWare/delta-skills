@@ -47,11 +47,13 @@ A short slug naming the outcome, such as `saved-searches`. It must not match a f
 
 ### Write the change
 
-Work on a new branch named after the change id. Then write:
+Work on a new branch, named as `AGENTS.md` says branches are named (for an issue, usually by its tracker id), or after the change id if it says nothing. Then write:
 
 1. **`docs/changes/<id>/prd.md`** from `templates/prd.md`, status `draft`. Fill in the tracker item row. Mark each feature as needed for launch or after launch. Leave out template sections that have nothing to say rather than filling them with placeholders, except the Goals, scope and Milestones sections, which every PRD has.
 2. **`docs/changes/<id>/spec-changes.md`** from `templates/spec-changes.md`, with the rules in [REFERENCE.md](REFERENCE.md#writing-spec-changes). Every feature in the PRD is covered by at least one entry, and every entry traces to a feature.
 3. **The known limitation**, if the change plans to fix one: delete its bullet from `docs/product/overview.md`, and name it in the PRD's Goals and Context. If none are left, write "None recorded." under the heading.
+
+Format the files with the repository's own markdown formatter and linter, if it has them, and match how its existing docs are written.
 
 New domain terms are added to the overview's glossary by the slice PR that introduces them, not now. List them in the PRD so `delta-design` can assign them to a slice.
 
