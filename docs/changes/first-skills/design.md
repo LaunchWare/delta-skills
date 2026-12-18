@@ -8,6 +8,7 @@
 - **Skill descriptions** state the skill's position in the lifecycle and which skill comes before and after it ([skills named by lifecycle stage](../../decisions/20261218-skills-named-by-lifecycle-stage.md)).
 - **Templates** are read from this repository's `templates/` when available, and each skill bundles a copy as a fallback so it works when installed alone.
 - **Deterministic steps** (the lint, applying spec changes) are scripts in `scripts/`, called by the skills and later by delta-v ([plain markdown, not the OpenSpec CLI](../../decisions/20261218-plain-markdown-not-the-openspec-cli.md)).
+- **Markdown** in this repository is formatted by Prettier, one paragraph per line, and checked by markdownlint, both run by `pnpm check` locally and in CI ([decision](../../decisions/20261218-prettier-and-markdownlint-one-paragraph-per-line.md)).
 - **Installation** uses the same `skills` CLI setup as [ai-skills](https://github.com/dpickett/ai-skills). The migrated skills are removed from ai-skills once their delta-* replacements are installed.
 
 ## Slices
@@ -25,7 +26,7 @@ The skill reads the code and the existing documents, proposes the living layer f
 - [ ] nextnotes' `AGENTS.md` has the documentation section
 - [x] Dan reviewed the proposed split before it was written
 
-The first three are met in nextnotes PR #139, open for review.
+The first three are met in nextnotes PR #139, open for review, and are ticked when it merges. The run also changed the standard (0.2 to 0.4) and the skill; the frictions behind each change are in the commit history of this change.
 
 ### Slice 2: Requirements and design
 
@@ -33,17 +34,23 @@ The first three are met in nextnotes PR #139, open for review.
 
 Migrates `write-prd` to `delta-requirements` and `prd-to-sdd` to `delta-design`, writing to the change folder and creating tracking items through the GitHub adapter (or printing them).
 
+Both skills are run by hand on one real nextnotes change: which status counts as waiting on a stock vault, found during onboarding and recorded there as a known limitation. Its tracker item is filed before the change folder exists, as the standard allows for work still being shaped, so `delta-requirements` is tested on linking an existing item rather than creating one. `delta-design` writes a Target Design section only if the change alters nextnotes' structure.
+
 #### Acceptance Criteria
 
 - [ ] Both skills write only inside `docs/changes/<id>/` and `docs/decisions/`
 - [ ] `delta-design` creates `proposed` decision records for durable decisions
 - [ ] Tracker items link back to the change folder
+- [ ] `delta-requirements` links an existing tracker item instead of filing a second one
+- [ ] Applying the change removes the known limitation it fixes from the product overview
 
 ### Slice 3: Implementation and review
 
 **Objective:** As Dan, slice PRs carry their doc updates, and review flags the ones that don't.
 
-Migrates `do-work` to `delta-implementation` and `pr-review` to `delta-review`, and adds the Tier 1 lint script with a CI step in nextnotes.
+Migrates `do-work` to `delta-implementation` and `pr-review` to `delta-review`, and adds the Tier 1 lint with a CI step in nextnotes.
+
+The lint is built as markdownlint custom rules beside this repository's markdownlint config, so `pnpm check` runs it here and an adopting repository runs it with the same command it uses for markdownlint. Prettier and markdownlint are already in place here; nextnotes gains markdownlint and the custom rules in this slice.
 
 #### Acceptance Criteria
 
