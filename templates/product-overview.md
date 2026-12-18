@@ -28,6 +28,6 @@ Ways the product falls short today that no change plans to fix. Each says what h
 
 ## Glossary
 
-Domain terms, spelled out. Define anything a newcomer would find ambiguous.
+Domain terms, spelled out. Define anything a newcomer would find ambiguous. Pick one word per concept and list the synonyms to avoid. Bold another glossary term when a definition uses it.
 
-- **<Term>:** ...
+- **<Term>:** <what it is, in one or two sentences>. _Avoid:_ <synonyms>

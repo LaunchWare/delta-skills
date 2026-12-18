@@ -28,7 +28,7 @@ The rule for the order: do each step by hand before delta-v automates it.
 
 ## What This Change Isn't
 
-- Wiring delta-v's verbs to the skills. That lands with delta-v's own slices.
+- Wiring delta-v's verbs to the skills. That lands with delta-v's own stories.
 - A Shortcut adapter. It arrives when Synchrony is onboarded.
 - Onboarding client repositories.
 

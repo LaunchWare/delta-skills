@@ -1,6 +1,6 @@
 ---
 name: delta-onboarding
-description: Adopt the Delta Documentation Standard in an existing repository by building its living layer (product overview, capability specs, architecture overview, decision records) from the code and any existing PRDs or design documents, then archiving the originals unchanged. Runs once per repository, before the change lifecycle; afterwards hand off to delta-discovery or delta-requirements (or delta-implementation when onboarding leaves an open change with slices). Use when a repository has no docs/product, docs/architecture and docs/decisions yet, or when the user wants to onboard, adopt the standard, or split a large legacy design document into living docs.
+description: Adopt the Delta Documentation Standard in an existing repository by building its living layer (product overview, capability specs, architecture overview, decision records) from the code and any existing PRDs or design documents, then archiving the originals unchanged. Runs once per repository, before the change lifecycle; afterwards hand off to delta-discovery or delta-requirements (or delta-implementation when onboarding leaves an open change with stories). Use when a repository has no docs/product, docs/architecture and docs/decisions yet, or when the user wants to onboard, adopt the standard, or split a large legacy design document into living docs.
 ---
 
 # delta-onboarding
@@ -55,7 +55,7 @@ In this order, so each step can link to the one before:
 2. **Decisions:** `docs/decisions/YYYYMMDD-<title>.md` from `templates/decision.md`, status `accepted`, `Change` set to `none (recorded at onboarding from <archived path>)`. The file name and the Date row are both the date the decision was made: the source document's date, or `git log` of the passage or code that settled it. One record per decision as it stands today; earlier versions of it are rejected alternatives in its Alternatives Considered. An alternative that was deferred rather than rejected goes in Consequences, with what would bring it back. List only alternatives a source document or the history names; if none were written down, say so rather than supply some.
 3. **Product overview**, including known limitations, then **capability specs** for behavior that exists today. Give each behavior one owning spec; others link to it.
 4. **Architecture overview:** current structure only, rewritten from the code. Never copy an interface or snippet from a source document; they go stale first.
-5. **Open change**, if there is planned work: `docs/changes/<id>/prd.md`, `design.md` and `spec-changes.md`. Link existing tracker items from the slices. Tick the acceptance criteria the code on the default branch already meets.
+5. **Open change**, if there is planned work: `docs/changes/<id>/prd.md`, `design.md` and `spec-changes.md`. Write the planned work as user stories, bugs and chores, and link existing tracker items from them. Tick the acceptance criteria the code on the default branch already meets.
 6. **References:** repoint every citation found during the inventory to the new living doc or decision.
 7. **Entry points:** add `templates/agents-section.md` to `AGENTS.md`, below any tool-managed block and without touching it, at the heading level the file already uses for its top sections. Apply the same to harness-specific copies of `AGENTS.md`. Replace a README that is generator boilerplate, if the user approved it.
 
@@ -72,4 +72,4 @@ Follow the standard's rules for the living layer: present tense, no history in l
 
 ### Hand off
 
-Open a pull request with the result, listing the archived documents, the disagreements the specs resolved in the code's favor, the findings, and any in-flight PRs with what each must now edit instead. Then name the next skill: `delta-implementation` if onboarding opened a change with slices ready to build, `delta-requirements` if a change needs a PRD, otherwise `delta-discovery`.
+Open a pull request with the result, listing the archived documents, the disagreements the specs resolved in the code's favor, the findings, and any in-flight PRs with what each must now edit instead. Then name the next skill: `delta-implementation` if onboarding opened a change with stories ready to build, `delta-requirements` if a change needs a PRD, otherwise `delta-discovery`.

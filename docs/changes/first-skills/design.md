@@ -11,11 +11,15 @@
 - **Markdown** in this repository is formatted by Prettier, one paragraph per line, and checked by markdownlint, both run by `pnpm check` locally and in CI ([decision](../../decisions/20261218-prettier-and-markdownlint-one-paragraph-per-line.md)).
 - **Installation** uses the same `skills` CLI setup as [ai-skills](https://github.com/dpickett/ai-skills). The migrated skills are removed from ai-skills once their delta-* replacements are installed.
 
-## Slices
+## Stories
 
-### Slice 1: Onboard nextnotes
+### User story: Onboard nextnotes
 
-**Objective:** As Dan, I can run `delta-onboarding` on nextnotes and get a living layer, so a PRD and eight software design documents, written one change at a time, stop being the only description of the system.
+**Blocked by:** none.
+
+**As a** developer running the lifecycle by hand\
+**I want to** run `delta-onboarding` on nextnotes and get a living layer\
+**So that** a PRD and eight software design documents, written one change at a time, stop being the only description of the system
 
 The skill reads the code and the existing documents, proposes the living layer for review, then writes it. nextnotes has a longer history of shipped work than any other candidate, so it tests what a single design document cannot: documents that overlap, later ones that revise earlier ones, and a mix of shipped and planned work. Current behavior becomes capability specs and the architecture overview, settled choices become accepted decisions, unbuilt work becomes an open change, and the old documents are archived.
 
@@ -28,9 +32,13 @@ The skill reads the code and the existing documents, proposes the living layer f
 
 The work is nextnotes PR #139. The run also changed the standard (0.2 to 0.4) and the skill; the frictions behind each change are in the commit history of this change.
 
-### Slice 2: Requirements and design
+### User story: Requirements and design
 
-**Objective:** As Dan, I can shape a change into a PRD, spec changes and a sliced design inside `docs/changes/<id>/`.
+**Blocked by:** none.
+
+**As a** developer running the lifecycle by hand\
+**I want to** shape a change into a PRD, spec changes and a design of user stories, bugs and chores inside `docs/changes/<id>/`\
+**So that** product folks and the tracker see the work in the terms they already use
 
 Migrates `write-prd` to `delta-requirements` and `prd-to-sdd` to `delta-design`, writing to the change folder and creating tracking items through the GitHub adapter (or printing them).
 
@@ -38,19 +46,23 @@ Both skills are run by hand on one real nextnotes change: which status counts as
 
 #### Acceptance Criteria
 
-- [ ] Both skills write only inside `docs/changes/<id>/` and `docs/decisions/`
+- [x] Both skills write only inside `docs/changes/<id>/` and `docs/decisions/`, except for removing a known limitation the change plans to fix
 - [ ] `delta-design` creates `proposed` decision records for durable decisions
-- [ ] Tracker items link back to the change folder
-- [ ] `delta-requirements` links an existing tracker item instead of filing a second one
-- [ ] Opening the change removes the known limitation it plans to fix from the product overview, since a known limitation is one no change plans
+- [x] Tracker items link back to the change folder
+- [x] `delta-requirements` links an existing tracker item instead of filing a second one
+- [x] Opening the change removes the known limitation it plans to fix from the product overview, since a known limitation is one no change plans
 
-### Slice 3: Implementation and review
+### User story: Implementation and review
 
-**Objective:** As Dan, slice PRs carry their doc updates, and review flags the ones that don't.
+**Blocked by:** Requirements and design.
+
+**As a** developer running the lifecycle by hand\
+**I want to** have each story's PR carry its doc updates\
+**So that** the living docs stay true, with review flagging the PRs that don't
 
 Migrates `do-work` to `delta-implementation` and `pr-review` to `delta-review`, and adds the Tier 1 lint with a CI step in nextnotes.
 
-The lint is built as markdownlint custom rules beside this repository's markdownlint config, so `pnpm check` runs it here and an adopting repository runs it with the same command it uses for markdownlint. Prettier and markdownlint are already in place here; nextnotes gains markdownlint and the custom rules in this slice.
+The lint is built as markdownlint custom rules beside this repository's markdownlint config, so `pnpm check` runs it here and an adopting repository runs it with the same command it uses for markdownlint. Prettier and markdownlint are already in place here and in nextnotes; nextnotes gains the custom rules in this story.
 
 #### Acceptance Criteria
 
@@ -58,9 +70,13 @@ The lint is built as markdownlint custom rules beside this repository's markdown
 - [ ] `delta-review` reports undocumented behavior changes as findings
 - [ ] The lint runs in nextnotes' CI
 
-### Slice 4: Archive
+### User story: Archive
 
-**Objective:** As Dan, I can close a change and have the living layer, decisions and changelog brought up to date.
+**Blocked by:** Implementation and review.
+
+**As a** developer running the lifecycle by hand\
+**I want to** close a change\
+**So that** the living layer, decisions and changelog are brought up to date
 
 Adds `delta-archive` and the script that applies spec changes.
 
@@ -70,9 +86,13 @@ Adds `delta-archive` and the script that applies spec changes.
 - [ ] A `CHANGELOG.md` entry is written from the spec changes
 - [ ] The folder moves to `docs/archive/YYYYMMDD-<id>/`, and its tracker items point there
 
-### Slice 5: Discovery and audit
+### User story: Discovery and audit
 
-**Objective:** As Dan, the lifecycle has a front door and a periodic check.
+**Blocked by:** none.
+
+**As a** developer running the lifecycle by hand\
+**I want to** shape an idea before it is a change, and check the docs against the code from time to time\
+**So that** the lifecycle has a front door and a periodic check
 
 Migrates `architectural-interview` to `delta-discovery` and the drift part of `improve-architecture` to `delta-audit`.
 

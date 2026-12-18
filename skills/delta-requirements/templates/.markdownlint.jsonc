@@ -1,0 +1,11 @@
+{
+  // The repository's rules, plus two exceptions for templates: they hold
+  // <placeholders>, which read as inline HTML, and fragments such as the
+  // AGENTS.md section, which start below the top heading. Self-contained, so
+  // a skill's bundled copy works wherever it is installed.
+  "extends": "markdownlint/style/prettier",
+  "line-length": false,
+  "no-duplicate-heading": { "siblings_only": true },
+  "no-inline-html": false,
+  "first-line-heading": false,
+}
