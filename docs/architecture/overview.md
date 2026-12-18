@@ -31,5 +31,5 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 - A template changes in the same PR as the part of `STANDARD.md` that defines its format.
 - A skill's bundled templates are identical to `templates/` (`scripts/sync-skill-templates.sh --check`).
 - `STANDARD.md`, `templates/` and `skills/` are open and name no proprietary product.
-- `STANDARD.md` carries a semantic version. A change to a required format is a major
-  version once the standard reaches 1.0.
+- `STANDARD.md` carries a semantic version, by the rules in its introduction. A change to a
+  format bumps the version in the same PR, and a repository's `AGENTS.md` names it.

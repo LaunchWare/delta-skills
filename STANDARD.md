@@ -1,12 +1,19 @@
 # The Delta Documentation Standard
 
-Version 0.2.0 (draft, 2026-12-18)
+Version 0.3.0 (draft, 2026-12-18)
 
 A convention for keeping a repository's documentation true as the software changes. It is
 plain markdown in the repository, needs no tool to adopt, and works on existing codebases.
 The `delta-*` skills in this repository carry it out.
 
 The words SHALL, SHALL NOT and SHOULD in this document are used as in RFC 2119.
+
+The standard follows [semantic versioning](https://semver.org). A major version is a change
+that leaves a conforming repository out of conformance, such as a required file moving or a
+format changing. A minor version adds something a repository may adopt and need not. A patch
+changes wording and no rule. Before 1.0, a change that breaks conformance bumps the minor
+version. A repository names the version it follows as major.minor in the documentation
+section of its `AGENTS.md`.
 
 ---
 
