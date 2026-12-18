@@ -15,7 +15,9 @@
 
 ### User story: Onboard nextnotes
 
-As Dan, I can run `delta-onboarding` on nextnotes and get a living layer, so a PRD and eight software design documents, written one change at a time, stop being the only description of the system.
+**As a** developer running the lifecycle by hand\
+**I want to** run `delta-onboarding` on nextnotes and get a living layer\
+**So that** a PRD and eight software design documents, written one change at a time, stop being the only description of the system
 
 The skill reads the code and the existing documents, proposes the living layer for review, then writes it. nextnotes has a longer history of shipped work than any other candidate, so it tests what a single design document cannot: documents that overlap, later ones that revise earlier ones, and a mix of shipped and planned work. Current behavior becomes capability specs and the architecture overview, settled choices become accepted decisions, unbuilt work becomes an open change, and the old documents are archived.
 
@@ -30,7 +32,9 @@ The work is nextnotes PR #139. The run also changed the standard (0.2 to 0.4) an
 
 ### User story: Requirements and design
 
-As Dan, I can shape a change into a PRD, spec changes and a design of user stories, bugs and chores inside `docs/changes/<id>/`, so product folks and the tracker see the work in the terms they already use.
+**As a** developer running the lifecycle by hand\
+**I want to** shape a change into a PRD, spec changes and a design of user stories, bugs and chores inside `docs/changes/<id>/`\
+**So that** product folks and the tracker see the work in the terms they already use
 
 Migrates `write-prd` to `delta-requirements` and `prd-to-sdd` to `delta-design`, writing to the change folder and creating tracking items through the GitHub adapter (or printing them).
 
@@ -46,7 +50,9 @@ Both skills are run by hand on one real nextnotes change: which status counts as
 
 ### User story: Implementation and review
 
-As Dan, I can rely on each story's PR carrying its doc updates, because review flags the ones that don't.
+**As a** developer running the lifecycle by hand\
+**I want to** have each story's PR carry its doc updates\
+**So that** the living docs stay true, with review flagging the PRs that don't
 
 Migrates `do-work` to `delta-implementation` and `pr-review` to `delta-review`, and adds the Tier 1 lint with a CI step in nextnotes.
 
@@ -60,7 +66,9 @@ The lint is built as markdownlint custom rules beside this repository's markdown
 
 ### User story: Archive
 
-As Dan, I can close a change and have the living layer, decisions and changelog brought up to date.
+**As a** developer running the lifecycle by hand\
+**I want to** close a change\
+**So that** the living layer, decisions and changelog are brought up to date
 
 Adds `delta-archive` and the script that applies spec changes.
 
@@ -72,7 +80,9 @@ Adds `delta-archive` and the script that applies spec changes.
 
 ### User story: Discovery and audit
 
-As Dan, I can shape an idea before it is a change, and check the docs against the code from time to time, so the lifecycle has a front door and a periodic check.
+**As a** developer running the lifecycle by hand\
+**I want to** shape an idea before it is a change, and check the docs against the code from time to time\
+**So that** the lifecycle has a front door and a periodic check
 
 Migrates `architectural-interview` to `delta-discovery` and the drift part of `improve-architecture` to `delta-audit`.
 

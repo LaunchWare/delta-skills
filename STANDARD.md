@@ -136,11 +136,11 @@ New decisions start as `proposed` records in `docs/decisions/`, linked from `des
 
 `design.md` breaks the work into **stories**, the same kinds of item a tracker holds, in the order they are built:
 
-- **User story:** behavior a user gains, written as `As <role>, I can <do something>, so <outcome>`, with acceptance criteria.
+- **User story:** behavior a user gains, written as "As a", "I want to" and "So that", each on its own line, with acceptance criteria.
 - **Bug:** what happens, what should happen, and how to reproduce it, with acceptance criteria.
 - **Chore:** work with no user-facing outcome of its own (tooling, upgrades, restructuring), with why it is needed and acceptance criteria.
 
-Each story ships as one PR and is demoable or verifiable on its own once merged.
+Acceptance criteria state functional outcomes, not interface elements or implementation. Each story ships as one PR and is demoable or verifiable on its own once merged.
 
 ### spec-changes.md
 

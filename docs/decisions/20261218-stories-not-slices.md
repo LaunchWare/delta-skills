@@ -13,7 +13,7 @@
 
 ## Decision
 
-`design.md` lists the change's work under `## Stories`, in build order. Each story is a user story, a bug or a chore, headed `### User story: <title>`, `### Bug: <title>` or `### Chore: <title>`, and each type has its own shape: a user story states `As <role>, I can <do something>, so <outcome>`; a bug states what happens, what should happen and how to reproduce it; a chore states why it is needed. All three carry acceptance criteria and ship as one PR. Tracker items are created one per story, of the matching type.
+`design.md` lists the change's work under `## Stories`, in build order. Each story is a user story, a bug or a chore, headed `### User story: <title>`, `### Bug: <title>` or `### Chore: <title>`, and each type has its own shape: a user story states "As a", "I want to" and "So that", each on its own line; a bug states what happens, what should happen and how to reproduce it; a chore states why it is needed. All three carry acceptance criteria, under their own heading, stated as functional outcomes rather than interface elements or implementation, and ship as one PR. Tracker items are created one per story, of the matching type.
 
 Cutting a user story as a thin vertical slice stays as guidance in `delta-design`; the word does not appear in documents or tracker items. Earlier records that say "slice" mean a story.
 

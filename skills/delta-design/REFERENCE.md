@@ -31,11 +31,20 @@ Cut each user story as a thin vertical slice (a tracer bullet). The term is guid
 
 Write each story as the design template shows for its type:
 
-- **User story:** `### User story: <title>`, the title naming the outcome. Then `As <role>, I can <do something>, so <outcome>`, a paragraph on what it accomplishes and what it leaves to later stories, and acceptance criteria.
+- **User story:** `### User story: <title>`, the title naming the outcome. Then the story in three lines, each ending in a backslash so formatters keep the breaks:
+
+  ```markdown
+  **As a** <role>\
+  **I want to** <do something>\
+  **So that** <outcome>
+  ```
+
+  Then a paragraph on what it accomplishes and what it leaves to later stories, and acceptance criteria.
+
 - **Bug:** `### Bug: <title>`, the title naming the wrong behavior. Then what happens, what should happen, how to reproduce it, and acceptance criteria.
 - **Chore:** `### Chore: <title>`. Then why it is needed, and acceptance criteria.
 
-For every type: acceptance criteria are checkboxes, each observable and free of implementation detail, unticked; they are ticked in the PR that meets them. List the `spec-changes.md` entries, by heading, that the story ships.
+For every type, acceptance criteria go under their own `#### Acceptance Criteria` heading, as unticked checkboxes, ticked in the PR that meets them. Each states a functional outcome: what a user or another system can do or observe, and what the data holds. Never name a screen element (a sidebar entry, a button, a section, a toast's wording) or an implementation detail (a function, a table, a context); those belong in the spec's scenarios or in the code. List the `spec-changes.md` entries, by heading, that the story ships.
 
 ## Tracker items
 

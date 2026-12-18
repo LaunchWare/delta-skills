@@ -23,13 +23,15 @@ Leave out file and function names that later stories will change. Do include dur
 
 ### User story: <Title>
 
-**As** <role>, **I can** <do something>, **so** <outcome>.
+**As a** <role>\
+**I want to** <do something>\
+**So that** <outcome>
 
 <A paragraph on what the functionality accomplishes, and what it leaves to later stories.>
 
 #### Acceptance Criteria
 
-Ticked in the PR that meets them.
+Functional outcomes a user or another system can observe, never a screen element or an implementation detail. Ticked in the PR that meets them.
 
 - [ ] ...
 
