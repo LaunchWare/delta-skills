@@ -29,3 +29,13 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 - **Given** `delta-design` has written `design.md`
 - **When** it finishes
 - **Then** it names `delta-implementation` as the next step
+
+### Requirement: Stories Sized for Review
+
+`delta-design` SHALL size each story to at most about three days of work and about 500 changed lines of source, never more than 600, not counting tests, docs, lockfiles or generated files, and SHALL split a larger story along behavior, never by layer.
+
+#### Scenario: A story over the budget
+
+- **Given** a story estimated at 900 changed source lines
+- **When** `delta-design` presents the breakdown
+- **Then** the story is split into a thinnest end-to-end story and a later story for its edge cases, each with its estimate

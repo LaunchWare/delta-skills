@@ -64,7 +64,9 @@ Cut each user story as a thin vertical slice (a tracer bullet). The term is guid
 - **It cuts through every layer** the change touches (schema, server, interface, tests, docs), not one layer at a time. A story that only adds a table or only adds a screen is horizontal; fold it into the story that first uses it, or, if it must land first, make it a chore and say which story needs it.
 - **It is demoable or verifiable on its own,** once merged, with no later story.
 - **It ships as one PR**, which also applies the spec-change entries it ships and updates `docs/architecture/` if it changes the structure.
-- **At most about three days of one person's work, and small enough for an agent to build in one session.** A story bigger than that is broken down; a story much smaller than a day is usually part of another. The first is the thinnest path that proves the design end to end; later stories add the edge cases, errors and polish.
+- **Small enough to review as one piece:** at most about three days of one person's work, small enough for an agent to build in one session, and about 500 changed lines of source, never more than 600. Tests, docs, lockfiles and generated files don't count. Estimate the lines from the code the story touches, and give the estimate when you present the breakdown. A story bigger than that is broken down; a story much smaller than a day is usually part of another.
+- **Split along behavior, never by layer.** The first story is the thinnest path that proves the design end to end; later stories add the edge cases, errors and polish, each still end to end.
+- **Stories that touch the same files block one another,** so they merge in turn instead of conflicting.
 - **Prefactor first.** Make the change easy, then make the easy change: restructuring that later stories need goes first, as chores they are blocked by.
 - **Blocked by** names the stories that must merge first, and only those that genuinely gate it. Stories with no blocker between them can be built in parallel.
 - **No file or function names** that later stories are likely to change. Do name durable things: route paths, schema shapes, model names.
