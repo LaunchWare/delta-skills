@@ -61,13 +61,13 @@ the change folder and creating tracking items through the GitHub adapter (or pri
 don't.
 
 Migrates `do-work` to `delta-implementation` and `pr-review` to `delta-review`, and adds the
-Tier 1 lint script with a CI step in delta-v.
+Tier 1 lint script with a CI step in nextnotes.
 
 **Acceptance criteria**
 
 - [ ] `delta-implementation` treats the living-doc update as part of done
 - [ ] `delta-review` reports undocumented behavior changes as findings
-- [ ] The lint runs in delta-v's CI
+- [ ] The lint runs in nextnotes' CI
 
 ### Slice 4: Archive
 

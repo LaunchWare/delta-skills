@@ -26,7 +26,7 @@ The rule for the order: do each step by hand before delta-v automates it.
   - `delta-review` from `pr-review`
   - `delta-archive`, new
 - `delta-audit`, from the drift-finding part of `improve-architecture`.
-- The Tier 1 lint script, and a CI step for it in delta-v.
+- The Tier 1 lint script, and a CI step for it in nextnotes.
 - A GitHub tracker adapter and the print-the-links fallback.
 
 ## What This Change Isn't
@@ -50,11 +50,11 @@ Gets default procedures for its `plan`, `review` and later `archive` verbs.
 
 ### Hypothesis 1
 
-| We believe that: | separating living docs from changes keeps delta-v's docs true as it is built |
+| We believe that: | separating living docs from changes keeps nextnotes' docs true as it is built |
 | :-- | :-- |
-| To verify that, we will: | onboard delta-v and run its next changes through the lifecycle |
+| To verify that, we will: | onboard nextnotes and run its next changes through the lifecycle |
 | And measure: | drift findings from `delta-audit` after each change archives |
-| We are right if: | the audit after delta-v's slice 1 finds no more than a handful of drifted requirements, each one small |
+| We are right if: | the audit after nextnotes' next change archives finds no more than a handful of drifted requirements, each one small |
 
 ## What It Needs to Do
 
@@ -74,5 +74,5 @@ and any unbuilt work is an open change._
 
 ### Milestone 2: the lifecycle runs end to end
 
-_One real delta-v change goes from `delta-requirements` through `delta-archive`, and the
+_One real nextnotes change goes from `delta-requirements` through `delta-archive`, and the
 Tier 1 lint runs in its CI._
