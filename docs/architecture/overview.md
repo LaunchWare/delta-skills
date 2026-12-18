@@ -9,7 +9,8 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 
 - **Agent harnesses** (Claude Code, pi, Cursor and others) load the skills. Skills are
   installed with the `skills` / openskills CLI, the same way as `~/work/ai-skills`.
-- **delta-v** runs the skills from its verbs' default prompts.
+- **delta-v**, LaunchWare's proprietary software factory, runs the skills from its verbs'
+  default prompts. Nothing in this repository depends on it.
 - **Adopting repositories** follow `STANDARD.md` and copy from `templates/`.
 
 ## Components
@@ -18,8 +19,8 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 |---|---|
 | `STANDARD.md` | The standard itself, versioned. The source of every rule the skills and templates follow |
 | `templates/` | One template per document type |
-| `skills/` | The `delta-*` skills (none yet; see the open change [first-skills](../changes/first-skills/prd.md)) |
-| `scripts/` | Deterministic helpers shared by skills and delta-v (none yet) |
+| `skills/` | The `delta-*` skills, one directory each, with a `SKILL.md`. Each bundles copies of the templates it uses in its own `templates/`. Built so far: `delta-onboarding`; the rest arrive with the open change [first-skills](../changes/first-skills/prd.md) |
+| `scripts/` | Deterministic helpers shared by the skills and the tools that run them. `sync-skill-templates.sh` refreshes each skill's bundled templates from `templates/`, and with `--check` fails when one is out of date |
 | `docs/` | This repository's own documentation, following the standard |
 
 ## Invariants
@@ -28,5 +29,7 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
   paths or invocation syntax, `name` and `description` frontmatter only, and dependencies
   declared in a `## Prerequisites` section.
 - A template changes in the same PR as the part of `STANDARD.md` that defines its format.
+- A skill's bundled templates are identical to `templates/` (`scripts/sync-skill-templates.sh --check`).
+- `STANDARD.md`, `templates/` and `skills/` are open and name no proprietary product.
 - `STANDARD.md` carries a semantic version. A change to a required format is a major
   version once the standard reaches 1.0.

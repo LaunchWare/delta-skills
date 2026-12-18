@@ -8,14 +8,16 @@ product and architecture docs true as the software changes.
 AI-assisted development produces documents fast, and they go stale just as fast. delta-skills
 separates the docs that must stay true (the living layer) from the docs that only record
 intent (changes), and makes keeping the living layer true part of every PR. A person can
-follow it by hand, with agent skills, or through delta-v, which runs the skills by default.
+follow it by hand, with agent skills, or through a tool that runs the skills, such as
+delta-v, LaunchWare's proprietary software factory.
 
 ## Users
 
 - **The developer running the lifecycle by hand:** shapes changes, builds slices and keeps
   docs current, with the `delta-*` skills in any agent harness.
-- **delta-v:** the software factory. Its verbs run the skills by default, and a repository
-  can replace a verb's prompt.
+- **delta-v:** LaunchWare's proprietary software factory. Its verbs run the skills by
+  default, and a repository can replace a verb's prompt. The standard and the skills are
+  open and do not depend on it.
 - **Client teams:** adopt the standard in their own repositories, with or without the skills
   or delta-v.
 
@@ -48,4 +50,5 @@ follow it by hand, with agent skills, or through delta-v, which runs the skills 
 - **Decision:** an architecture decision record in `docs/decisions/`, with a status of
   proposed, accepted or superseded.
 - **Slice:** a thin vertical piece of a change that ships as one PR.
-- **Verb:** a unit of SDLC work delta-v performs, such as `plan` or `review`.
+- **Verb:** a unit of SDLC work delta-v, LaunchWare's proprietary software factory,
+  performs, such as `plan` or `review`.
