@@ -71,3 +71,19 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 - **Given** a plan whose estimate exceeds 600 changed source lines
 - **When** `delta-implementation` presents it
 - **Then** it proposes a split of the story in `design.md` instead of building it
+
+### Requirement: Agent Review From a Clean Context
+
+`delta-agent-review` SHALL review a PR from a context that did not build it, using only the PR, its story, the living docs and the code, and SHALL report correctness, security, coherence and documentation findings privately to the author, posting nothing to the PR.
+
+#### Scenario: A behavior change the docs miss
+
+- **Given** a PR that changes behavior a capability spec describes, without updating the spec
+- **When** `delta-agent-review` runs
+- **Then** it reports the requirement the PR made untrue, as an advisory finding for the author to screen
+
+#### Scenario: A commit that mixes concerns
+
+- **Given** a PR whose commit holds two unrelated behaviors
+- **When** `delta-agent-review` runs
+- **Then** it reports the commit as a coherence finding
