@@ -9,7 +9,7 @@
 ## Goals and Context
 
 The standard and templates exist. Nothing yet carries them out. This change builds the
-`delta-*` skills, moves the predecessor skills over from `~/work/ai-skills`, and proves the
+`delta-*` skills, moves the predecessor skills over from [ai-skills](https://github.com/dpickett/ai-skills), and proves the
 standard on a real existing codebase: delta-v, whose 74 KB design document is the clearest
 case of documentation entropy available.
 

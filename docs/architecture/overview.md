@@ -8,7 +8,7 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 ## Context
 
 - **Agent harnesses** (Claude Code, pi, Cursor and others) load the skills. Skills are
-  installed with the `skills` / openskills CLI, the same way as `~/work/ai-skills`.
+  installed with the `skills` / openskills CLI, the same way as [ai-skills](https://github.com/dpickett/ai-skills).
 - **delta-v**, LaunchWare's proprietary software factory, runs the skills from its verbs'
   default prompts. Nothing in this repository depends on it.
 - **Adopting repositories** follow `STANDARD.md` and copy from `templates/`.

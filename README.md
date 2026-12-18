@@ -5,8 +5,8 @@ and architecture docs stay true as the software changes.
 
 - **[STANDARD.md](STANDARD.md)** is the standard. Start with §1, the lifecycle.
 - **[templates/](templates/)** holds a template for each document the standard defines.
-- **skills/** will hold the `delta-*` skills. They're being built in the open change
-  [first-skills](docs/changes/first-skills/prd.md).
+- **[skills/](skills/)** holds the `delta-*` skills. `delta-onboarding` is done; the rest are
+  being built in the open change [first-skills](docs/changes/first-skills/prd.md).
 
 ## The idea in one paragraph
 
@@ -32,14 +32,23 @@ makes untrue, and a lint catches it when that doesn't happen.
 
 ## Relationship to delta-v
 
-delta-v's verbs run these skills by default: `plan` runs steps 2–3, `review` runs step 5,
-and `archive` runs step 6. A repository can replace any verb's prompt. The standard doesn't
-need delta-v.
+delta-v is LaunchWare's proprietary software factory. Its verbs run these skills by default:
+`plan` runs steps 2–3, `review` runs step 5, and `archive` runs step 6, and a repository can
+replace any verb's prompt. The standard and the skills are open and don't depend on it: you
+can follow the standard with the skills in any agent harness, or by hand.
 
 ## Design principles for the skills
 
-The same as [ai-skills](../ai-skills/README.md): harness-agnostic, no harness-specific paths
-or invocation syntax, `name` and `description` frontmatter only, and installable
-dependencies declared in a `## Prerequisites` section.
+The same as [ai-skills](https://github.com/dpickett/ai-skills):
+
+- **Harness-agnostic:** no harness-specific paths or invocation syntax. A skill hands off to
+  another by naming it.
+- **Frontmatter is `name` and `description` only.** The description states the skill's
+  place in the lifecycle.
+- **Installable dependencies are declared** in a `## Prerequisites` section, split into
+  required and optional, and each optional one names its fallback.
+- **Templates are bundled.** A skill that writes a document keeps a copy of its template, so
+  it works when installed alone. `scripts/sync-skill-templates.sh` keeps the copies in step
+  with `templates/`.
 
 This repository follows its own standard: see [docs/](docs/).

@@ -13,7 +13,7 @@
 - **Deterministic steps** (the lint, applying spec changes) are scripts in `scripts/`, called
   by the skills and later by delta-v
   ([plain markdown, not the OpenSpec CLI](../../decisions/20261218-plain-markdown-not-the-openspec-cli.md)).
-- **Installation** uses the same `skills` CLI setup as `~/work/ai-skills`. The migrated skills
+- **Installation** uses the same `skills` CLI setup as [ai-skills](https://github.com/dpickett/ai-skills). The migrated skills
   are removed from ai-skills once their delta-* replacements are installed.
 
 ## Slices
