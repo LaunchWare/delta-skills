@@ -75,8 +75,8 @@ docs/
       prd.md
       design.md
       spec-changes.md
-    archive/
-      YYYY-MM-DD-<id>/
+  archive/
+    YYYYMMDD-<id>/              closed changes and archived legacy documents
 CHANGELOG.md                    written by delta-archive
 AGENTS.md                       includes the documentation section (templates/agents-section.md)
 ```
@@ -144,7 +144,9 @@ decisions and the change archive.
 
 A change's id is a short slug, for example `plan-verb`. A tracker id, if there is one, is
 recorded inside `prd.md`, not in the folder name. When archived, the folder moves to
-`docs/changes/archive/YYYY-MM-DD-<id>/`, dated on the day it closes.
+`docs/archive/YYYYMMDD-<id>/`, dated on the day it closes. The archive sits beside
+`docs/changes/`, not inside it, so a change folder keeps its depth when it moves and its
+relative links still resolve.
 
 ### 5.2 Contents
 
@@ -196,7 +198,8 @@ When the last slice merges, `delta-archive`:
 1. Applies any entries of `spec-changes.md` that are not yet in the specs, and reports them.
 2. Moves the change's `proposed` decisions to `accepted`, or to `superseded` if dropped.
 3. Writes a `CHANGELOG.md` entry from `spec-changes.md`.
-4. Moves the folder to `docs/changes/archive/YYYY-MM-DD-<id>/`.
+4. Moves the folder to `docs/archive/YYYYMMDD-<id>/`.
+5. Repoints the change's tracker items at the archived folder.
 
 Archived changes are never edited.
 
@@ -204,7 +207,8 @@ Archived changes are never edited.
 
 The repository is the source of truth. A tracker (GitHub Issues, Shortcut, Linear) only gets
 tracking items: a short summary and a link to `docs/changes/<id>/`, with one item per slice
-when the tracker supports sub-items.
+when the tracker supports sub-items. When the change is archived, `delta-archive` repoints those links at
+`docs/archive/YYYYMMDD-<id>/`.
 
 The tracker is inferred: a GitHub remote means GitHub Issues. Any other tracker is named in
 the documentation section of `AGENTS.md`. With no tracker, the skills print the summaries and
@@ -239,8 +243,8 @@ it makes untrue. It links to the docs rather than repeating them.
   architecture overview.
 - Settled decisions and their rejected alternatives become decision records, `accepted`.
 - Work that is planned but not built becomes an open change folder.
-- Old documents are moved to `docs/changes/archive/` as-is, dated by their last edit, so
-  nothing is lost and nothing stale is left looking current.
+- Old documents are moved as-is to `docs/archive/YYYYMMDD-<name>/<original file name>`,
+  dated by their last commit, so nothing is lost and nothing stale is left looking current.
 
 ## 10. Relationship to delta-v
 

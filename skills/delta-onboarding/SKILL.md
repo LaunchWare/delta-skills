@@ -69,7 +69,7 @@ answered.
 In this order, so each step can link to the one before:
 
 1. **Archive** each source document with `git mv`, unchanged, to
-   `docs/changes/archive/<YYYY-MM-DD>-<slug>/<original filename>`, dated by its last commit.
+   `docs/archive/<YYYYMMDD>-<slug>/<original filename>`, dated by its last commit.
    Commit the move on its own, so the history shows a rename and not a rewrite.
 2. **Decisions:** `docs/decisions/YYYYMMDD-<title>.md` from `templates/decision.md`, status
    `accepted`, `Change` set to `none (recorded at onboarding from <archived path>)`. The
@@ -91,7 +91,7 @@ pages, a one-sentence summary under each spec title.
 
 - Every section in the proposal landed where the approved split said.
 - The archived documents are byte-identical to their last committed version
-  (`git diff -M --stat <base> -- docs/changes/archive/` shows only renames).
+  (`git diff -M --stat <base> -- docs/archive/` shows only renames).
 - Every relative link in the new docs resolves.
 - No living doc describes something the code does not do.
 

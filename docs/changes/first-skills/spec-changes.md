@@ -13,7 +13,7 @@ the repository's code and existing documents, following STANDARD.md §9.
 - **When** `delta-onboarding` runs
 - **Then** current-state sections become capability specs and the architecture overview,
   settled decisions become `accepted` records, planned-but-unbuilt work becomes an open change,
-  and the original document moves to `docs/changes/archive/` unchanged
+  and the original document moves to `docs/archive/` unchanged
 
 ### ADDED Requirement: Review Before Writing
 
@@ -65,7 +65,8 @@ done, in the same PR as the code.
 
 `delta-archive` SHALL apply any spec changes not yet in the specs, settle the change's
 proposed decisions, write a `CHANGELOG.md` entry, and move the folder to
-`docs/changes/archive/YYYY-MM-DD-<id>/`. Applying spec changes SHALL be idempotent.
+`docs/archive/YYYYMMDD-<id>/`, repointing its tracker items there. Applying spec changes
+SHALL be idempotent.
 
 #### Scenario: Some entries were applied by slice PRs
 

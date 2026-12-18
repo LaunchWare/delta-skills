@@ -7,7 +7,7 @@ This repository follows the Delta Documentation Standard (version 0.2).
 - **Decisions** are in `docs/decisions/`. `accepted` records are binding. `proposed` records
   are context, not rules. `superseded` records are history: follow the record that replaced
   them.
-- **Changes** in progress are in `docs/changes/<id>/`. The archive (`docs/changes/archive/`)
+- **Changes** in progress are in `docs/changes/<id>/`. The archive (`docs/archive/`)
   is history and never describes the current system.
 - **A PR updates the docs it makes untrue,** in the same PR: the capability specs, the
   architecture overview, and the change's `spec-changes.md` if the build departed from it.

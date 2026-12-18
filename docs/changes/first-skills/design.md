@@ -31,7 +31,7 @@ and §10 and Appendix A go to non-goals and decision context. The old document i
 **Acceptance criteria**
 
 - [ ] delta-v has `docs/product`, `docs/architecture`, `docs/decisions` and `docs/changes/v1`
-- [ ] The old design document is in `docs/changes/archive/`, unchanged
+- [ ] The old design document is in `docs/archive/`, unchanged
 - [ ] delta-v's `AGENTS.md` has the documentation section
 - [ ] Dan reviewed the proposed split before it was written
 
@@ -74,7 +74,7 @@ Adds `delta-archive` and the script that applies spec changes.
 
 - [ ] Applying spec changes is idempotent: entries already in the spec are left alone
 - [ ] A `CHANGELOG.md` entry is written from the spec changes
-- [ ] The folder moves to `docs/changes/archive/YYYY-MM-DD-<id>/`
+- [ ] The folder moves to `docs/archive/YYYYMMDD-<id>/`, and its tracker items point there
 
 ### Slice 5: Discovery and audit
 
