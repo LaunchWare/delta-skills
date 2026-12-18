@@ -1,0 +1,22 @@
+<Story type>: <story title>
+
+A story of [docs/changes/<id>](<link to the change folder>). Keep the whole description short: a reviewer reads it before the diff.
+
+## What and why
+
+One or two sentences: the behavior this PR adds or fixes, and the acceptance criteria it meets.
+
+## Reading guide
+
+1. `<commit subject>`: what the reviewer learns from it, and the criteria it meets.
+2. ...
+
+## Proof
+
+- The tests and checks run, and their result.
+- Screenshots or e2e recordings, linked once CI has produced them, where the story has a visible outcome.
+
+## Review focus
+
+- The one or two places where a reviewer's judgment matters most.
+- Accepted risk: <agent finding the author chose to keep, and why>.

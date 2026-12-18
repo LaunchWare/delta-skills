@@ -18,7 +18,7 @@ Only when the change alters the system's structure: the components, data layout,
 
 ## Stories
 
-The work, in the order it is built: user stories, bugs and chores, the same kinds of item a tracker holds. Each story names the stories that block it; stories with no blocker between them can be built in parallel. Each story ships as one PR that also updates the living docs it affects, and is demoable or verifiable on its own once merged.
+The work, in the order it is built: user stories, bugs and chores, the same kinds of item a tracker holds. Each story names the stories that block it; stories with no blocker between them can be built in parallel. Each story ships as one PR that also updates the living docs it affects, and is demoable or verifiable on its own once merged. Size each to be reviewed as one piece: at most about three days, and about 500 changed lines of source, never more than 600.
 
 Leave out file and function names that later stories will change. Do include durable things: route paths, schema shapes, model names.
 
