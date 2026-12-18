@@ -1,0 +1,51 @@
+# delta-skills
+
+A documentation standard, plus the skills that carry it out, for keeping a repository's
+product and architecture docs true as the software changes.
+
+## Vision
+
+AI-assisted development produces documents fast, and they go stale just as fast. delta-skills
+separates the docs that must stay true (the living layer) from the docs that only record
+intent (changes), and makes keeping the living layer true part of every PR. A person can
+follow it by hand, with agent skills, or through delta-v, which runs the skills by default.
+
+## Users
+
+- **The developer running the lifecycle by hand:** shapes changes, builds slices and keeps
+  docs current, with the `delta-*` skills in any agent harness.
+- **delta-v:** the software factory. Its verbs run the skills by default, and a repository
+  can replace a verb's prompt.
+- **Client teams:** adopt the standard in their own repositories, with or without the skills
+  or delta-v.
+
+## Capabilities
+
+- [Templates](capabilities/templates.md): one template for each document the standard
+  defines.
+
+## Non-goals
+
+- A CLI or framework that a repository must install to follow the standard.
+- A mechanism for overriding skills. Customization happens in delta-v's per-verb prompts
+  ([0006](../decisions/0006-per-verb-prompts-not-skill-overrides.md)).
+- Declaring which code each spec covers
+  ([0005](../decisions/0005-no-coverage-globs-on-specs.md)).
+- Writing documentation content into issue trackers
+  ([0002](../decisions/0002-repository-is-the-source-of-truth.md)).
+
+## Glossary
+
+- **Living layer:** the docs that describe the system as it is now: product overview,
+  capability specs, architecture overview and decisions.
+- **Change:** a unit of planned work, recorded in `docs/changes/<id>/`. Archived once it
+  ships, and never edited after that.
+- **Capability:** something the system does that a user or another system relies on.
+  Not a feature or a ticket.
+- **Requirement:** a SHALL statement in a capability spec, with at least one scenario.
+- **Spec changes:** the exact edits a change makes to the capability specs, in
+  `spec-changes.md`.
+- **Decision:** an architecture decision record in `docs/decisions/`, with a status of
+  proposed, accepted or superseded.
+- **Slice:** a thin vertical piece of a change that ships as one PR.
+- **Verb:** a unit of SDLC work delta-v performs, such as `plan` or `review`.
