@@ -14,6 +14,7 @@ AI-assisted development produces documents fast, and they go stale just as fast.
 
 ## Capabilities
 
+- [Change lifecycle](capabilities/change-lifecycle.md): the `delta-*` skills that take a change from a shaped problem to an archived record, each doing one stage and handing off to the next.
 - [Templates](capabilities/templates.md): one template for each document the standard defines.
 
 ## Non-goals

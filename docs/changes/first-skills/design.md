@@ -38,7 +38,7 @@ Both skills are run by hand on one real nextnotes change: which status counts as
 
 #### Acceptance Criteria
 
-- [ ] Both skills write only inside `docs/changes/<id>/` and `docs/decisions/`
+- [ ] Both skills write only inside `docs/changes/<id>/` and `docs/decisions/`, except for removing a known limitation the change plans to fix
 - [ ] `delta-design` creates `proposed` decision records for durable decisions
 - [ ] Tracker items link back to the change folder
 - [ ] `delta-requirements` links an existing tracker item instead of filing a second one
