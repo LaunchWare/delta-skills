@@ -1,6 +1,6 @@
 # The Delta Documentation Standard
 
-Version 0.4.0 (draft, 2026-12-18)
+Version 0.4.1 (draft, 2026-12-18)
 
 A convention for keeping a repository's documentation true as the software changes. It is plain markdown in the repository, needs no tool to adopt, and works on existing codebases. The `delta-*` skills in this repository carry it out.
 
@@ -163,6 +163,7 @@ A capability file that does not exist yet is created by its ADDED entries.
 The living layer is updated **in the same PR as the code**, slice by slice:
 
 - A slice PR that ships behavior applies the matching entries of `spec-changes.md` to the capability specs, and updates `docs/architecture/` if the structure changed.
+- A slice PR ticks the acceptance criteria it meets in `design.md`, in the same PR. A criterion left unticked after it is met is a doc the PR made untrue.
 - `spec-changes.md` is not edited to record progress. Whether an entry is applied is read from the spec itself: ADDED and MODIFIED text present, REMOVED requirements absent.
 - If the build departs from the plan, update `spec-changes.md` in the same PR so it describes what was actually built.
 

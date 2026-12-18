@@ -29,6 +29,8 @@ Leave out file and function names that later slices will change. Do include dura
 
 #### Acceptance Criteria
 
+Ticked in the PR that meets them.
+
 - [ ] ...
 
 **Spec changes applied:** the `spec-changes.md` entries this slice ships.

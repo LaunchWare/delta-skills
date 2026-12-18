@@ -21,12 +21,12 @@ The skill reads the code and the existing documents, proposes the living layer f
 
 #### Acceptance Criteria
 
-- [ ] nextnotes has `docs/product`, `docs/architecture` and `docs/decisions`, and an open change for any planned work
-- [ ] The old PRD and design documents are in `docs/archive/`, unchanged
-- [ ] nextnotes' `AGENTS.md` has the documentation section
+- [x] nextnotes has `docs/product`, `docs/architecture` and `docs/decisions`, and an open change for any planned work
+- [x] The old PRD and design documents are in `docs/archive/`, unchanged
+- [x] nextnotes' `AGENTS.md` has the documentation section
 - [x] Dan reviewed the proposed split before it was written
 
-The first three are met in nextnotes PR #139, open for review, and are ticked when it merges. The run also changed the standard (0.2 to 0.4) and the skill; the frictions behind each change are in the commit history of this change.
+The work is nextnotes PR #139. The run also changed the standard (0.2 to 0.4) and the skill; the frictions behind each change are in the commit history of this change.
 
 ### Slice 2: Requirements and design
 
@@ -54,7 +54,7 @@ The lint is built as markdownlint custom rules beside this repository's markdown
 
 #### Acceptance Criteria
 
-- [ ] `delta-implementation` treats the living-doc update as part of done
+- [ ] `delta-implementation` treats the living-doc update, and ticking the criteria the PR meets, as part of done
 - [ ] `delta-review` reports undocumented behavior changes as findings
 - [ ] The lint runs in nextnotes' CI
 

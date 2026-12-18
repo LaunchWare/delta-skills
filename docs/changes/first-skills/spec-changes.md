@@ -46,13 +46,19 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 
 ### ADDED Requirement: Slice PRs Update the Living Docs
 
-`delta-implementation` SHALL treat updating the living docs a slice makes untrue as part of done, in the same PR as the code.
+`delta-implementation` SHALL treat updating the living docs a slice makes untrue as part of done, in the same PR as the code, and SHALL tick the slice's acceptance criteria that the PR meets.
 
 #### Scenario: A slice changes behavior
 
 - **Given** a slice that ships behavior described in `spec-changes.md`
 - **When** its PR is opened
 - **Then** the PR applies those entries to the capability specs
+
+#### Scenario: A slice meets its criteria
+
+- **Given** a slice whose PR meets two of its three acceptance criteria
+- **When** the PR is opened
+- **Then** those two are ticked in `design.md` and the third is left open
 
 ### ADDED Requirement: Archive Brings the Living Layer Current
 
