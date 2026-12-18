@@ -52,9 +52,20 @@ Write no code before the user approves the plan.
 Follow the approved plan, commit by commit. Match the naming, error handling and structure of the neighboring code; change only what the plan describes; no speculative abstractions.
 
 - **Test-first for logic:** services, controllers, utilities, data access, hooks and model classes. Red, green, refactor, one failing test at a time, the happy path before edge cases. A test that is hard to write is a sign to rethink the interface. Skip test-first for UI components, markup, styles and configuration.
+- **Each commit carries its doc lines.** The living docs a commit makes untrue change in that commit, not in a docs commit at the end ([REFERENCE.md](REFERENCE.md#the-living-docs)): the `spec-changes.md` entries its behavior ships, applied to the capability specs; `docs/architecture/` if it changes the structure; a glossary term the story introduces; and a tick on each acceptance criterion in `design.md` it meets.
 - **Each commit passes the gates** before the next begins. Commit messages follow the repository's convention, read from its log.
 
-If the build forces a change to the plan, stop and say so before continuing. If it would push the story over the budget, treat it as over the budget.
+If the build forces a change to the plan, stop and say so before continuing. If what is built departs from `spec-changes.md`, edit the entry in the same commit so it describes what was built, and tell the user. If it would push the story over the budget, treat it as over the budget.
+
+### Check the docs are done
+
+The story is not done until the docs are. Before opening the PR, check:
+
+- Every `spec-changes.md` entry the story ships is in the specs: ADDED and MODIFIED text present, REMOVED requirements absent, RENAMED headings renamed.
+- Every acceptance criterion the PR meets is ticked, and no other.
+- Nothing else in the living layer describes behavior the PR changed. Search the specs and the architecture overview for the names the PR touches.
+
+A PR that changes no behavior says "No behavior change" in its description instead.
 
 ### Open the PR
 

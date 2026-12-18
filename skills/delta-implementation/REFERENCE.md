@@ -23,6 +23,26 @@ Look for these, and record which are present. The repository's own scripts come 
 
 Fix what a formatter or linter can fix; anything else is fixed by hand before the commit. Never skip hooks, and never commit with a failing gate: if one cannot be made to pass, stop and show the user the output and your diagnosis.
 
+## The living docs
+
+### Applying spec changes
+
+`spec-changes.md` is grouped by capability file, `## capabilities/<name>.md`, relative to `docs/product/`. Apply each entry the commit ships:
+
+- **ADDED Requirement: Name:** append the entry's text at the end of the spec's `## Requirements` section, its heading changed to `### Requirement: Name`. A capability file that does not exist is created from `templates/capability.md`, and listed in the product overview's capabilities.
+- **MODIFIED Requirement: Name:** replace the requirement's whole section, heading to the last scenario, with the entry's text.
+- **REMOVED Requirement: Name:** delete the requirement's section. The reason stays in `spec-changes.md`.
+- **RENAMED Requirement: Old → New:** change the heading, and any reference to the old name elsewhere in the living layer.
+
+Never mark progress in `spec-changes.md`: whether an entry is applied is read from the spec.
+
+### The rest of the living layer
+
+- **Architecture:** update `docs/architecture/overview.md` when a commit adds, removes or reshapes a component, a data layout, a contract or an invariant it describes. Present tense, no history.
+- **Glossary:** add the terms the story introduces, as the PRD lists them and `design.md` assigns them, to `docs/product/overview.md`.
+- **Known limitations:** a commit that leaves a known shortcoming no change plans adds it to the overview's known limitations, with the workaround if there is one.
+- **Decisions:** never edit an existing record. A decision made during the build that deserves a record (hard to reverse, surprising, a real trade-off) is a new `proposed` record, after asking the user.
+
 ## Counting changed lines
 
 The budget counts changed source lines: added plus deleted, not counting tests, docs, lockfiles and generated files. While planning, estimate from the code the story touches. On a branch, measure:
