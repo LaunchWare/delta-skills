@@ -15,12 +15,13 @@ The rule for the order: do each step by hand before delta-v automates it.
 ## What This Change Is
 
 - `delta-onboarding`, run on nextnotes.
-- The six change-lifecycle skills, migrated or new:
+- The seven change-lifecycle skills, migrated or new:
   - `delta-discovery` from `architectural-interview`
   - `delta-requirements` from `write-prd` (installed as `write-a-prd`)
   - `delta-design` from `prd-to-sdd` (installed as `prd-to-plan`)
   - `delta-implementation` from `do-work`
-  - `delta-review` from `pr-review`
+  - `delta-agent-review` from `pr-review`
+  - `delta-human-review`, new
   - `delta-archive`, new
 - `delta-audit`, from the drift-finding part of `improve-architecture`.
 - The Tier 1 lint script, and a CI step for it in nextnotes.

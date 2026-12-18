@@ -6,7 +6,7 @@ One markdown template for each document the standard defines, used by the skills
 
 ### Requirement: A Template for Each Document Type
 
-The repository SHALL provide a template in `templates/` for each document the standard defines: `prd.md`, `design.md`, `spec-changes.md`, `capability.md`, `product-overview.md`, `architecture-overview.md`, `decision.md`, and `agents-section.md` for the documentation section of `AGENTS.md`.
+The repository SHALL provide a template in `templates/` for each document the standard defines: `prd.md`, `design.md`, `spec-changes.md`, `capability.md`, `product-overview.md`, `architecture-overview.md`, `decision.md`, `pull-request.md` for a story PR's description, and `agents-section.md` for the documentation section of `AGENTS.md`.
 
 #### Scenario: Starting a new capability spec
 

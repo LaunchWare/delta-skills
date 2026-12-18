@@ -1,6 +1,6 @@
 # The Delta Documentation Standard
 
-Version 0.5.0 (draft, 2026-12-18)
+Version 0.6.0 (draft, 2026-12-18)
 
 A convention for keeping a repository's documentation true as the software changes. It is plain markdown in the repository, needs no tool to adopt, and works on existing codebases. The `delta-*` skills in this repository carry it out.
 
@@ -20,13 +20,15 @@ flowchart LR
   subgraph Change["Change lifecycle: docs/changes/&lt;id&gt;/"]
     direction LR
     D1[1. delta-discovery] --> D2[2. delta-requirements] --> D3[3. delta-design]
-    D3 --> D4[4. delta-implementation] --> D5[5. delta-review]
-    D5 -->|next story| D4
-    D5 --> D6[6. delta-archive]
+    D3 --> D4[4. delta-implementation] --> D5[5. delta-agent-review]
+    D5 -->|findings| D4
+    D5 --> D6[6. delta-human-review]
+    D6 -->|next story| D4
+    D6 --> D7[7. delta-archive]
   end
   L --> D1
   D4 -->|updates in each PR| L
-  D6 -->|merges spec-changes.md| L
+  D7 -->|merges spec-changes.md| L
   A[delta-audit<br/>periodically] --> L
 ```
 
@@ -36,8 +38,9 @@ flowchart LR
 | 2 | `delta-requirements` | The problem is understood | `changes/<id>/prd.md`, a first `spec-changes.md` |
 | 3 | `delta-design` | The PRD is agreed | `changes/<id>/design.md` with its stories, proposed ADRs, tracker items |
 | 4 | `delta-implementation` | A story is ready to build | Code, plus the living-doc updates, in one PR per story |
-| 5 | `delta-review` | A PR is open | Findings, including whether the docs kept up |
-| 6 | `delta-archive` | The last story has merged | Specs merged, ADRs accepted, a changelog entry, the folder archived |
+| 5 | `delta-agent-review` | A PR is open | Agent findings from a clean context, including whether the docs kept up, screened by the author |
+| 6 | `delta-human-review` | The agent findings are addressed | A reading guide for a person's review |
+| 7 | `delta-archive` | The last story has merged | Specs merged, ADRs accepted, a changelog entry, the folder archived |
 
 Outside any change:
 
@@ -142,6 +145,8 @@ New decisions start as `proposed` records in `docs/decisions/`, linked from `des
 
 Acceptance criteria state functional outcomes, not interface elements or implementation. Each story names the stories that block it, so stories with no blocker between them can be built in parallel. Each story ships as one PR and is demoable or verifiable on its own once merged.
 
+A story is sized so its PR can be reviewed as one piece: at most about three days of work, and about 500 changed lines of source, never more than 600. Tests, docs, lockfiles and generated files do not count. A story too big for that is split along behavior, the thinnest end-to-end path first and its edge cases and errors after, never by layer. Stories that touch the same files block one another, so they merge in turn.
+
 ### spec-changes.md
 
 Grouped by capability file, then by operation. Each entry carries the full new requirement text, so the merge is mechanical.
@@ -175,6 +180,17 @@ The living layer is updated **in the same PR as the code**, story by story:
 - `spec-changes.md` is not edited to record progress. Whether an entry is applied is read from the spec itself: ADDED and MODIFIED text present, REMOVED requirements absent.
 - If the build departs from the plan, update `spec-changes.md` in the same PR so it describes what was actually built.
 
+### Story pull requests
+
+A story PR is written to be read in order:
+
+- **Ordered commits, each a vertical unit of work:** one behavior with its tests, its code and the doc lines that describe it. Prefactoring comes first, then the thinnest end-to-end path, then each edge case or error path. Each commit passes the checks.
+- **Within the size budget.** A story that outgrows it during the build goes back to `design.md` to be split, rather than shipping as a larger PR.
+- **A short description** from `templates/pull-request.md`: what and why, a reading guide commit by commit, the proof that it works, and where a reviewer's judgment matters most.
+- **Fixes after review are new commits.** Reviewed commits are not rewritten, so a reviewer rereads only what changed. The PR is squash-merged.
+
+Each PR is reviewed twice. First an agent, in a context that did not build it, reviews it for correctness, security, coherence and docs that no longer describe the behavior (Tier 2 below); the author screens each finding and fixes, dismisses or records it as an accepted risk in the description. Then a person reviews it, guided by the description and, for a large PR, a fuller reading guide.
+
 ### Archiving
 
 When the last story merges, `delta-archive`:
@@ -203,7 +219,7 @@ Docs are updated in each PR by intent. When intent fails, three tiers catch it:
 | --- | --- | --- | --- |
 | 1 | Structural checks: `spec-changes.md` entries refer to requirements that exist (or are ADDED); decision status is valid and superseded records name their replacement; internal links and referenced paths resolve | A script in CI, no model | Blocks the merge |
 | 1 | A PR changes source files and nothing under `docs/` | Same script | Warning. A line "No behavior change" in the PR description clears it |
-| 2 | Did behavior change in a way the docs no longer describe? The model reads the diff and the docs index, then the specs it judges relevant | `delta-review` | Advisory finding, screened by a person before it is posted |
+| 2 | Did behavior change in a way the docs no longer describe? The model reads the diff and the docs index, then the specs it judges relevant | `delta-agent-review` | Advisory finding, screened by the author before it is acted on |
 | 3 | Specs and architecture compared against the whole codebase | `delta-audit`, periodically | Findings, triaged into changes or fixes |
 
 A repository that is still adopting the standard runs Tier 1 as warnings only, and turns on blocking once the team has adopted it.

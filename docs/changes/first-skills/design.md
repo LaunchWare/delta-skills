@@ -9,6 +9,7 @@
 - **Templates** are read from this repository's `templates/` when available, and each skill bundles a copy as a fallback so it works when installed alone.
 - **Deterministic steps** (the lint, applying spec changes) are scripts in `scripts/`, called by the skills and later by delta-v ([plain markdown, not the OpenSpec CLI](../../decisions/20261218-plain-markdown-not-the-openspec-cli.md)).
 - **Markdown** in this repository is formatted by Prettier, one paragraph per line, and checked by markdownlint, both run by `pnpm check` locally and in CI ([decision](../../decisions/20261218-prettier-and-markdownlint-one-paragraph-per-line.md)).
+- **Story PRs** are ordered vertical commits within a size budget, reviewed first by an agent and then by a person ([decision](../../decisions/20261218-story-prs-are-ordered-vertical-commits.md)).
 - **Installation** uses the same `skills` CLI setup as [ai-skills](https://github.com/dpickett/ai-skills). The migrated skills are removed from ai-skills once their delta-* replacements are installed.
 
 ## Stories
@@ -52,27 +53,81 @@ Both skills are run by hand on one real nextnotes change: which status counts as
 - [x] `delta-requirements` links an existing tracker item instead of filing a second one
 - [x] Opening the change removes the known limitation it plans to fix from the product overview, since a known limitation is one no change plans
 
-### User story: Implementation and review
+### User story: Stories sized for review
 
 **Blocked by:** Requirements and design.
 
+**As a** developer, or a senior collaborator, reviewing a story's PR\
+**I want to** receive PRs small enough to read as one piece\
+**So that** I can connect the dots across a story without a guide to regroup it
+
+Building with an agent produced story PRs too large to review coherently. This story settles the rules ([decision](../../decisions/20261218-story-prs-are-ordered-vertical-commits.md)) and puts them in the standard (0.6), the PR template and `delta-design`'s sizing. It replaces one "Implementation and review" story with itself and the three that follow, since that story was itself past the budget.
+
+#### Acceptance Criteria
+
+- [x] The standard defines the story size budget, the structure of a story PR, and the two review stages
+- [x] `delta-design` sizes stories by changed source lines as well as days, and splits them along behavior
+- [x] A story PR's description has a template
+
+**Spec changes applied:** Stories Sized for Review; MODIFIED A Template for Each Document Type.
+
+### User story: Implementation
+
+**Blocked by:** Stories sized for review.
+
 **As a** developer running the lifecycle by hand\
-**I want to** have each story's PR carry its doc updates\
-**So that** the living docs stay true, with review flagging the PRs that don't
+**I want to** build a story as a PR of ordered commits that carries its doc updates\
+**So that** the living docs stay true and a reviewer can read the PR in order
 
-Migrates `do-work` to `delta-implementation` and `pr-review` to `delta-review`, and adds the Tier 1 lint with a CI step in nextnotes.
-
-The lint is built as markdownlint custom rules beside this repository's markdownlint config, so `pnpm check` runs it here and an adopting repository runs it with the same command it uses for markdownlint. Prettier and markdownlint are already in place here and in nextnotes; nextnotes gains the custom rules in this story.
+Migrates `do-work` to `delta-implementation`. Its plan proposes the commits before any code, checks the size budget, and builds test-first; the PR applies the story's spec changes, ticks the criteria it meets, and has a short description from the template. It ends by naming `delta-agent-review`, run in a clean context.
 
 #### Acceptance Criteria
 
 - [ ] `delta-implementation` treats the living-doc update, and ticking the criteria the PR meets, as part of done
-- [ ] `delta-review` reports undocumented behavior changes as findings
+- [ ] Its plan lists the PR's commits in order, each with the criteria it meets, before any code is written
+- [ ] A plan over the size budget sends the story back to be split
+
+**Spec changes applied:** Story PRs Update the Living Docs; Story PRs Read in Order.
+
+### User story: Agent and human review
+
+**Blocked by:** Stories sized for review.
+
+**As a** developer, or a senior collaborator, reviewing a story's PR\
+**I want to** have an agent review it first, then be guided through it\
+**So that** my review is spent on intent and invariants, not on mechanics or finding my way
+
+Migrates `pr-review` to `delta-agent-review` and adds `delta-human-review`, which generates a reading guide for large PRs and opens it in Plannotator when it is installed.
+
+#### Acceptance Criteria
+
+- [ ] `delta-agent-review` reports undocumented behavior changes, security and coherence problems as findings, privately to the author
+- [ ] `delta-human-review` generates a reading guide mapping commits to acceptance criteria for a large PR
+- [ ] `delta-human-review` says when no agent review ran
+
+**Spec changes applied:** Agent Review From a Clean Context; Guided Human Review.
+
+### User story: Tier 1 lint
+
+**Blocked by:** none.
+
+**As a** developer running the lifecycle by hand\
+**I want to** have CI catch structural doc errors and PRs that leave the docs untouched\
+**So that** the living docs stay true when intent fails
+
+The lint is built as markdownlint custom rules beside this repository's markdownlint config, so `pnpm check` runs it here and an adopting repository runs it with the same command it uses for markdownlint. Advisory mode is markdownlint configuration. The unchanged-docs warning needs the PR's diff and description, so it is a separate script run in CI. Prettier and markdownlint are already in place here and in nextnotes; nextnotes gains the custom rules in this story.
+
+#### Acceptance Criteria
+
+- [ ] The lint fails on a broken requirement reference, an invalid decision status and a broken internal link
+- [ ] It warns on a PR that changes source and no docs, unless the description says "No behavior change"
 - [ ] The lint runs in nextnotes' CI
+
+**Spec changes applied:** Structural Checks Block; Unchanged Docs Warn; Advisory Mode for Adopting Repositories.
 
 ### User story: Archive
 
-**Blocked by:** Implementation and review.
+**Blocked by:** Implementation, Agent and human review, Tier 1 lint.
 
 **As a** developer running the lifecycle by hand\
 **I want to** close a change\

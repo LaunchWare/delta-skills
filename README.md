@@ -18,14 +18,15 @@ PRDs and design docs are written to build something, then left to rot while agen
 | 2   | `delta-requirements`   | `write-a-prd`                            |
 | 3   | `delta-design`         | `prd-to-plan`                            |
 | 4   | `delta-implementation` | `do-work`                                |
-| 5   | `delta-review`         | `pr-review`                              |
-| 6   | `delta-archive`        | (new)                                    |
+| 5   | `delta-agent-review`   | `pr-review`                              |
+| 6   | `delta-human-review`   | (new)                                    |
+| 7   | `delta-archive`        | (new)                                    |
 |     | `delta-onboarding`     | (new), once per repository               |
 |     | `delta-audit`          | the drift part of `improve-architecture` |
 
 ## Relationship to delta-v
 
-delta-v is LaunchWare's proprietary software factory. Its verbs run these skills by default: `plan` runs steps 2–3, `review` runs step 5, and `archive` runs step 6, and a repository can replace any verb's prompt. The standard and the skills are open and don't depend on it: you can follow the standard with the skills in any agent harness, or by hand.
+delta-v is LaunchWare's proprietary software factory. Its verbs run these skills by default: `plan` runs steps 2–3, `review` runs step 5, and `archive` runs step 7, and a repository can replace any verb's prompt. The standard and the skills are open and don't depend on it: you can follow the standard with the skills in any agent harness, or by hand.
 
 ## Design principles for the skills
 

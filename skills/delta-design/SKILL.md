@@ -46,7 +46,7 @@ Break the change into user stories, bugs and chores with the rules in [REFERENCE
 
 ### Review the breakdown, and wait
 
-Present the breakdown in build order: each story's type and title, what blocks it, its user story (or a bug's expected behavior, or a chore's reason), and the spec-change entries it ships. Ask whether the granularity is right, whether each blocker genuinely gates the story, and whether any story should be merged or split.
+Present the breakdown in build order: each story's type and title, its estimated size in changed source lines, what blocks it, its user story (or a bug's expected behavior, or a chore's reason), and the spec-change entries it ships. Ask whether the granularity is right, whether each blocker genuinely gates the story, and whether any story should be merged or split.
 
 - **Plannotator available:** write the breakdown to a file outside the repository and invoke the `plannotator-annotate` skill on it, then act on the annotations.
 - **Otherwise:** print it inline and ask for changes.

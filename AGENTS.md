@@ -4,7 +4,7 @@ A documentation standard (STANDARD.md), its templates (templates/), and the `del
 
 ## Documentation
 
-This repository follows the Delta Documentation Standard (version 0.5).
+This repository follows the Delta Documentation Standard (version 0.6).
 
 - **Read first:** `docs/product/overview.md` and `docs/architecture/overview.md`. Capability specs are in `docs/product/capabilities/`. These describe the system as it is now.
 - **Decisions** are in `docs/decisions/`. `accepted` records are binding. `proposed` records are context, not rules. `superseded` records are history: follow the record that replaced them.
