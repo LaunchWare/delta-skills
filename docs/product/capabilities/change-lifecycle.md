@@ -30,6 +30,22 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 - **When** it finishes
 - **Then** it names `delta-implementation` as the next step
 
+### Requirement: Story PRs Update the Living Docs
+
+`delta-implementation` SHALL treat updating the living docs a story makes untrue as part of done, in the same PR as the code, and SHALL tick the story's acceptance criteria that the PR meets.
+
+#### Scenario: A story changes behavior
+
+- **Given** a story that ships behavior described in `spec-changes.md`
+- **When** its PR is opened
+- **Then** the PR applies those entries to the capability specs
+
+#### Scenario: A story meets its criteria
+
+- **Given** a story whose PR meets two of its three acceptance criteria
+- **When** the PR is opened
+- **Then** those two are ticked in `design.md` and the third is left open
+
 ### Requirement: Stories Sized for Review
 
 `delta-design` SHALL size each story to at most about three days of work and about 500 changed lines of source, never more than 600, not counting tests, docs, lockfiles or generated files, and SHALL split a larger story along behavior, never by layer.
@@ -39,3 +55,19 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 - **Given** a story estimated at 900 changed source lines
 - **When** `delta-design` presents the breakdown
 - **Then** the story is split into a thinnest end-to-end story and a later story for its edge cases, each with its estimate
+
+### Requirement: Story PRs Read in Order
+
+`delta-implementation` SHALL propose, in its plan and before writing code, the PR's commits in order, each one behavior with its tests, code and doc lines, and SHALL write the PR description from `templates/pull-request.md`. A plan over 600 changed source lines SHALL send the story back to `design.md` to be split.
+
+#### Scenario: Planning a story
+
+- **Given** a story ready to build
+- **When** `delta-implementation` presents its plan
+- **Then** the plan lists the commits in order, prefactoring first and the thinnest end-to-end path next, each with the acceptance criteria it meets
+
+#### Scenario: A story that outgrows the budget
+
+- **Given** a plan whose estimate exceeds 600 changed source lines
+- **When** `delta-implementation` presents it
+- **Then** it proposes a split of the story in `design.md` instead of building it
