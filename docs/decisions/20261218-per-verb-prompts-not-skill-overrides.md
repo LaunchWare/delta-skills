@@ -1,11 +1,11 @@
-# 0006. delta-v Customizes Per-Verb Prompts; No Skill-Override Layer
+# delta-v Customizes Per-Verb Prompts; No Skill-Override Layer
 
-| Status | accepted |
-| :-- | :-- |
-| Date | 2026-12-18 |
-| Change | none (recorded at founding, from the design interview) |
-| Supersedes | none |
-| Superseded by | none |
+| Status        | accepted                                               |
+| :------------ | :----------------------------------------------------- |
+| Date          | 2026-12-18                                             |
+| Change        | none (recorded at founding, from the design interview) |
+| Supersedes    | none                                                   |
+| Superseded by | none                                                   |
 
 ## Context
 

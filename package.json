@@ -1,0 +1,15 @@
+{
+  "name": "delta-skills",
+  "private": true,
+  "description": "The Delta Documentation Standard, its templates and the delta-* skills",
+  "license": "MIT",
+  "scripts": {
+    "format": "prettier --write . && markdownlint-cli2 --fix",
+    "check": "prettier --check . && markdownlint-cli2 && scripts/sync-skill-templates.sh --check"
+  },
+  "packageManager": "pnpm@12.14.0",
+  "devDependencies": {
+    "markdownlint-cli2": "~0.24.2",
+    "prettier": "~3.10.3"
+  }
+}

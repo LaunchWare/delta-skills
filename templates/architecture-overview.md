@@ -2,8 +2,7 @@
 
 <One sentence: the shape of the system.>
 
-Current state only. Rationale lives in [decisions](../decisions/); planned work lives in
-[changes](../changes/).
+Current state only. Rationale lives in [decisions](../decisions/); planned work lives in [changes](../changes/).
 
 ## Context
 
@@ -15,8 +14,7 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 
 ## Domain Model
 
-<The core entities and their relationships. Terms match the glossary in
-docs/product/overview.md.>
+<The core entities and their relationships. Terms match the glossary in docs/product/overview.md.>
 
 ## Contracts
 

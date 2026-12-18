@@ -1,16 +1,16 @@
 # The Delta Documentation Standard
 
-Version 0.1.0 (draft, 2026-12-18)
+Version 0.4.1 (draft, 2026-12-18)
 
-A convention for keeping a repository's documentation true as the software changes. It is
-plain markdown in the repository, needs no tool to adopt, and works on existing codebases.
-The `delta-*` skills in this repository carry it out, and delta-v runs them by default.
+A convention for keeping a repository's documentation true as the software changes. It is plain markdown in the repository, needs no tool to adopt, and works on existing codebases. The `delta-*` skills in this repository carry it out.
 
 The words SHALL, SHALL NOT and SHOULD in this document are used as in RFC 2119.
 
+The standard follows [semantic versioning](https://semver.org). A major version is a change that leaves a conforming repository out of conformance, such as a required file moving or a format changing. A minor version adds something a repository may adopt and need not. A patch changes wording and no rule. Before 1.0, a change that breaks conformance bumps the minor version. A repository names the version it follows as major.minor in the documentation section of its `AGENTS.md`.
+
 ---
 
-## 1. The lifecycle
+## The lifecycle
 
 Read this section first. Everything else in the standard serves it.
 
@@ -31,7 +31,7 @@ flowchart LR
 ```
 
 | # | Skill | When | Produces |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | `delta-discovery` | A problem or idea needs shaping | Shared understanding; notes for the PRD |
 | 2 | `delta-requirements` | The problem is understood | `changes/<id>/prd.md`, a first `spec-changes.md` |
 | 3 | `delta-design` | The PRD is agreed | `changes/<id>/design.md`, proposed ADRs, tracker items |
@@ -42,26 +42,22 @@ flowchart LR
 Outside any change:
 
 | Skill | When | Produces |
-|---|---|---|
+| --- | --- | --- |
 | `delta-onboarding` | Once, to adopt the standard | The living layer, built from the code and any existing docs |
 | `delta-audit` | Periodically | Drift findings: places where the docs and the code disagree |
 
 Refactors that change no behavior skip the change lifecycle.
 
-## 2. Two layers
+## Two layers
 
-Documentation entropy comes from treating point-in-time documents as if they were current.
-The standard separates the two kinds:
+Documentation entropy comes from treating point-in-time documents as if they were current. The standard separates the two kinds:
 
-- **The living layer** describes the system as it is now. It is the only documentation that
-  must be kept true. Agents read it first.
-- **Changes** describe intent: a PRD, a design, and the edits the change makes to the specs.
-  A change is allowed to go stale once it ships, because it is a dated record. It is archived,
-  never edited again, and never read as a description of the current system.
+- **The living layer** describes the system as it is now. It is the only documentation that must be kept true. Agents read it first.
+- **Changes** describe intent: a PRD, a design, and the edits the change makes to the specs. A change is allowed to go stale once it ships, because it is a dated record. It is archived, never edited again, and never read as a description of the current system.
 
-## 3. Layout
+## Layout
 
-```
+```text
 docs/
   product/
     overview.md                 vision, users, non-goals, glossary
@@ -69,104 +65,92 @@ docs/
   architecture/
     overview.md                 current structure: components, domain model, contracts
   decisions/
-    NNNN-<title>.md             architecture decision records
+    YYYYMMDD-<title>.md         architecture decision records
   changes/
     <id>/
       prd.md
       design.md
       spec-changes.md
-    archive/
-      YYYY-MM-DD-<id>/
+  archive/
+    YYYYMMDD-<id>/              closed changes and archived legacy documents
 CHANGELOG.md                    written by delta-archive
 AGENTS.md                       includes the documentation section (templates/agents-section.md)
 ```
 
-These paths are the default. A repository that cannot use them names its own in the
-documentation section of `AGENTS.md`, and the skills read them from there.
+These paths are the default. A repository that cannot use them names its own in the documentation section of `AGENTS.md`, and the skills read them from there.
 
-## 4. The living layer
+## The living layer
 
-### 4.1 Product overview
+### Product overview
 
-`docs/product/overview.md`, one page: vision, users, non-goals and a glossary of domain terms.
-Later-version boundaries belong in the non-goals.
+`docs/product/overview.md`, one page: vision, users, non-goals, known limitations and a glossary of domain terms. Later-version boundaries belong in the non-goals. Known limitations are the ways the product falls short today that are not planned in any change: each says what happens and, where there is one, the workaround.
 
-### 4.2 Capability specs
+### Capability specs
 
-`docs/product/capabilities/<name>.md`, one per capability. A capability is something the
-system does that a user or another system relies on, not a feature or a ticket. One feature
-usually touches several capabilities.
+`docs/product/capabilities/<name>.md`, one per capability. A capability is something the system does that a user or another system relies on, not a feature or a ticket. One feature usually touches several capabilities.
 
-- Each requirement is a level-3 heading, `### Requirement: <Name>`. The name is unique within
-  the file and is how `spec-changes.md` refers to it.
+- The requirements sit under one `## Requirements` heading, so the spec's outline has no gaps. Each is a level-3 heading, `### Requirement: <Name>`. The name is unique within the file and is how `spec-changes.md` refers to it. An ADDED requirement is applied at the end of this section.
 - The requirement's first paragraph states it with SHALL or SHALL NOT.
-- Each requirement has at least one scenario, `#### Scenario: <Name>`, written as
-  Given / When / Then bullets.
+- Each requirement has at least one scenario, `#### Scenario: <Name>`, written as Given / When / Then bullets.
 - A spec SHOULD stay within about three pages. Past that, split the capability.
-- Naming a spec after the package or module that implements it is encouraged where it is
-  natural, never required.
-- The first line under the title is a one-sentence summary. The docs index that agents scan is
-  built from these lines.
+- Naming a spec after the package or module that implements it is encouraged where it is natural, never required.
+- The first line under the title is a one-sentence summary. The docs index that agents scan is built from these lines.
 
-### 4.3 Architecture overview
+### Architecture overview
 
-`docs/architecture/overview.md` describes what is: context, the major components and how they
-connect, the domain model, key contracts and invariants. It holds no rationale (that is in
-the decisions) and no plans (those are in changes). When it grows too long, split it into
-several files in `docs/architecture/` and keep `overview.md` as the entry point.
+`docs/architecture/overview.md` describes what is: context, the major components and how they connect, the domain model, key contracts and invariants. It holds no rationale (that is in the decisions) and no plans (those are in changes). When it grows too long, split it into several files in `docs/architecture/` and keep `overview.md` as the entry point.
 
-### 4.4 Decisions
+### Decisions
 
-`docs/decisions/NNNN-<title>.md`, numbered from 0001, using `templates/decision.md`.
+`docs/decisions/YYYYMMDD-<title>.md`, using `templates/decision.md`.
 
+- **The file name** is the date the record is written, then a slug of its title. Dates, not sequence numbers, so that records written on different branches never collide. A record is referred to by its full file name stem, for example `20261218-polling-not-webhooks`. The Date row inside the record is when the decision was made, which can be earlier.
+- **Records written during onboarding** date their file by when the decision was made (the Date row), not the day they are written, so the folder keeps the order the decisions were made in.
 - **Status** is one of `proposed`, `accepted` or `superseded`.
   - `accepted` decisions are binding.
   - `proposed` decisions are context, not rules.
   - `superseded` decisions are history. They SHALL name the decision that replaced them.
-- A decision records only the decision in force, with enough rationale to apply it.
-  Clarifications that change the decision become a new record that supersedes it. Accepted
-  records are not rewritten, except to change their status.
+- A decision records only the decision in force, with enough rationale to apply it. Clarifications that change the decision become a new record that supersedes it. Accepted records are not rewritten, except to change their status.
 - The rejected alternatives belong in the record. Agents need to know what was ruled out.
+- **The Change row** holds the change's plain id (`saved-searches`), not a path to its folder. The folder moves when the change is archived, and the id still finds it in either place.
 
-### 4.5 Writing rule
+### Writing rule
 
-Living docs are always written in the present tense, describing the current state. They never
-carry a history of how they got there ("previously X, now Y"). History lives in git, the
-decisions and the change archive.
+Living docs are always written in the present tense, describing the current state. They never carry a history of how they got there ("previously X, now Y"). History lives in git, the decisions and the change archive.
 
-## 5. Changes
+## Changes
 
-### 5.1 Identity
+### Identity
 
-A change's id is a short slug, for example `plan-verb`. A tracker id, if there is one, is
-recorded inside `prd.md`, not in the folder name. When archived, the folder moves to
-`docs/changes/archive/YYYY-MM-DD-<id>/`, dated on the day it closes.
+A change's id is a short slug, for example `saved-searches`. A tracker id, if there is one, is recorded inside `prd.md`, not in the folder name. When archived, the folder moves to `docs/archive/YYYYMMDD-<id>/`, dated on the day it closes. The archive sits beside `docs/changes/`, not inside it, so a change folder keeps its depth when it moves and its relative links still resolve.
 
-### 5.2 Contents
+### Contents
 
 | File | Written by | Holds |
-|---|---|---|
+| --- | --- | --- |
 | `prd.md` | `delta-requirements` | Why and what: goals, users, scope and non-scope, hypotheses, milestones |
-| `design.md` | `delta-design` | How: durable decisions and the vertical slices that deliver it |
+| `design.md` | `delta-design` | How: durable decisions, the target design where the structure changes, and the vertical slices that deliver it |
 | `spec-changes.md` | `delta-requirements`, refined by `delta-design` | The exact edits this change makes to the capability specs |
 
 New decisions start as `proposed` records in `docs/decisions/`, linked from `design.md`.
 
-### 5.3 spec-changes.md
+### spec-changes.md
 
-Grouped by capability file, then by operation. Each entry carries the full new requirement
-text, so the merge is mechanical.
+Grouped by capability file, then by operation. Each entry carries the full new requirement text, so the merge is mechanical.
 
 ```markdown
 ## capabilities/<name>.md
 
 ### ADDED Requirement: <Name>
+
 <full requirement and scenarios, as they will appear in the spec>
 
 ### MODIFIED Requirement: <Name>
+
 <full replacement text, not a description of the difference>
 
 ### REMOVED Requirement: <Name>
+
 Reason: <why>
 
 ### RENAMED Requirement: <Old name> → <New name>
@@ -174,73 +158,59 @@ Reason: <why>
 
 A capability file that does not exist yet is created by its ADDED entries.
 
-### 5.4 Applying the changes
+### Applying the changes
 
 The living layer is updated **in the same PR as the code**, slice by slice:
 
-- A slice PR that ships behavior applies the matching entries of `spec-changes.md` to the
-  capability specs, and updates `docs/architecture/` if the structure changed.
-- `spec-changes.md` is not edited to record progress. Whether an entry is applied is read from
-  the spec itself: ADDED and MODIFIED text present, REMOVED requirements absent.
-- If the build departs from the plan, update `spec-changes.md` in the same PR so it describes
-  what was actually built.
+- A slice PR that ships behavior applies the matching entries of `spec-changes.md` to the capability specs, and updates `docs/architecture/` if the structure changed.
+- A slice PR ticks the acceptance criteria it meets in `design.md`, in the same PR. A criterion left unticked after it is met is a doc the PR made untrue.
+- `spec-changes.md` is not edited to record progress. Whether an entry is applied is read from the spec itself: ADDED and MODIFIED text present, REMOVED requirements absent.
+- If the build departs from the plan, update `spec-changes.md` in the same PR so it describes what was actually built.
 
-### 5.5 Archiving
+### Archiving
 
 When the last slice merges, `delta-archive`:
 
 1. Applies any entries of `spec-changes.md` that are not yet in the specs, and reports them.
 2. Moves the change's `proposed` decisions to `accepted`, or to `superseded` if dropped.
 3. Writes a `CHANGELOG.md` entry from `spec-changes.md`.
-4. Moves the folder to `docs/changes/archive/YYYY-MM-DD-<id>/`.
+4. Moves the folder to `docs/archive/YYYYMMDD-<id>/`.
+5. Repoints the change's tracker items at the archived folder.
 
 Archived changes are never edited.
 
-## 6. Trackers
+## Trackers
 
-The repository is the source of truth. A tracker (GitHub Issues, Shortcut, Linear) only gets
-tracking items: a short summary and a link to `docs/changes/<id>/`, with one item per slice
-when the tracker supports sub-items.
+The repository is the source of truth. A tracker (GitHub Issues, Shortcut, Linear) only gets tracking items: a short summary and a link to `docs/changes/<id>/`, with one item per slice when the tracker supports sub-items. When the change is archived, `delta-archive` repoints those links at `docs/archive/YYYYMMDD-<id>/`.
 
-The tracker is inferred: a GitHub remote means GitHub Issues. Any other tracker is named in
-the documentation section of `AGENTS.md`. With no tracker, the skills print the summaries and
-links instead.
+A tracker item MAY exist before its change folder, for work that still needs shaping: an open question, a gap someone noticed, a fix not yet specified. It holds a short statement of the problem and nothing the change will later decide. When `delta-requirements` creates the change folder, it links the item to it, and from then on the item follows the rules above.
 
-## 7. Documentation as a lint
+The tracker is inferred: a GitHub remote means GitHub Issues. Any other tracker is named in the documentation section of `AGENTS.md`. With no tracker, the skills print the summaries and links instead.
+
+## Documentation as a lint
 
 Docs are updated in each PR by intent. When intent fails, three tiers catch it:
 
 | Tier | What | Runs | On failure |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Structural checks: `spec-changes.md` entries refer to requirements that exist (or are ADDED); decision status is valid and superseded records name their replacement; internal links and referenced paths resolve | A script in CI, no model | Blocks the merge |
 | 1 | A PR changes source files and nothing under `docs/` | Same script | Warning. A line "No behavior change" in the PR description clears it |
-| 2 | Did behavior change in a way the docs no longer describe? The model reads the diff and the docs index, then the specs it judges relevant | `delta-review` (delta-v's `review` verb) | Advisory finding, screened by a person before it is posted |
+| 2 | Did behavior change in a way the docs no longer describe? The model reads the diff and the docs index, then the specs it judges relevant | `delta-review` | Advisory finding, screened by a person before it is posted |
 | 3 | Specs and architecture compared against the whole codebase | `delta-audit`, periodically | Findings, triaged into changes or fixes |
 
-A repository that is still adopting the standard runs Tier 1 as warnings only, and turns on
-blocking once the team has adopted it.
+A repository that is still adopting the standard runs Tier 1 as warnings only, and turns on blocking once the team has adopted it.
 
-## 8. Agent entry point
+## Agent entry point
 
-`AGENTS.md` includes the section in `templates/agents-section.md`. The standard names no
-harness-specific file. A harness that needs its own file points it at `AGENTS.md`. It stays
-short: where the docs are, the decision-status rules, and the rule that a PR updates the docs
-it makes untrue. It links to the docs rather than repeating them.
+`AGENTS.md` includes the section in `templates/agents-section.md`. The standard names no harness-specific file. A harness that needs its own file points it at `AGENTS.md`. It stays short: where the docs are, the decision-status rules, and the rule that a PR updates the docs it makes untrue. It links to the docs rather than repeating them.
 
-## 9. Adopting the standard in an existing repository
+## Adopting the standard in an existing repository
 
 `delta-onboarding` builds the living layer from the code and any existing documents:
 
-- Current-state material in old PRDs and design docs goes to capability specs and the
-  architecture overview.
+- Current-state material in old PRDs and design docs goes to capability specs and the architecture overview.
 - Settled decisions and their rejected alternatives become decision records, `accepted`.
 - Work that is planned but not built becomes an open change folder.
-- Old documents are moved to `docs/changes/archive/` as-is, dated by their last edit, so
-  nothing is lost and nothing stale is left looking current.
-
-## 10. Relationship to delta-v
-
-Each delta-v verb has a default prompt that runs these skills: `plan` runs steps 2 and 3,
-`review` runs step 5, and `archive` runs step 6. A repository can supply its own prompt for a
-verb, with or without the skills. This standard does not depend on delta-v. A repository can
-follow it with the skills alone, or by hand.
+- Design prose is often a plan written in the present tense. Each statement is checked against the code on the default branch: what the code does goes to the living layer, what it doesn't goes to the open change. Where a document and the code disagree, the code wins, and code that looks wrong is reported as a finding rather than written as a requirement.
+- Onboard from a quiet default branch. Open pull requests that edit the old documents are merged or closed first; any left open are listed in the onboarding PR with what each must edit instead.
+- Old documents are moved as-is to `docs/archive/YYYYMMDD-<name>/<original file name>`, dated by their last commit, so nothing is lost and nothing stale is left looking current.

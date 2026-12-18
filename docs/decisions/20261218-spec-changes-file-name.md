@@ -1,11 +1,11 @@
-# 0008. Spec Changes Live in spec-changes.md
+# Spec Changes Live in spec-changes.md
 
-| Status | accepted |
-| :-- | :-- |
-| Date | 2026-12-18 |
-| Change | none (recorded at founding, from the design interview) |
-| Supersedes | none |
-| Superseded by | none |
+| Status        | accepted                                               |
+| :------------ | :----------------------------------------------------- |
+| Date          | 2026-12-18                                             |
+| Change        | none (recorded at founding, from the design interview) |
+| Supersedes    | none                                                   |
+| Superseded by | none                                                   |
 
 ## Context
 
