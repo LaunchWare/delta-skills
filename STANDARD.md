@@ -136,6 +136,9 @@ several files in `docs/architecture/` and keep `overview.md` as the entry point.
   Clarifications that change the decision become a new record that supersedes it. Accepted
   records are not rewritten, except to change their status.
 - The rejected alternatives belong in the record. Agents need to know what was ruled out.
+- **The Change row** holds the change's plain id (`saved-searches`), not a path to its
+  folder. The folder moves when the change is archived, and the id still finds it in either
+  place.
 
 ### Writing rule
 
@@ -158,7 +161,7 @@ relative links still resolve.
 | File | Written by | Holds |
 |---|---|---|
 | `prd.md` | `delta-requirements` | Why and what: goals, users, scope and non-scope, hypotheses, milestones |
-| `design.md` | `delta-design` | How: durable decisions and the vertical slices that deliver it |
+| `design.md` | `delta-design` | How: durable decisions, the target design where the structure changes, and the vertical slices that deliver it |
 | `spec-changes.md` | `delta-requirements`, refined by `delta-design` | The exact edits this change makes to the capability specs |
 
 New decisions start as `proposed` records in `docs/decisions/`, linked from `design.md`.
@@ -215,6 +218,12 @@ tracking items: a short summary and a link to `docs/changes/<id>/`, with one ite
 when the tracker supports sub-items. When the change is archived, `delta-archive` repoints those links at
 `docs/archive/YYYYMMDD-<id>/`.
 
+A tracker item MAY exist before its change folder, for work that still needs shaping: an
+open question, a gap someone noticed, a fix not yet specified. It holds a short statement
+of the problem and nothing the change will later decide. When `delta-requirements` creates
+the change folder, it links the item to it, and from then on the item follows the rules
+above.
+
 The tracker is inferred: a GitHub remote means GitHub Issues. Any other tracker is named in
 the documentation section of `AGENTS.md`. With no tracker, the skills print the summaries and
 links instead.
@@ -248,5 +257,12 @@ it makes untrue. It links to the docs rather than repeating them.
   architecture overview.
 - Settled decisions and their rejected alternatives become decision records, `accepted`.
 - Work that is planned but not built becomes an open change folder.
+- Design prose is often a plan written in the present tense. Each statement is checked
+  against the code on the default branch: what the code does goes to the living layer, what
+  it doesn't goes to the open change. Where a document and the code disagree, the code wins,
+  and code that looks wrong is reported as a finding rather than written as a requirement.
+- Onboard from a quiet default branch. Open pull requests that edit the old documents are
+  merged or closed first; any left open are listed in the onboarding PR with what each must
+  edit instead.
 - Old documents are moved as-is to `docs/archive/YYYYMMDD-<name>/<original file name>`,
   dated by their last commit, so nothing is lost and nothing stale is left looking current.

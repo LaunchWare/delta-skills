@@ -13,6 +13,13 @@ here.
 - **Key models:** ...
 - **Decisions:** [Title](../../decisions/YYYYMMDD-title.md)
 
+## Target Design
+
+Only when the change alters the system's structure: the components, data layout, contracts
+or lifecycle as they will be once the change is built, and how they differ from the
+architecture overview today. Leave this section out when the structure does not change.
+When the change is archived, what was built is written into the architecture overview.
+
 ## Slices
 
 Thin vertical slices (tracer bullets). Each cuts through every layer, is demoable or

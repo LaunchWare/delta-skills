@@ -16,7 +16,7 @@ decision record and a requirement.
 | Does it describe behavior a user or another system can rely on, **and does the code on the default branch do it today**? | Capability spec requirement |
 | Does it describe behavior that is planned but not built (or only partly built)? | ADDED requirement in the open change's `spec-changes.md` |
 | Does it describe structure, components, the domain model, contracts or invariants that exist in the code today? | `docs/architecture/`, rewritten from the code |
-| Does it describe planned structure, a target architecture, a lifecycle or data layout not built yet? | The open change's `design.md`, under a "Target design" section |
+| Does it describe planned structure, a target architecture, a lifecycle or data layout not built yet? | The open change's `design.md`, under its "Target Design" section |
 | Is it a plan: slices, phases, milestones, build order, acceptance criteria? | Done: archive only. Not done: the open change's `design.md` slices, with milestones and hypotheses in its `prd.md` |
 | Is it a risk? | About planned work: the open change. About something built: Consequences of the decision that carries it, or Known limitations if a user meets it |
 | Is it a way the product falls short today that no change plans to fix? | Known limitations in `docs/product/overview.md` |
