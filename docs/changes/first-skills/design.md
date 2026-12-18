@@ -18,21 +18,25 @@
 
 ## Slices
 
-### Slice 1: Onboard delta-v
+### Slice 1: Onboard nextnotes
 
-**Objective:** As Dan, I can run `delta-onboarding` on delta-v and get a living layer, so
-the 74 KB design document stops being the only description of the system.
+**Objective:** As Dan, I can run `delta-onboarding` on nextnotes and get a living layer, so
+a PRD and eight software design documents, written one change at a time, stop being the
+only description of the system.
 
 The skill reads the code and the existing documents, proposes the living layer for review,
-then writes it. For delta-v: §3–9 of the design become the architecture overview and
-capability specs, §2 and §2.1 become accepted decisions, §12 becomes the open `v1` change,
-and §10 and Appendix A go to non-goals and decision context. The old document is archived.
+then writes it. nextnotes has a longer history of shipped work than any other candidate, so
+it tests what a single design document cannot: documents that overlap, later ones that
+revise earlier ones, and a mix of shipped and planned work. Current behavior becomes
+capability specs and the architecture overview, settled choices become accepted decisions,
+unbuilt work becomes an open change, and the old documents are archived.
 
 **Acceptance criteria**
 
-- [ ] delta-v has `docs/product`, `docs/architecture`, `docs/decisions` and `docs/changes/v1`
-- [ ] The old design document is in `docs/archive/`, unchanged
-- [ ] delta-v's `AGENTS.md` has the documentation section
+- [ ] nextnotes has `docs/product`, `docs/architecture` and `docs/decisions`, and an open
+      change for any planned work
+- [ ] The old PRD and design documents are in `docs/archive/`, unchanged
+- [ ] nextnotes' `AGENTS.md` has the documentation section
 - [ ] Dan reviewed the proposed split before it was written
 
 ### Slice 2: Requirements and design

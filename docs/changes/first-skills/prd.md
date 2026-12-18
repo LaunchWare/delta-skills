@@ -10,14 +10,14 @@
 
 The standard and templates exist. Nothing yet carries them out. This change builds the
 `delta-*` skills, moves the predecessor skills over from [ai-skills](https://github.com/dpickett/ai-skills), and proves the
-standard on a real existing codebase: delta-v, whose 74 KB design document is the clearest
-case of documentation entropy available.
+standard on a real existing codebase: nextnotes, whose PRD and eight design documents, each
+written for one change, are a rich case of documentation entropy.
 
 The rule for the order: do each step by hand before delta-v automates it.
 
 ## What This Change Is
 
-- `delta-onboarding`, run on delta-v.
+- `delta-onboarding`, run on nextnotes.
 - The six change-lifecycle skills, migrated or new:
   - `delta-discovery` from `architectural-interview`
   - `delta-requirements` from `write-prd` (installed as `write-a-prd`)
@@ -67,10 +67,10 @@ See [spec-changes.md](spec-changes.md) for the requirements. Features:
 
 ## Milestones
 
-### Milestone 1: delta-v onboarded
+### Milestone 1: nextnotes onboarded
 
-_delta-v's docs folder follows the standard, its old design document is archived, and its
-v1 slices are an open change._
+_nextnotes' docs folder follows the standard, its old PRD and design documents are archived,
+and any unbuilt work is an open change._
 
 ### Milestone 2: the lifecycle runs end to end
 
