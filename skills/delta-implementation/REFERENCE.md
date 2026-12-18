@@ -1,0 +1,37 @@
+# delta-implementation reference
+
+## Quality gates
+
+Look for these, and record which are present. The repository's own scripts come first: they may wrap any of the tools below.
+
+| Look for | What it means | Run |
+| --- | --- | --- |
+| `package.json` scripts | Wrapped checks | `<pm> run check`, `lint`, `test`, `typecheck`, `format` |
+| `nx.json` | Nx monorepo | `<pm> exec nx affected -t lint test typecheck build`, or `nx run <project>:<target>` |
+| `turbo.json` | Turborepo | `<pm> exec turbo run lint test typecheck` filtered to the affected packages |
+| `Makefile` | Make targets | `make check`, or `lint`, `test`, `typecheck` |
+| `eslint.config.*`, `.eslintrc*`; `biome.json` | Lint | `eslint --fix <files>`; `biome lint --write <files>` |
+| `.prettierrc*`, `prettier.config.*` | Format | `prettier --write <files>` |
+| `tsconfig.json` | Type check | `tsc --noEmit` |
+| `ruff.toml`, `pyproject.toml` `[tool.ruff]`; `mypy.ini`, `pyrightconfig.json` | Python lint and types | `ruff format`, `ruff check --fix`; `mypy`, `pyright` |
+| `.rubocop.yml`, `.standard.yml` | Ruby | `rubocop -a`, `standardrb --fix` |
+| `Cargo.toml` | Rust | `cargo fmt`, `cargo clippy`, `cargo test` |
+| `go.mod` | Go | `gofmt -w`, `golangci-lint run`, `go test ./...` |
+| `.markdownlint*` | Markdown | `markdownlint-cli2` |
+
+`<pm>` is the package manager the lockfile names: `pnpm-lock.yaml`, `yarn.lock` or `package-lock.json`. In a monorepo, find the projects that own the changed files and run their targets, not the whole workspace, unless the change is wide. Run the tests that cover the changed files while building, and the repository's full check before opening the PR.
+
+Fix what a formatter or linter can fix; anything else is fixed by hand before the commit. Never skip hooks, and never commit with a failing gate: if one cannot be made to pass, stop and show the user the output and your diagnosis.
+
+## Counting changed lines
+
+The budget counts changed source lines: added plus deleted, not counting tests, docs, lockfiles and generated files. While planning, estimate from the code the story touches. On a branch, measure:
+
+```sh
+git diff --numstat <default-branch>...HEAD -- . \
+  ':(exclude)docs' ':(exclude)*.md' ':(exclude)*lock*' \
+  ':(exclude)**/*.test.*' ':(exclude)**/*.spec.*' ':(exclude)**/__tests__/**' \
+  | awk '{ n += $1 + $2 } END { print n + 0 }'
+```
+
+Add the repository's own test and generated paths (`e2e/`, `fixtures/`, `dist/`, generated clients) to the exclusions. In a repository whose product is markdown, such as a skill library, its markdown is source: count it.

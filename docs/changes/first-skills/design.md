@@ -84,8 +84,8 @@ Migrates `do-work` to `delta-implementation`. Its plan proposes the commits befo
 #### Acceptance Criteria
 
 - [ ] `delta-implementation` treats the living-doc update, and ticking the criteria the PR meets, as part of done
-- [ ] Its plan lists the PR's commits in order, each with the criteria it meets, before any code is written
-- [ ] A plan over the size budget sends the story back to be split
+- [x] Its plan lists the PR's commits in order, each with the criteria it meets, before any code is written
+- [x] A plan over the size budget sends the story back to be split
 
 **Spec changes applied:** Story PRs Update the Living Docs; Story PRs Read in Order.
 

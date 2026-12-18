@@ -1,0 +1,63 @@
+---
+name: delta-implementation
+description: Step 4 of the Delta change lifecycle, after delta-design and before delta-agent-review. Builds one story from docs/changes/<id>/design.md as one PR of ordered commits, each a single behavior with its tests, code and doc lines, planned and approved before any code is written and kept within the story size budget. Use when the user wants to implement, build or work on a story, bug or chore, or pick up the next story of a change, in a repository that follows the Delta Documentation Standard.
+---
+
+# delta-implementation
+
+Builds one story as one PR a reviewer can read in order: ordered commits, each one behavior with its tests, its code and the doc lines that describe it, and a short description that says how to read them.
+
+**Write scope.** Code, tests, and the living docs the story makes untrue. Inside the change folder, it ticks the story's acceptance criteria in `design.md` and edits `spec-changes.md` only where the build departed from it. It splits a story in `design.md` only with the user's agreement.
+
+## Prerequisites
+
+### Optional
+
+- **`gh`, authenticated**: check with `gh auth status`. Used to open the PR and read CI. If absent, push the branch, print the description, and leave the PR to the user. Mention this once.
+- **Plannotator**: check with `command -v plannotator`. Used to review the plan. If absent, print the plan inline and ask for changes in chat. Mention this once.
+
+## Templates
+
+Read templates from the delta-skills repository's `templates/` if it is the working directory or the user names its location. Otherwise use the copies in this skill's `templates/` directory. Never invent a format a template already defines.
+
+## Process
+
+### Pick the story
+
+Read the documentation section of `AGENTS.md`, then `docs/changes/<id>/design.md`: the user names the change and story, or it is the only open change, or ask. A story whose blockers have not merged is not ready; say which blockers are open and offer the stories that are ready. Read the story, the `spec-changes.md` entries it ships, the capability specs and architecture they touch, the `accepted` decisions in the area, and the code.
+
+Work on a new branch from the default branch, named as `AGENTS.md` says branches are named (for an issue, usually by its tracker id), or after the story if it says nothing.
+
+### Find the quality gates
+
+Detect the formatters, linters, type checkers and test runners the repository uses ([REFERENCE.md](REFERENCE.md#quality-gates)). Prefer the repository's own scripts (`check`, `lint`, `test`) and its monorepo tool's targets over direct invocations. These are the checks every commit passes.
+
+### Plan, and wait
+
+Read every file you expect to change, and its neighbors, before planning. Ask the questions the code and docs cannot answer, then present the plan:
+
+- **The commits, in order.** Prefactoring first, then the thinnest path that proves the story end to end, then each edge case or error path. For each: the behavior it adds, its tests, the doc lines it changes, and the acceptance criteria it meets. A commit is a vertical unit of work, never a layer or a phase: no commit that is only tests, only docs or only a schema.
+- **The size:** an estimate of changed source lines, not counting tests, docs, lockfiles or generated files ([REFERENCE.md](REFERENCE.md#counting-changed-lines)).
+- **Risks:** what could break, and what the plan leaves out.
+
+**Over the budget.** If the estimate is over 600 changed source lines, do not build. Propose splitting the story in `design.md` along behavior, the thinnest end-to-end story first, each part with its own acceptance criteria and estimate. Once the user agrees, write the split into `design.md` and its tracker items, and plan the first part.
+
+- **Plannotator available:** write the plan to a file outside the repository and invoke the `plannotator-annotate` skill on it, then act on the annotations.
+- **Otherwise:** print it inline and ask for changes.
+
+Write no code before the user approves the plan.
+
+### Build, one commit at a time
+
+Follow the approved plan, commit by commit. Match the naming, error handling and structure of the neighboring code; change only what the plan describes; no speculative abstractions.
+
+- **Test-first for logic:** services, controllers, utilities, data access, hooks and model classes. Red, green, refactor, one failing test at a time, the happy path before edge cases. A test that is hard to write is a sign to rethink the interface. Skip test-first for UI components, markup, styles and configuration.
+- **Each commit passes the gates** before the next begins. Commit messages follow the repository's convention, read from its log.
+
+If the build forces a change to the plan, stop and say so before continuing. If it would push the story over the budget, treat it as over the budget.
+
+### Open the PR
+
+Run every gate on the whole branch. Push it and open the PR with a description from `templates/pull-request.md`: what and why, the reading guide (one line per commit, saying what the reviewer learns from it), the proof, and the review focus. Keep it short; it is read before the diff, and the commits carry the detail.
+
+When CI finishes, read its result. If it produced screenshots, e2e recordings or traces, add their links to the Proof section; put a screenshot inline only where it shows the story's user-facing outcome. A CI failure is fixed with a new commit.
