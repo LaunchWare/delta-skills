@@ -102,7 +102,7 @@ Migrates `pr-review` to `delta-agent-review` and adds `delta-human-review`, whic
 #### Acceptance Criteria
 
 - [x] `delta-agent-review` reports undocumented behavior changes, security and coherence problems as findings, privately to the author
-- [ ] `delta-human-review` generates a reading guide mapping commits to acceptance criteria for a large PR
+- [x] `delta-human-review` generates a reading guide mapping commits to acceptance criteria for a large PR
 - [ ] `delta-human-review` says when no agent review ran
 
 **Spec changes applied:** Agent Review From a Clean Context; Guided Human Review.
