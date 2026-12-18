@@ -1,11 +1,11 @@
 # A Plain-Markdown Convention, Not the OpenSpec CLI
 
-| Status | accepted |
-| :-- | :-- |
-| Date | 2026-12-18 |
-| Change | none (recorded at founding, from the design interview) |
-| Supersedes | none |
-| Superseded by | none |
+| Status        | accepted                                               |
+| :------------ | :----------------------------------------------------- |
+| Date          | 2026-12-18                                             |
+| Change        | none (recorded at founding, from the design interview) |
+| Supersedes    | none                                                   |
+| Superseded by | none                                                   |
 
 ## Context
 

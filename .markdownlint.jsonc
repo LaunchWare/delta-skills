@@ -1,0 +1,8 @@
+{
+  // Prettier owns formatting; markdownlint checks what Prettier doesn't fix.
+  "extends": "markdownlint/style/prettier",
+  // Line length is Prettier's call: one paragraph per line.
+  "line-length": false,
+  // Scenario and section names repeat across a document; only siblings must differ.
+  "no-duplicate-heading": { "siblings_only": true },
+}

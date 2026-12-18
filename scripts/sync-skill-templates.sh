@@ -1,7 +1,8 @@
 #!/bin/sh
 # Copy templates/ into every skill that bundles them, so each skill works when
 # installed alone. A skill opts in by having a templates/ directory; every file
-# already in it is refreshed from the repository's templates/.
+# already in it, and its markdownlint config, is refreshed from the repository's
+# templates/.
 #
 #   scripts/sync-skill-templates.sh          refresh the bundled copies
 #   scripts/sync-skill-templates.sh --check  exit 1 if any copy is out of date
@@ -15,7 +16,7 @@ stale=0
 
 for dir in "$root"/skills/*/templates; do
   [ -d "$dir" ] || continue
-  for copy in "$dir"/*.md; do
+  for copy in "$dir"/*.md "$dir"/.markdownlint.jsonc; do
     [ -e "$copy" ] || continue
     source="$root/templates/$(basename "$copy")"
     if [ ! -f "$source" ]; then

@@ -1,11 +1,11 @@
 # Docs Update in Each PR, Enforced as a Lint
 
-| Status | accepted |
-| :-- | :-- |
-| Date | 2026-12-18 |
-| Change | none (recorded at founding, from the design interview) |
-| Supersedes | none |
-| Superseded by | none |
+| Status        | accepted                                               |
+| :------------ | :----------------------------------------------------- |
+| Date          | 2026-12-18                                             |
+| Change        | none (recorded at founding, from the design interview) |
+| Supersedes    | none                                                   |
+| Superseded by | none                                                   |
 
 ## Context
 

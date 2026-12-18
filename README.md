@@ -1,54 +1,39 @@
 # delta-skills
 
-A documentation standard and the agent skills that carry it out, so a repository's product
-and architecture docs stay true as the software changes.
+A documentation standard and the agent skills that carry it out, so a repository's product and architecture docs stay true as the software changes.
 
 - **[STANDARD.md](STANDARD.md)** is the standard. Start with its first section, The lifecycle.
 - **[templates/](templates/)** holds a template for each document the standard defines.
-- **[skills/](skills/)** holds the `delta-*` skills. `delta-onboarding` is done; the rest are
-  being built in the open change [first-skills](docs/changes/first-skills/prd.md).
+- **[skills/](skills/)** holds the `delta-*` skills. `delta-onboarding` is done; the rest are being built in the open change [first-skills](docs/changes/first-skills/prd.md).
 
 ## The idea in one paragraph
 
-PRDs and design docs are written to build something, then left to rot while agents keep
-reading them as truth. delta-skills separates the **living layer** (product overview,
-capability specs, architecture overview, decisions), which describes the system as it is now
-and is the only thing that must stay true, from **changes** (PRD, design, spec changes),
-which record intent and are archived when they ship. Every PR updates the living docs it
-makes untrue, and a lint catches it when that doesn't happen.
+PRDs and design docs are written to build something, then left to rot while agents keep reading them as truth. delta-skills separates the **living layer** (product overview, capability specs, architecture overview, decisions), which describes the system as it is now and is the only thing that must stay true, from **changes** (PRD, design, spec changes), which record intent and are archived when they ship. Every PR updates the living docs it makes untrue, and a lint catches it when that doesn't happen.
 
 ## The lifecycle
 
-| # | Skill | Replaces |
-|---|---|---|
-| 1 | `delta-discovery` | `architectural-interview` |
-| 2 | `delta-requirements` | `write-a-prd` |
-| 3 | `delta-design` | `prd-to-plan` |
-| 4 | `delta-implementation` | `do-work` |
-| 5 | `delta-review` | `pr-review` |
-| 6 | `delta-archive` | (new) |
-| | `delta-onboarding` | (new), once per repository |
-| | `delta-audit` | the drift part of `improve-architecture` |
+| #   | Skill                  | Replaces                                 |
+| --- | ---------------------- | ---------------------------------------- |
+| 1   | `delta-discovery`      | `architectural-interview`                |
+| 2   | `delta-requirements`   | `write-a-prd`                            |
+| 3   | `delta-design`         | `prd-to-plan`                            |
+| 4   | `delta-implementation` | `do-work`                                |
+| 5   | `delta-review`         | `pr-review`                              |
+| 6   | `delta-archive`        | (new)                                    |
+|     | `delta-onboarding`     | (new), once per repository               |
+|     | `delta-audit`          | the drift part of `improve-architecture` |
 
 ## Relationship to delta-v
 
-delta-v is LaunchWare's proprietary software factory. Its verbs run these skills by default:
-`plan` runs steps 2–3, `review` runs step 5, and `archive` runs step 6, and a repository can
-replace any verb's prompt. The standard and the skills are open and don't depend on it: you
-can follow the standard with the skills in any agent harness, or by hand.
+delta-v is LaunchWare's proprietary software factory. Its verbs run these skills by default: `plan` runs steps 2–3, `review` runs step 5, and `archive` runs step 6, and a repository can replace any verb's prompt. The standard and the skills are open and don't depend on it: you can follow the standard with the skills in any agent harness, or by hand.
 
 ## Design principles for the skills
 
 The same as [ai-skills](https://github.com/dpickett/ai-skills):
 
-- **Harness-agnostic:** no harness-specific paths or invocation syntax. A skill hands off to
-  another by naming it.
-- **Frontmatter is `name` and `description` only.** The description states the skill's
-  place in the lifecycle.
-- **Installable dependencies are declared** in a `## Prerequisites` section, split into
-  required and optional, and each optional one names its fallback.
-- **Templates are bundled.** A skill that writes a document keeps a copy of its template, so
-  it works when installed alone. `scripts/sync-skill-templates.sh` keeps the copies in step
-  with `templates/`.
+- **Harness-agnostic:** no harness-specific paths or invocation syntax. A skill hands off to another by naming it.
+- **Frontmatter is `name` and `description` only.** The description states the skill's place in the lifecycle.
+- **Installable dependencies are declared** in a `## Prerequisites` section, split into required and optional, and each optional one names its fallback.
+- **Templates are bundled.** A skill that writes a document keeps a copy of its template, so it works when installed alone. `scripts/sync-skill-templates.sh` keeps the copies in step with `templates/`.
 
 This repository follows its own standard: see [docs/](docs/).

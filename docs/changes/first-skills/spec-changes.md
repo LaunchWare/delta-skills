@@ -4,16 +4,13 @@
 
 ### ADDED Requirement: Build the Living Layer from an Existing Repository
 
-`delta-onboarding` SHALL build `docs/product`, `docs/architecture` and `docs/decisions` from
-the repository's code and existing documents, following the standard's section on adopting it in an existing repository.
+`delta-onboarding` SHALL build `docs/product`, `docs/architecture` and `docs/decisions` from the repository's code and existing documents, following the standard's section on adopting it in an existing repository.
 
 #### Scenario: A large legacy design document
 
 - **Given** a repository whose design lives in one long document
 - **When** `delta-onboarding` runs
-- **Then** current-state sections become capability specs and the architecture overview,
-  settled decisions become `accepted` records, planned-but-unbuilt work becomes an open change,
-  and the original document moves to `docs/archive/` unchanged
+- **Then** current-state sections become capability specs and the architecture overview, settled decisions become `accepted` records, planned-but-unbuilt work becomes an open change, and the original document moves to `docs/archive/` unchanged
 
 ### ADDED Requirement: Review Before Writing
 
@@ -29,20 +26,17 @@ the repository's code and existing documents, following the standard's section o
 
 ### ADDED Requirement: Changes Live in Their Folder
 
-The change-lifecycle skills SHALL write a change's PRD, design and spec changes only to
-`docs/changes/<id>/`, and new decisions only to `docs/decisions/` with status `proposed`.
+The change-lifecycle skills SHALL write a change's PRD, design and spec changes only to `docs/changes/<id>/`, and new decisions only to `docs/decisions/` with status `proposed`.
 
 #### Scenario: Writing a PRD
 
 - **Given** a shaped problem
 - **When** `delta-requirements` runs
-- **Then** it writes `docs/changes/<id>/prd.md` and a first `spec-changes.md`, and puts no
-  PRD content in the tracker
+- **Then** it writes `docs/changes/<id>/prd.md` and a first `spec-changes.md`, and puts no PRD content in the tracker
 
 ### ADDED Requirement: Skills State Their Place in the Lifecycle
 
-Each `delta-*` skill's description SHALL state its position in the lifecycle, and the skill
-SHALL end by naming the next skill to run.
+Each `delta-*` skill's description SHALL state its position in the lifecycle, and the skill SHALL end by naming the next skill to run.
 
 #### Scenario: Finishing a design
 
@@ -52,8 +46,7 @@ SHALL end by naming the next skill to run.
 
 ### ADDED Requirement: Slice PRs Update the Living Docs
 
-`delta-implementation` SHALL treat updating the living docs a slice makes untrue as part of
-done, in the same PR as the code.
+`delta-implementation` SHALL treat updating the living docs a slice makes untrue as part of done, in the same PR as the code.
 
 #### Scenario: A slice changes behavior
 
@@ -63,10 +56,7 @@ done, in the same PR as the code.
 
 ### ADDED Requirement: Archive Brings the Living Layer Current
 
-`delta-archive` SHALL apply any spec changes not yet in the specs, settle the change's
-proposed decisions, write a `CHANGELOG.md` entry, and move the folder to
-`docs/archive/YYYYMMDD-<id>/`, repointing its tracker items there. Applying spec changes
-SHALL be idempotent.
+`delta-archive` SHALL apply any spec changes not yet in the specs, settle the change's proposed decisions, write a `CHANGELOG.md` entry, and move the folder to `docs/archive/YYYYMMDD-<id>/`, repointing its tracker items there. Applying spec changes SHALL be idempotent.
 
 #### Scenario: Some entries were applied by slice PRs
 
@@ -78,9 +68,7 @@ SHALL be idempotent.
 
 ### ADDED Requirement: Structural Checks Block
 
-The Tier 1 lint SHALL fail when a spec-change entry refers to a requirement that doesn't
-exist and isn't ADDED, when a decision's status is invalid or a superseded decision names no
-replacement, or when an internal link or referenced path doesn't resolve.
+The Tier 1 lint SHALL fail when a spec-change entry refers to a requirement that doesn't exist and isn't ADDED, when a decision's status is invalid or a superseded decision names no replacement, or when an internal link or referenced path doesn't resolve.
 
 #### Scenario: A broken requirement reference
 
@@ -90,8 +78,7 @@ replacement, or when an internal link or referenced path doesn't resolve.
 
 ### ADDED Requirement: Unchanged Docs Warn
 
-The Tier 1 lint SHALL warn when a PR changes source files and nothing under `docs/`, unless
-the PR description contains "No behavior change".
+The Tier 1 lint SHALL warn when a PR changes source files and nothing under `docs/`, unless the PR description contains "No behavior change".
 
 #### Scenario: A refactor
 
@@ -113,12 +100,10 @@ The Tier 1 lint SHALL support a mode in which every failure is reported as a war
 
 ### ADDED Requirement: Report Drift Across the Repository
 
-`delta-audit` SHALL compare the capability specs and architecture overview against the code
-and report each statement the code contradicts, with the evidence.
+`delta-audit` SHALL compare the capability specs and architecture overview against the code and report each statement the code contradicts, with the evidence.
 
 #### Scenario: A requirement the code no longer meets
 
 - **Given** a requirement that a merged PR broke without updating the spec
 - **When** `delta-audit` runs
-- **Then** it reports the requirement, the code that contradicts it, and whether a change or a
-  spec fix is the likely remedy
+- **Then** it reports the requirement, the code that contradicts it, and whether a change or a spec fix is the likely remedy

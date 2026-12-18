@@ -16,15 +16,13 @@
 
 ## Non-goals
 
-What this product deliberately does not do, including boundaries reserved for a later
-version.
+What this product deliberately does not do, including boundaries reserved for a later version.
 
 - ...
 
 ## Known limitations
 
-Ways the product falls short today that no change plans to fix. Each says what happens and,
-where there is one, the workaround.
+Ways the product falls short today that no change plans to fix. Each says what happens and, where there is one, the workaround.
 
 - ...
 

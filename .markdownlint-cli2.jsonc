@@ -1,0 +1,5 @@
+{
+  // Rules are in .markdownlint.jsonc, so editors pick them up too.
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**", "docs/archive/**"],
+}

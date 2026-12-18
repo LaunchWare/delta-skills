@@ -1,11 +1,11 @@
 # <Decision Title>
 
-| Status | proposed / accepted / superseded |
-| :-- | :-- |
-| Date | YYYY-MM-DD, when the decision was made |
-| Change | `<id>`, if it came from one |
-| Supersedes | YYYYMMDD-<title>, if any |
-| Superseded by | YYYYMMDD-<title>, if any |
+| Status        | proposed / accepted / superseded       |
+| :------------ | :------------------------------------- |
+| Date          | YYYY-MM-DD, when the decision was made |
+| Change        | `<id>`, if it came from one            |
+| Supersedes    | YYYYMMDD-<title>, if any               |
+| Superseded by | YYYYMMDD-<title>, if any               |
 
 ## Context
 

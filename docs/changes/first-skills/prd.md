@@ -1,17 +1,14 @@
 # PRD: First Skills
 
-| Change id | `first-skills` |
-| :-- | :-- |
-| Product lead | Dan Pickett |
-| Tracker item | |
-| Status | agreed |
+| Change id    | `first-skills` |
+| :----------- | :------------- |
+| Product lead | Dan Pickett    |
+| Tracker item |                |
+| Status       | agreed         |
 
 ## Goals and Context
 
-The standard and templates exist. Nothing yet carries them out. This change builds the
-`delta-*` skills, moves the predecessor skills over from [ai-skills](https://github.com/dpickett/ai-skills), and proves the
-standard on a real existing codebase: nextnotes, whose PRD and eight design documents, each
-written for one change, are a rich case of documentation entropy.
+The standard and templates exist. Nothing yet carries them out. This change builds the `delta-*` skills, moves the predecessor skills over from [ai-skills](https://github.com/dpickett/ai-skills), and proves the standard on a real existing codebase: nextnotes, whose PRD and eight design documents, each written for one change, are a rich case of documentation entropy.
 
 The rule for the order: do each step by hand before delta-v automates it.
 
@@ -39,8 +36,7 @@ The rule for the order: do each step by hand before delta-v automates it.
 
 ### Dan, running the lifecycle by hand
 
-Gets one named, ordered family of skills instead of verb phrases from different eras, and a
-place where every document goes.
+Gets one named, ordered family of skills instead of verb phrases from different eras, and a place where every document goes.
 
 ### delta-v
 
@@ -69,10 +65,8 @@ See [spec-changes.md](spec-changes.md) for the requirements. Features:
 
 ### Milestone 1: nextnotes onboarded
 
-_nextnotes' docs folder follows the standard, its old PRD and design documents are archived,
-and any unbuilt work is an open change._
+_nextnotes' docs folder follows the standard, its old PRD and design documents are archived, and any unbuilt work is an open change._
 
 ### Milestone 2: the lifecycle runs end to end
 
-_One real nextnotes change goes from `delta-requirements` through `delta-archive`, and the
-Tier 1 lint runs in its CI._
+_One real nextnotes change goes from `delta-requirements` through `delta-archive`, and the Tier 1 lint runs in its CI._

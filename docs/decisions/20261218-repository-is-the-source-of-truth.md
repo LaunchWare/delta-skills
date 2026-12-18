@@ -1,11 +1,11 @@
 # The Repository Is the Source of Truth
 
-| Status | superseded |
-| :-- | :-- |
-| Date | 2026-12-18 |
-| Change | none (recorded at founding, from the design interview) |
-| Supersedes | none |
-| Superseded by | `20261218-tracker-items-may-precede-the-change` |
+| Status        | superseded                                             |
+| :------------ | :----------------------------------------------------- |
+| Date          | 2026-12-18                                             |
+| Change        | none (recorded at founding, from the design interview) |
+| Supersedes    | none                                                   |
+| Superseded by | `20261218-tracker-items-may-precede-the-change`        |
 
 ## Context
 
