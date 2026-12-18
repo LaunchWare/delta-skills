@@ -22,6 +22,8 @@ Gets a person through a PR in the order it was built, so they can connect the do
 
 The user names the PR by number, URL or branch, or ask. Read its description, commits and diff, and find its story in `docs/changes/<id>/design.md`: the acceptance criteria are the map the guide follows.
 
+Check the description's Review focus for the `Agent review:` line. If it is missing, no agent review is recorded: tell the user, and say so at the top of any guide. The review goes ahead either way.
+
 ### Size it
 
 Measure the PR's changed source lines and count its commits ([REFERENCE.md](REFERENCE.md#size)).
