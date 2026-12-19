@@ -6,7 +6,7 @@ The `delta-*` skills that take a change from a shaped problem to an archived rec
 
 ### Requirement: Changes Live in Their Folder
 
-The change-lifecycle skills SHALL write a change's PRD, design and spec changes only to `docs/changes/<id>/`, and new decisions only to `docs/decisions/` with status `proposed`. The one exception: opening a change that plans to fix a known limitation SHALL remove that limitation from the product overview, since a known limitation is one no change plans.
+The change-lifecycle skills SHALL write a change's PRD, design and spec changes only to `docs/changes/<id>/`, and new decisions only to `docs/decisions/` with status `proposed`. Two exceptions: opening a change that plans to fix a known limitation SHALL remove that limitation from the product overview, since a known limitation is one no change plans; and a direct change, which has no archive step to settle its decision, SHALL write it as `accepted`, agreed in its plan.
 
 #### Scenario: Writing a PRD
 

@@ -41,7 +41,7 @@ Read the commits one by one as well as the whole diff: `git log --reverse -p <ba
 - **Spec changes not applied:** each `spec-changes.md` entry the story ships is in the specs, as the standard's Applying the changes section says.
 - **A direct change that does not qualify:** for a PR with no story, each item of the standard's direct-change checklist holds: one PR within the budget, at most one capability spec and none added or removed, no contract or migration, behavior settled before the build, and no requirement an open change's `spec-changes.md` modifies, removes or renames. A failed item is a finding that names it. Also check the PR edits the spec, adds its `CHANGELOG.md` entry under `## [Unreleased]`, and has the decision record a choice or a security or privacy trade-off calls for.
 - **Criteria:** each acceptance criterion the PR meets is ticked in `design.md`, and none it does not meet.
-- **The living layer's rules:** present tense, no history, no plans; a new decision is `proposed`; an existing record is not edited.
+- **The living layer's rules:** present tense, no history, no plans; a new decision is `proposed`, or `accepted` in a direct change; an existing record is not edited.
 - A PR whose description says "No behavior change" and that changes behavior is a finding.
 
 ### Conventions and tests

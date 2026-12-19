@@ -218,7 +218,7 @@ When in doubt, open a change. A direct PR:
 - Edits the capability spec, and the architecture overview if the structure changed.
 - Adds its entry to `CHANGELOG.md` under `## [Unreleased]`, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - States its acceptance criteria in its description, from `templates/pull-request.md`.
-- Adds a decision record when it makes a choice between alternatives, or crosses a security or privacy boundary, saying what the trade-off is.
+- Adds a decision record when it makes a choice between alternatives, or crosses a security or privacy boundary, saying what the trade-off is. With no archive step to settle it, the record is `accepted`, agreed when the plan is.
 - Links and closes a tracker item if one exists, and creates none.
 
 It is reviewed like any other PR, and the agent review reports a direct PR that fails the checklist.
