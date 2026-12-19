@@ -71,3 +71,35 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 - **Given** a plan whose estimate exceeds 600 changed source lines
 - **When** `delta-implementation` presents it
 - **Then** it proposes a split of the story in `design.md` instead of building it
+
+### Requirement: Agent Review From a Clean Context
+
+`delta-agent-review` SHALL review a PR from a context that did not build it, using only the PR, its story, the living docs and the code, and SHALL report correctness, security, coherence and documentation findings privately to the author, posting nothing to the PR.
+
+#### Scenario: A behavior change the docs miss
+
+- **Given** a PR that changes behavior a capability spec describes, without updating the spec
+- **When** `delta-agent-review` runs
+- **Then** it reports the requirement the PR made untrue, as an advisory finding for the author to screen
+
+#### Scenario: A commit that mixes concerns
+
+- **Given** a PR whose commit holds two unrelated behaviors
+- **When** `delta-agent-review` runs
+- **Then** it reports the commit as a coherence finding
+
+### Requirement: Guided Human Review
+
+`delta-human-review` SHALL prepare a person's review of a PR whose agent findings are addressed. Above about 300 changed source lines or five commits it SHALL generate a reading guide that maps the commits to the story's acceptance criteria, names where to look closely and lists the accepted risks; below that it SHALL point to the description's reading guide.
+
+#### Scenario: A large PR
+
+- **Given** a PR of 450 changed source lines in six commits
+- **When** `delta-human-review` runs
+- **Then** it generates a reading guide that maps each commit to the acceptance criteria it meets
+
+#### Scenario: No agent review ran
+
+- **Given** a PR that no agent review has covered
+- **When** `delta-human-review` runs
+- **Then** the guide says so at the top, and the review goes ahead

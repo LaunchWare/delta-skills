@@ -81,7 +81,7 @@ When the user brings findings on an open PR, from an agent review or a person's,
 - **Accept as a risk:** one line in the description's Review focus, saying what the finding is and why it stays.
 - **Dismiss:** nothing to record.
 
-Run the gates again and push.
+When the findings came from an agent review, add or keep the `Agent review:` line in Review focus, saying it ran and its findings are addressed. Run the gates again and push.
 
 ### Finish
 

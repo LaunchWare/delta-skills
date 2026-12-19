@@ -19,4 +19,5 @@ One or two sentences: the behavior this PR adds or fixes, and the acceptance cri
 ## Review focus
 
 - The one or two places where a reviewer's judgment matters most.
+- Agent review: run, and its findings addressed. Left out until an agent review has run.
 - Accepted risk: <agent finding the author chose to keep, and why>.
