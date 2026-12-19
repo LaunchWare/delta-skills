@@ -1,6 +1,6 @@
 # The Delta Documentation Standard
 
-Version 0.6.0 (draft, 2026-12-18)
+Version 0.7.0 (draft, 2026-12-18)
 
 A convention for keeping a repository's documentation true as the software changes. It is plain markdown in the repository, needs no tool to adopt, and works on existing codebases. The `delta-*` skills in this repository carry it out.
 
@@ -49,7 +49,7 @@ Outside any change:
 | `delta-onboarding` | Once, to adopt the standard | The living layer, built from the code and any existing docs |
 | `delta-audit` | Periodically | Drift findings: places where the docs and the code disagree |
 
-Refactors that change no behavior skip the change lifecycle.
+Refactors that change no behavior skip the change lifecycle. A small behavior change may skip it too, as a [direct change](#direct-changes): `delta-implementation` builds it from the request, with no change folder.
 
 ## Two layers
 
@@ -76,7 +76,7 @@ docs/
       spec-changes.md
   archive/
     YYYYMMDD-<id>/              closed changes and archived legacy documents
-CHANGELOG.md                    written by delta-archive
+CHANGELOG.md                    Keep a Changelog; written by delta-archive and direct changes
 AGENTS.md                       includes the documentation section (templates/agents-section.md)
 ```
 
@@ -197,11 +197,31 @@ When the last story merges, `delta-archive`:
 
 1. Applies any entries of `spec-changes.md` that are not yet in the specs, and reports them.
 2. Moves the change's `proposed` decisions to `accepted`, or to `superseded` if dropped.
-3. Writes a `CHANGELOG.md` entry from `spec-changes.md`.
+3. Writes `CHANGELOG.md` entries from `spec-changes.md`, under `## [Unreleased]`, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): an ADDED requirement under Added, MODIFIED and RENAMED under Changed, REMOVED under Removed.
 4. Moves the folder to `docs/archive/YYYYMMDD-<id>/`.
 5. Repoints the change's tracker items at the archived folder.
 
 Archived changes are never edited.
+
+### Direct changes
+
+A behavior change MAY skip the change folder, as a **direct change**: one PR that edits the living docs itself. It qualifies only when every item holds:
+
+1. It ships as one PR within the story size budget.
+2. It changes at most one capability spec, and adds or removes no capability.
+3. It touches no contract or migration.
+4. The behavior needs no agreement before it is built: the request already states it.
+5. It edits no requirement that an open change's `spec-changes.md` modifies, removes or renames. Such work becomes a story in that change. Adding a requirement, or editing one no open change touches, is fine.
+
+When in doubt, open a change. A direct PR:
+
+- Edits the capability spec, and the architecture overview if the structure changed.
+- Adds its entry to `CHANGELOG.md` under `## [Unreleased]`, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+- States its acceptance criteria in its description, from `templates/pull-request.md`.
+- Adds a decision record when it makes a choice between alternatives, or crosses a security or privacy boundary, saying what the trade-off is. With no archive step to settle it, the record is `accepted`, agreed when the plan is.
+- Links and closes a tracker item if one exists, and creates none.
+
+It is reviewed like any other PR, and the agent review reports a direct PR that fails the checklist.
 
 ## Trackers
 

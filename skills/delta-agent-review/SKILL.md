@@ -23,7 +23,7 @@ Reviews one PR the way a careful colleague who did not write it would, so that b
 
 ### Identify the PR
 
-The user names the PR by number, URL or branch, or ask. Read its description, commits, diff, CI status and any review comments already on it ([REFERENCE.md](REFERENCE.md#reading-the-pr)). The description names the story; find it in `docs/changes/<id>/design.md`, with its acceptance criteria and the `spec-changes.md` entries it ships.
+The user names the PR by number, URL or branch, or ask. Read its description, commits, diff, CI status and any review comments already on it ([REFERENCE.md](REFERENCE.md#reading-the-pr)). The description names the story; find it in `docs/changes/<id>/design.md`, with its acceptance criteria and the `spec-changes.md` entries it ships. A direct change has no story: its acceptance criteria are in the description, and the review also checks it against the standard's direct-change checklist ([REFERENCE.md](REFERENCE.md#docs-tier-2-of-the-standard)).
 
 ### Read before judging
 

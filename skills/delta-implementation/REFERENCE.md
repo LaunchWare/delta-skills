@@ -43,6 +43,22 @@ Never mark progress in `spec-changes.md`: whether an entry is applied is read fr
 - **Known limitations:** a commit that leaves a known shortcoming no change plans adds it to the overview's known limitations, with the workaround if there is one.
 - **Decisions:** never edit an existing record. A decision made during the build that deserves a record (hard to reverse, surprising, a real trade-off) is a new `proposed` record, after asking the user.
 
+## Direct changes
+
+A request that names no story may ship as a direct change: one PR that edits the living docs itself, with no change folder. Every item must hold, and when in doubt it fails:
+
+1. **One PR within the budget.** Estimate as for a story.
+2. **At most one capability spec,** and no capability added or removed.
+3. **No contract or migration:** an API, a file format others read, a data migration.
+4. **No agreement needed first.** The request states the behavior; nothing in it is still open to debate.
+5. **No requirement an open change also edits.** For each requirement the change edits, search `docs/changes/*/spec-changes.md` for a MODIFIED, REMOVED or RENAMED entry with its name. A match makes the work a story in that change. Adding a requirement is fine.
+
+A direct PR's doc lines:
+
+- **The spec:** edit the requirement in `docs/product/capabilities/<name>.md` directly, or add one at the end of its `## Requirements` section, with at least one scenario.
+- **The changelog:** one entry in `CHANGELOG.md` under `## [Unreleased]`, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) section it belongs to (Added, Changed, Deprecated, Removed, Fixed, Security), in the user's terms. Create the file, with its Keep a Changelog header, if it does not exist.
+- **A decision record,** `accepted` once the user agrees in the plan, when the change makes a choice between alternatives or crosses a security or privacy boundary: the trade-off and what was ruled out.
+
 ## Counting changed lines
 
 The budget counts changed source lines: added plus deleted, not counting tests, docs, lockfiles and generated files. While planning, estimate from the code the story touches. On a branch, measure:

@@ -1,13 +1,13 @@
 ---
 name: delta-implementation
-description: Step 4 of the Delta change lifecycle, after delta-design and before delta-agent-review. Builds one story from docs/changes/<id>/design.md as one PR of ordered commits, each a single behavior with its tests, code and doc lines, planned and approved before any code is written and kept within the story size budget. Use when the user wants to implement, build or work on a story, bug or chore, or pick up the next story of a change, in a repository that follows the Delta Documentation Standard.
+description: Step 4 of the Delta change lifecycle, after delta-design and before delta-agent-review. Builds one story from docs/changes/<id>/design.md as one PR of ordered commits, each a single behavior with its tests, code and doc lines, planned and approved before any code is written and kept within the story size budget. Also builds a small behavior change with no story as a direct change, one PR with no change folder, when it passes the standard's checklist. Use when the user wants to implement, build or work on a story, bug or chore, make a small change or fix, or pick up the next story of a change, in a repository that follows the Delta Documentation Standard.
 ---
 
 # delta-implementation
 
 Builds one story as one PR a reviewer can read in order: ordered commits, each one behavior with its tests, its code and the doc lines that describe it, and a short description that says how to read them.
 
-**Write scope.** Code, tests, and the living docs the story makes untrue. Inside the change folder, it ticks the story's acceptance criteria in `design.md` and edits `spec-changes.md` only where the build departed from it. It splits a story in `design.md` only with the user's agreement.
+**Write scope.** Code, tests, and the living docs the story makes untrue; for a direct change, also `CHANGELOG.md` and a new decision record when the change needs one. Inside the change folder, it ticks the story's acceptance criteria in `design.md` and edits `spec-changes.md` only where the build departed from it. It splits a story in `design.md` only with the user's agreement.
 
 ## Prerequisites
 
@@ -24,7 +24,14 @@ Read templates from the delta-skills repository's `templates/` if it is the work
 
 ### Pick the story
 
-Read the documentation section of `AGENTS.md`, then `docs/changes/<id>/design.md`: the user names the change and story, or it is the only open change, or ask. A story whose blockers have not merged is not ready; say which blockers are open and offer the stories that are ready. Read the story, the `spec-changes.md` entries it ships, the capability specs and architecture they touch, the `accepted` decisions in the area, and the code.
+Read the documentation section of `AGENTS.md`, then `docs/changes/<id>/design.md`: the user names the change and story, or it is the only open change, or ask. A request that names no story and belongs to no open change may be a direct change: check it first ([below](#check-a-direct-change)). A story whose blockers have not merged is not ready; say which blockers are open and offer the stories that are ready. Read the story, the `spec-changes.md` entries it ships, the capability specs and architecture they touch, the `accepted` decisions in the area, and the code.
+
+#### Check a direct change
+
+Check the request against the standard's direct-change checklist ([REFERENCE.md](REFERENCE.md#direct-changes)): one PR within the budget; at most one capability spec, none added or removed; no contract or migration; behavior the request already states; and no requirement an open change's `spec-changes.md` modifies, removes or renames. When in doubt, it fails.
+
+- **It fails:** do not build. Say which item failed. For an open change's requirement, propose the work as a story in that change; otherwise hand off to `delta-requirements`.
+- **It passes:** the request is the story. Read the capability spec it changes, the `accepted` decisions in the area and the code. The plan states the acceptance criteria, and names the decision record the change needs, if it makes a choice between alternatives or crosses a security or privacy boundary.
 
 Work on a new branch from the default branch, named as `AGENTS.md` says branches are named (for an issue, usually by its tracker id), or after the story if it says nothing.
 
@@ -65,11 +72,13 @@ The story is not done until the docs are. Before opening the PR, check:
 - Every acceptance criterion the PR meets is ticked, and no other.
 - Nothing else in the living layer describes behavior the PR changed. Search the specs and the architecture overview for the names the PR touches.
 
+For a direct change, check instead that the capability spec says what the PR does, `CHANGELOG.md` has its entry under `## [Unreleased]`, and the decision record the plan named is written.
+
 A PR that changes no behavior says "No behavior change" in its description instead.
 
 ### Open the PR
 
-Run every gate on the whole branch. Push it and open the PR with a description from `templates/pull-request.md`: what and why, the reading guide (one line per commit, saying what the reviewer learns from it), the proof, and the review focus. Keep it short; it is read before the diff, and the commits carry the detail.
+Run every gate on the whole branch. Push it and open the PR with a description from `templates/pull-request.md`: what and why, the reading guide (one line per commit, saying what the reviewer learns from it), the proof, and the review focus. Keep it short; it is read before the diff, and the commits carry the detail. A direct change uses the template's direct-change opening and lists its acceptance criteria in What and why; it links and closes a tracker item if one exists, and creates none.
 
 When CI finishes, read its result. If it produced screenshots, e2e recordings or traces, add their links to the Proof section; put a screenshot inline only where it shows the story's user-facing outcome. A CI failure is fixed with a new commit.
 
