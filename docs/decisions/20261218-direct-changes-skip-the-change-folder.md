@@ -1,6 +1,6 @@
 # Direct Changes Skip the Change Folder
 
-| Status        | proposed     |
+| Status        | accepted     |
 | :------------ | :----------- |
 | Date          | 2026-12-18   |
 | Change        | first-skills |
@@ -21,7 +21,7 @@ A behavior change may be a **direct change**: one PR that edits the capability s
 4. The behavior needs no agreement before it is built.
 5. It edits no requirement that an open change's `spec-changes.md` modifies, removes or renames; such work becomes a story in that change.
 
-When in doubt, open a change. A direct PR adds its own `CHANGELOG.md` entry, states its acceptance criteria in its description, and links and closes a tracker item if one exists. `delta-implementation` runs the check when a request names no story, and `delta-agent-review` reports a direct PR that fails it. `delta-archive` reports, and leaves unapplied, an entry whose requirement a direct PR edited after the change opened.
+When in doubt, open a change. A direct PR adds its own `CHANGELOG.md` entry under `## [Unreleased]`, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), states its acceptance criteria in its description, and links and closes a tracker item if one exists. `delta-implementation` runs the check when a request names no story, and `delta-agent-review` reports a direct PR that fails it. `delta-archive` reports, and leaves unapplied, an entry whose requirement a direct PR edited after the change opened.
 
 ## Alternatives Considered
 
