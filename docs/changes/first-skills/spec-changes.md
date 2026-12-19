@@ -94,7 +94,7 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 
 ### ADDED Requirement: Agent Review From a Clean Context
 
-`delta-agent-review` SHALL review a PR from a context that did not build it, using only the PR, its story, the living docs and the code, and SHALL report correctness, security, coherence and documentation findings privately to the author, posting nothing to the PR.
+`delta-agent-review` SHALL review a PR from a context that did not build it, using only the PR, its story (or, for a direct change, the acceptance criteria in its description), the living docs and the code, and SHALL report correctness, security, coherence and documentation findings privately to the author, posting nothing to the PR.
 
 #### Scenario: A behavior change the docs miss
 
@@ -124,15 +124,43 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 - **When** `delta-human-review` runs
 - **Then** the guide says so at the top, and the review goes ahead
 
+### ADDED Requirement: Direct Changes
+
+A behavior change SHALL skip the change folder, as a direct change, only when every item holds: it ships as one PR within the story size budget; it changes at most one capability spec and adds or removes no capability; it touches no contract or migration; the behavior needs no agreement before it is built; and it edits no requirement that an open change's `spec-changes.md` modifies, removes or renames. When in doubt, it SHALL open a change. A direct PR SHALL edit the capability spec, add a `CHANGELOG.md` entry, state its acceptance criteria in its description, and add a decision record when it makes a choice or crosses a security or privacy boundary. `delta-implementation` SHALL check a request that names no story against these items before planning it, and `delta-agent-review` SHALL report a direct PR that fails them.
+
+#### Scenario: A small change with a security trade-off
+
+- **Given** a request to make a tool bind to the LAN by default, in a repository whose shell-environment spec describes its settings
+- **When** `delta-implementation` runs with no story named
+- **Then** it builds it as a direct change: one PR that edits the spec, adds a changelog entry, and adds a decision record weighing the exposure against the alternatives
+
+#### Scenario: A requirement an open change also edits
+
+- **Given** a request that would change a requirement an open change's `spec-changes.md` modifies
+- **When** `delta-implementation` checks it
+- **Then** it does not build it directly, and proposes it as a story in that open change
+
+#### Scenario: A change that needs agreement first
+
+- **Given** a request whose behavior is still open to debate
+- **When** `delta-implementation` checks it
+- **Then** it names the item that failed and hands off to `delta-requirements`
+
 ### ADDED Requirement: Archive Brings the Living Layer Current
 
-`delta-archive` SHALL apply any spec changes not yet in the specs, settle the change's proposed decisions, write a `CHANGELOG.md` entry, and move the folder to `docs/archive/YYYYMMDD-<id>/`, repointing its tracker items there. Applying spec changes SHALL be idempotent.
+`delta-archive` SHALL apply any spec changes not yet in the specs, settle the change's proposed decisions, write a `CHANGELOG.md` entry, and move the folder to `docs/archive/YYYYMMDD-<id>/`, repointing its tracker items there. Applying spec changes SHALL be idempotent. An entry whose requirement a PR outside the change edited after the change opened SHALL be reported and left unapplied.
 
 #### Scenario: Some entries were applied by story PRs
 
 - **Given** a change whose stories applied some of its spec changes
 - **When** `delta-archive` runs
 - **Then** it applies only the remaining entries and reports which ones they were
+
+#### Scenario: A direct change edited the same requirement
+
+- **Given** a MODIFIED entry for a requirement that a direct PR edited after the change opened
+- **When** `delta-archive` runs
+- **Then** it leaves the entry unapplied and reports the requirement and the PR, for the author to reconcile
 
 ## capabilities/templates.md
 
