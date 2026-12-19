@@ -10,7 +10,7 @@
 - **Deterministic tooling** (the Tier 1 lint, a script that applies spec changes) lives in its own repository, not here, and is deferred to a later change ([decision](../../decisions/20261218-deterministic-tooling-outside-the-skills-repository.md)). Until then the skills apply spec changes themselves, as plain markdown edits ([plain markdown, not the OpenSpec CLI](../../decisions/20261218-plain-markdown-not-the-openspec-cli.md)).
 - **Markdown** in this repository is formatted by Prettier, one paragraph per line, and checked by markdownlint, both run by `pnpm check` locally and in CI ([decision](../../decisions/20261218-prettier-and-markdownlint-one-paragraph-per-line.md)).
 - **Story PRs** are ordered vertical commits within a size budget, reviewed first by an agent and then by a person ([decision](../../decisions/20261218-story-prs-are-ordered-vertical-commits.md)).
-- **Installation** uses the same `skills` CLI setup as [ai-skills](https://github.com/dpickett/ai-skills). The migrated skills are removed from ai-skills once their delta-* replacements are installed.
+- **Installation** is with Vercel's `skills` CLI, run with pnpm, and nothing depends on it ([decision](../../decisions/20261218-installed-with-the-skills-cli-not-as-a-dependency.md)). The migrated skills are removed from ai-skills once their delta-* replacements are installed.
 
 ## Stories
 

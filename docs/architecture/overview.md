@@ -6,7 +6,7 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 
 ## Context
 
-- **Agent harnesses** (Claude Code, pi, Cursor and others) load the skills. Skills are installed with the `skills` / openskills CLI, the same way as [ai-skills](https://github.com/dpickett/ai-skills).
+- **Agent harnesses** (Claude Code, pi, Cursor and others) load the skills. Skills are installed with Vercel's `skills` CLI (`pnpm dlx skills add LaunchWare/delta-skills`), or by copying a skill's directory; nothing depends on the CLI ([decision](../decisions/20261218-installed-with-the-skills-cli-not-as-a-dependency.md)).
 - **delta-v**, LaunchWare's proprietary software factory, runs the skills from its verbs' default prompts. Nothing in this repository depends on it.
 - **Adopting repositories** follow `STANDARD.md` and copy from `templates/`.
 
@@ -25,6 +25,7 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 
 - Skills follow the ai-skills design principles: harness-agnostic, no harness-specific paths or invocation syntax, `name` and `description` frontmatter only, and dependencies declared in a `## Prerequisites` section.
 - A skill names the next skill in the lifecycle and never runs it, so each stage can run in its own process.
+- A skill lives at `skills/<name>/SKILL.md` and works when its directory is installed alone, with no installer required.
 - A template changes in the same PR as the part of `STANDARD.md` that defines its format.
 - A skill's bundled templates are identical to `templates/` (`scripts/sync-skill-templates.sh --check`).
 - `STANDARD.md`, `templates/` and `skills/` are open, under the [MIT license](../decisions/20261218-open-source-under-mit.md), and name no proprietary product.

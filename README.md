@@ -6,6 +6,16 @@ A documentation standard and the agent skills that carry it out, so a repository
 - **[templates/](templates/)** holds a template for each document the standard defines.
 - **[skills/](skills/)** holds the `delta-*` skills. `delta-onboarding`, `delta-requirements`, `delta-design`, `delta-implementation`, `delta-agent-review` and `delta-human-review` are done; the rest are being built in the open change [first-skills](docs/changes/first-skills/prd.md).
 
+## Install
+
+Install the skills into every agent harness on your machine with Vercel's [`skills` CLI](https://github.com/vercel-labs/skills):
+
+```sh
+pnpm dlx skills add LaunchWare/delta-skills -g
+```
+
+Leave out `-g` to install into the current project instead, and add `--skill <name>` to install one skill. Nothing requires the CLI: copying a directory from `skills/` into your harness's skills directory installs that skill just as well.
+
 ## The idea in one paragraph
 
 PRDs and design docs are written to build something, then left to rot while agents keep reading them as truth. delta-skills separates the **living layer** (product overview, capability specs, architecture overview, decisions), which describes the system as it is now and is the only thing that must stay true, from **changes** (PRD, design, spec changes), which record intent and are archived when they ship. Every PR updates the living docs it makes untrue, and a lint catches it when that doesn't happen.
