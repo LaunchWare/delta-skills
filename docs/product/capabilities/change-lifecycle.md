@@ -103,3 +103,25 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 - **Given** a PR that no agent review has covered
 - **When** `delta-human-review` runs
 - **Then** the guide says so at the top, and the review goes ahead
+
+### Requirement: Direct Changes
+
+A behavior change SHALL skip the change folder, as a direct change, only when every item holds: it ships as one PR within the story size budget; it changes at most one capability spec and adds or removes no capability; it touches no contract or migration; the behavior needs no agreement before it is built; and it edits no requirement that an open change's `spec-changes.md` modifies, removes or renames. When in doubt, it SHALL open a change. A direct PR SHALL edit the capability spec, add a `CHANGELOG.md` entry, state its acceptance criteria in its description, and add a decision record when it makes a choice or crosses a security or privacy boundary. `delta-implementation` SHALL check a request that names no story against these items before planning it.
+
+#### Scenario: A small change with a security trade-off
+
+- **Given** a request to make a tool bind to the LAN by default, in a repository whose shell-environment spec describes its settings
+- **When** `delta-implementation` runs with no story named
+- **Then** it builds it as a direct change: one PR that edits the spec, adds a changelog entry, and adds a decision record weighing the exposure against the alternatives
+
+#### Scenario: A requirement an open change also edits
+
+- **Given** a request that would change a requirement an open change's `spec-changes.md` modifies
+- **When** `delta-implementation` checks it
+- **Then** it does not build it directly, and proposes it as a story in that open change
+
+#### Scenario: A change that needs agreement first
+
+- **Given** a request whose behavior is still open to debate
+- **When** `delta-implementation` checks it
+- **Then** it names the item that failed and hands off to `delta-requirements`

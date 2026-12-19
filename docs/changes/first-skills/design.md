@@ -120,8 +120,8 @@ The standard exempts only refactors from the change lifecycle, so a small behavi
 #### Acceptance Criteria
 
 - [x] The standard defines a direct change: the eligibility checklist, the decision record for a security or privacy trade-off, the changelog entry, and the rule for a requirement an open change also edits
-- [ ] `delta-implementation` checks a request that names no story against the checklist, builds it as a direct change when it passes, and hands off to `delta-requirements`, saying which item failed, when it does not
-- [ ] A direct PR edits the capability spec, adds a `CHANGELOG.md` entry, and states its acceptance criteria in its description
+- [x] `delta-implementation` checks a request that names no story against the checklist, builds it as a direct change when it passes, and hands off to `delta-requirements`, saying which item failed, when it does not
+- [x] A direct PR edits the capability spec, adds a `CHANGELOG.md` entry, and states its acceptance criteria in its description
 - [ ] `delta-agent-review` reviews a direct PR against the criteria in its description and reports one that fails the checklist
 
 **Spec changes:** ADDED Direct Changes; MODIFIED (in this change) Agent Review From a Clean Context.
