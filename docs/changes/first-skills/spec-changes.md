@@ -146,38 +146,6 @@ The repository SHALL provide a template in `templates/` for each document the st
 - **When** someone writes a spec for a new capability
 - **Then** they copy `templates/capability.md`, and its headings match the requirement and scenario format in STANDARD.md's Capability specs section
 
-## capabilities/documentation-lint.md
-
-### ADDED Requirement: Structural Checks Block
-
-The Tier 1 lint SHALL fail when a spec-change entry refers to a requirement that doesn't exist and isn't ADDED, when a decision's status is invalid or a superseded decision names no replacement, or when an internal link or referenced path doesn't resolve.
-
-#### Scenario: A broken requirement reference
-
-- **Given** a `MODIFIED Requirement: Publication` entry
-- **When** the capability spec has no requirement named Publication
-- **Then** the lint fails and names the entry
-
-### ADDED Requirement: Unchanged Docs Warn
-
-The Tier 1 lint SHALL warn when a PR changes source files and nothing under `docs/`, unless the PR description contains "No behavior change".
-
-#### Scenario: A refactor
-
-- **Given** a PR that only restructures code
-- **When** its description says "No behavior change"
-- **Then** the lint passes with no warning
-
-### ADDED Requirement: Advisory Mode for Adopting Repositories
-
-The Tier 1 lint SHALL support a mode in which every failure is reported as a warning.
-
-#### Scenario: A client repository still adopting the standard
-
-- **Given** the lint runs in advisory mode
-- **When** it finds a broken link
-- **Then** it reports the problem and exits successfully
-
 ## capabilities/audit.md
 
 ### ADDED Requirement: Report Drift Across the Repository

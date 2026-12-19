@@ -7,7 +7,7 @@
 - **Skill layout:** `skills/delta-<stage>/SKILL.md`, with bundled references and scripts beside it. Directory name and skill name are the same.
 - **Skill descriptions** state the skill's position in the lifecycle and which skill comes before and after it ([skills named by lifecycle stage](../../decisions/20261218-skills-named-by-lifecycle-stage.md)).
 - **Templates** are read from this repository's `templates/` when available, and each skill bundles a copy as a fallback so it works when installed alone.
-- **Deterministic steps** (the lint, applying spec changes) are scripts in `scripts/`, called by the skills and later by delta-v ([plain markdown, not the OpenSpec CLI](../../decisions/20261218-plain-markdown-not-the-openspec-cli.md)).
+- **Deterministic tooling** (the Tier 1 lint, a script that applies spec changes) lives in its own repository, not here, and is deferred to a later change ([decision](../../decisions/20261218-deterministic-tooling-outside-the-skills-repository.md)). Until then the skills apply spec changes themselves, as plain markdown edits ([plain markdown, not the OpenSpec CLI](../../decisions/20261218-plain-markdown-not-the-openspec-cli.md)).
 - **Markdown** in this repository is formatted by Prettier, one paragraph per line, and checked by markdownlint, both run by `pnpm check` locally and in CI ([decision](../../decisions/20261218-prettier-and-markdownlint-one-paragraph-per-line.md)).
 - **Story PRs** are ordered vertical commits within a size budget, reviewed first by an agent and then by a person ([decision](../../decisions/20261218-story-prs-are-ordered-vertical-commits.md)).
 - **Installation** uses the same `skills` CLI setup as [ai-skills](https://github.com/dpickett/ai-skills). The migrated skills are removed from ai-skills once their delta-* replacements are installed.
@@ -107,33 +107,15 @@ Migrates `pr-review` to `delta-agent-review` and adds `delta-human-review`, whic
 
 **Spec changes applied:** Agent Review From a Clean Context; Guided Human Review.
 
-### User story: Tier 1 lint
-
-**Blocked by:** none.
-
-**As a** developer running the lifecycle by hand\
-**I want to** have CI catch structural doc errors and PRs that leave the docs untouched\
-**So that** the living docs stay true when intent fails
-
-The lint is built as markdownlint custom rules beside this repository's markdownlint config, so `pnpm check` runs it here and an adopting repository runs it with the same command it uses for markdownlint. Advisory mode is markdownlint configuration. The unchanged-docs warning needs the PR's diff and description, so it is a separate script run in CI. Prettier and markdownlint are already in place here and in nextnotes; nextnotes gains the custom rules in this story.
-
-#### Acceptance Criteria
-
-- [ ] The lint fails on a broken requirement reference, an invalid decision status and a broken internal link
-- [ ] It warns on a PR that changes source and no docs, unless the description says "No behavior change"
-- [ ] The lint runs in nextnotes' CI
-
-**Spec changes applied:** Structural Checks Block; Unchanged Docs Warn; Advisory Mode for Adopting Repositories.
-
 ### User story: Archive
 
-**Blocked by:** Implementation, Agent and human review, Tier 1 lint.
+**Blocked by:** Implementation, Agent and human review.
 
 **As a** developer running the lifecycle by hand\
 **I want to** close a change\
 **So that** the living layer, decisions and changelog are brought up to date
 
-Adds `delta-archive` and the script that applies spec changes.
+Adds `delta-archive`, which applies the remaining spec changes itself.
 
 #### Acceptance Criteria
 
