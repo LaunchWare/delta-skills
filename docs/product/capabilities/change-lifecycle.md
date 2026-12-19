@@ -74,7 +74,7 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 
 ### Requirement: Agent Review From a Clean Context
 
-`delta-agent-review` SHALL review a PR from a context that did not build it, using only the PR, its story, the living docs and the code, and SHALL report correctness, security, coherence and documentation findings privately to the author, posting nothing to the PR.
+`delta-agent-review` SHALL review a PR from a context that did not build it, using only the PR, its story (or, for a direct change, the acceptance criteria in its description), the living docs and the code, and SHALL report correctness, security, coherence and documentation findings privately to the author, posting nothing to the PR.
 
 #### Scenario: A behavior change the docs miss
 
@@ -106,7 +106,7 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 
 ### Requirement: Direct Changes
 
-A behavior change SHALL skip the change folder, as a direct change, only when every item holds: it ships as one PR within the story size budget; it changes at most one capability spec and adds or removes no capability; it touches no contract or migration; the behavior needs no agreement before it is built; and it edits no requirement that an open change's `spec-changes.md` modifies, removes or renames. When in doubt, it SHALL open a change. A direct PR SHALL edit the capability spec, add a `CHANGELOG.md` entry, state its acceptance criteria in its description, and add a decision record when it makes a choice or crosses a security or privacy boundary. `delta-implementation` SHALL check a request that names no story against these items before planning it.
+A behavior change SHALL skip the change folder, as a direct change, only when every item holds: it ships as one PR within the story size budget; it changes at most one capability spec and adds or removes no capability; it touches no contract or migration; the behavior needs no agreement before it is built; and it edits no requirement that an open change's `spec-changes.md` modifies, removes or renames. When in doubt, it SHALL open a change. A direct PR SHALL edit the capability spec, add a `CHANGELOG.md` entry, state its acceptance criteria in its description, and add a decision record when it makes a choice or crosses a security or privacy boundary. `delta-implementation` SHALL check a request that names no story against these items before planning it, and `delta-agent-review` SHALL report a direct PR that fails them.
 
 #### Scenario: A small change with a security trade-off
 

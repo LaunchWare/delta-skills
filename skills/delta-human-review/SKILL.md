@@ -20,7 +20,7 @@ Gets a person through a PR in the order it was built, so they can connect the do
 
 ### Identify the PR
 
-The user names the PR by number, URL or branch, or ask. Read its description, commits and diff, and find its story in `docs/changes/<id>/design.md`: the acceptance criteria are the map the guide follows.
+The user names the PR by number, URL or branch, or ask. Read its description, commits and diff, and find its story in `docs/changes/<id>/design.md`: the acceptance criteria are the map the guide follows. A direct change has no story; its acceptance criteria are in the description.
 
 Check the description's Review focus for the `Agent review:` line. If it is missing, no agent review is recorded: tell the user, and say so at the top of any guide. The review goes ahead either way.
 
