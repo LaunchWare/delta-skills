@@ -1,6 +1,6 @@
 # Installed with the skills CLI, Not as a Dependency
 
-| Status        | proposed     |
+| Status        | accepted     |
 | :------------ | :----------- |
 | Date          | 2026-12-18   |
 | Change        | first-skills |
