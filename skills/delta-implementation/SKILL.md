@@ -14,6 +14,7 @@ Builds one story as one PR a reviewer can read in order: ordered commits, each o
 ### Optional
 
 - **`gh`, authenticated**: check with `gh auth status`. Used to open the PR and read CI. If absent, push the branch, print the description, and leave the PR to the user. Mention this once.
+- **The repository's end-to-end tool**, whichever it is. Used to capture what a PR changes on screen. If absent, run the app and capture it another way, or say in the PR that nothing was captured.
 - **Plannotator**: check with `command -v plannotator`. Used to review the plan. If absent, print the plan inline and ask for changes in chat. Mention this once.
 
 ## Templates
@@ -46,6 +47,7 @@ Read every file you expect to change, and its neighbors, before planning. Ask th
 - **The commits, in order.** Prefactoring first, then the thinnest path that proves the story end to end, then each edge case or error path. For each: the behavior it adds, its tests, the doc lines it changes, and the acceptance criteria it meets. A commit is a vertical unit of work, never a layer or a phase: no commit that is only tests, only docs or only a schema.
 - **The size:** an estimate of changed source lines, not counting tests, docs, lockfiles or generated files ([REFERENCE.md](REFERENCE.md#counting-changed-lines)).
 - **Risks:** what could break, and what the plan leaves out.
+- **The capture,** when the story has a visible outcome: the screen or flow the PR will show, and whether as screenshots or a video.
 
 **Over the budget.** If the estimate is over 600 changed source lines, do not build. Propose splitting the story in `design.md` along behavior, the thinnest end-to-end story first, each part with its own acceptance criteria and estimate. Once the user agrees, write the split into `design.md` and its tracker items, and plan the first part.
 
@@ -76,11 +78,20 @@ For a direct change, check instead that the capability spec says what the PR doe
 
 A PR that changes no behavior says "No behavior change" in its description instead.
 
+### Capture the visible outcome
+
+When the PR changes what a user sees, show it in the description. Skip this for a PR with no visible outcome. Once the gates pass, and before opening the PR ([REFERENCE.md](REFERENCE.md#capturing-the-visible-outcome)):
+
+- **Capture the real build,** never a mockup, with the repository's own end-to-end tool, in the state the story's test checks.
+- **Screenshots by default,** one per outcome. Use a short video only when the outcome is motion or takes several steps.
+- **Before and after** when the PR changes something that was already on screen; only after when it is new.
+- **Fixture data only.** Look at every capture before it is uploaded: it shows what its caption says, and no real user data or secrets.
+
 ### Open the PR
 
-Run every gate on the whole branch. Push it and open the PR with a description from `templates/pull-request.md`: what and why, the reading guide (one line per commit, saying what the reviewer learns from it), the proof, and the review focus. Keep it short; it is read before the diff, and the commits carry the detail. A direct change uses the template's direct-change opening and lists its acceptance criteria in What and why; it links and closes a tracker item if one exists, and creates none.
+Run every gate on the whole branch. Push it and open the PR with a description from `templates/pull-request.md`: what and why, the reading guide (one line per commit, saying what the reviewer learns from it), the proof, and the review focus. Attach the captures inline in the Proof section, each with a caption or alt text saying what to notice. Keep it short; it is read before the diff, and the commits carry the detail. A direct change uses the template's direct-change opening and lists its acceptance criteria in What and why; it links and closes a tracker item if one exists, and creates none.
 
-When CI finishes, read its result. If it produced screenshots, e2e recordings or traces, add their links to the Proof section; put a screenshot inline only where it shows the story's user-facing outcome. A CI failure is fixed with a new commit.
+When CI finishes, read its result. If it published recordings or traces that add to the proof, link them in the Proof section. A CI failure is fixed with a new commit.
 
 ### Address review findings
 
@@ -90,8 +101,8 @@ When the user brings findings on an open PR, from an agent review or a person's,
 - **Accept as a risk:** one line in the description's Review focus, saying what the finding is and why it stays.
 - **Dismiss:** nothing to record.
 
-When the findings came from an agent review, add or keep the `Agent review:` line in Review focus, saying it ran and its findings are addressed. Run the gates again and push.
+When the findings came from an agent review, add or keep the `Agent review:` line in Review focus, saying it ran and its findings are addressed. Run the gates again and push. If a fix changed what a capture shows, capture it again and replace it in the description.
 
 ### Finish
 
-Report the PR, the criteria it ticked and any left open, and anything the build changed from the plan. The next stage in the lifecycle is `delta-agent-review`; name it, and do not run it.
+Report the PR, the criteria it ticked and any left open, any capture left out or not uploaded, and anything the build changed from the plan. The next stage in the lifecycle is `delta-agent-review`; name it, and do not run it.
