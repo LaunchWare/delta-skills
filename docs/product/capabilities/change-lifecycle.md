@@ -125,3 +125,25 @@ A behavior change SHALL skip the change folder, as a direct change, only when ev
 - **Given** a request whose behavior is still open to debate
 - **When** `delta-implementation` checks it
 - **Then** it names the item that failed and hands off to `delta-requirements`
+
+### Requirement: PRs Show Their Visible Outcome
+
+When a PR changes what a user sees, `delta-implementation` SHALL capture the built behavior with the repository's own end-to-end tool, whichever it is, and attach the capture inline in the PR description: screenshots, before and after when an existing screen changes, or a short video for motion or a flow of several steps. It SHALL capture fixture data only, and SHALL NOT commit captures or upload them to a third-party host. When it cannot capture or attach one, it SHALL say so. When a later fix changes what a capture shows, it SHALL replace the capture.
+
+#### Scenario: A fix to an existing screen
+
+- **Given** a story that changes the layout of an existing screen
+- **When** `delta-implementation` opens its PR
+- **Then** the Proof section shows a before and an after screenshot, taken with the same data and window size
+
+#### Scenario: No way to upload
+
+- **Given** a capture and a code host with no way to upload it from the command line
+- **When** `delta-implementation` opens the PR
+- **Then** it gives the user the files and where they go, and says the PR lacks them
+
+#### Scenario: Nothing to see
+
+- **Given** a story with no visible outcome
+- **When** `delta-implementation` opens its PR
+- **Then** the description has no capture

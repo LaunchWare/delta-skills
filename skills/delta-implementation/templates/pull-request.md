@@ -14,7 +14,7 @@ One or two sentences: the behavior this PR adds or fixes, and the acceptance cri
 ## Proof
 
 - The tests and checks run, and their result.
-- Screenshots or e2e recordings, linked once CI has produced them, where the story has a visible outcome.
+- Where the story has a visible outcome: screenshots inline, before and after if it changes an existing screen, or a short video for motion or a flow of several steps.
 
 ## Review focus
 

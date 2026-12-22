@@ -59,6 +59,24 @@ A direct PR's doc lines:
 - **The changelog:** one entry in `CHANGELOG.md` under `## [Unreleased]`, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) section it belongs to (Added, Changed, Deprecated, Removed, Fixed, Security), in the user's terms. Create the file, with its Keep a Changelog header, if it does not exist.
 - **A decision record,** `accepted` once the user agrees in the plan, when the change makes a choice between alternatives or crosses a security or privacy boundary: the trade-off and what was ruled out.
 
+## Capturing the visible outcome
+
+**Find the tool.** Use the end-to-end tool the quality gates found, through its own screenshot and video support: Playwright, Cypress, Selenium or Capybara in a browser, Maestro, Detox or XCUITest on a device, a terminal recorder for a CLI. Read its documentation for the options rather than guessing them. Do not add a tool or a dependency to the repository to get a capture.
+
+**Take the capture:**
+
+- Reach the state the way the story's test does: the same fixture data, the same fixed clock, the same steps. Check the outcome is on screen before capturing it.
+- Take before and after with the same data, window size and theme, so the only difference is the change. The before comes from the default branch, in a separate checkout or worktree, never by switching the branch being worked on. A capture taken before the first commit, with the code unchanged, also serves.
+- Capture the smallest window that shows the outcome in context. Add a phone-sized one only when the layout differs there.
+- Keep a video under about 30 seconds.
+- Write captures, and any script made only to take them, outside the repository. Never commit them. Stop any server started for them.
+
+**Attach it.** The image has to render for whoever can read the PR, including in a private repository:
+
+- **GitHub:** `gh pr create` and `gh pr edit` take `--attach <file>` in recent versions; check `--help`. A reference in the body, such as `![alt](./after.png)`, is rewritten to the uploaded file.
+- **Another host, or a `gh` without `--attach`:** use the host's own upload if it has one.
+- **No way to upload:** give the user the files' full paths and where each goes in the description, and say the PR lacks them. Never upload to a third-party image host, and never commit the files to a branch to get a URL.
+
 ## Counting changed lines
 
 The budget counts changed source lines: added plus deleted, not counting tests, docs, lockfiles and generated files. While planning, estimate from the code the story touches. On a branch, measure:
