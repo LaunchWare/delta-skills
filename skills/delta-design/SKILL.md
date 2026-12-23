@@ -51,7 +51,7 @@ Present the breakdown in build order: each story's type and title, its estimated
 - **Plannotator available:** write the breakdown to a file outside the repository and invoke the `plannotator-annotate` skill on it, then act on the annotations.
 - **Otherwise:** print it inline and ask for changes.
 
-Iterate until the user approves. Write no file before approval.
+Iterate until the user approves. A Plannotator approval counts as that approval even when it arrives as a global comment (such as "approve"): proceed without asking again in chat. Write no file before approval.
 
 ### Write
 

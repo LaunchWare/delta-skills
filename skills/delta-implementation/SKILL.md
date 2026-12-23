@@ -54,7 +54,7 @@ Read every file you expect to change, and its neighbors, before planning. Ask th
 - **Plannotator available:** write the plan to a file outside the repository and invoke the `plannotator-annotate` skill on it, then act on the annotations.
 - **Otherwise:** print it inline and ask for changes.
 
-Write no code before the user approves the plan.
+Write no code before the user approves the plan. A Plannotator approval counts as that approval even when it arrives as a global comment (such as "approve"): proceed without asking again in chat.
 
 ### Build, one commit at a time
 

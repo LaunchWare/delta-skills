@@ -45,7 +45,7 @@ Write the proposal to a file outside the repository (a temporary directory), usi
 - **Plannotator available:** invoke the `plannotator-annotate` skill on the proposal file and act on the annotations that come back.
 - **Otherwise:** print the proposal inline and ask for changes.
 
-Revise and re-present until the user approves. Do not write any file in the repository before approval. The questions in the proposal's "Decisions for you" section must all be answered.
+Revise and re-present until the user approves. A Plannotator approval counts as that approval even when it arrives as a global comment (such as "approve"): proceed without asking again in chat. Do not write any file in the repository before approval. The questions in the proposal's "Decisions for you" section must all be answered.
 
 ### Write
 
