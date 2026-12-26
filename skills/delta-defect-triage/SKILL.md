@@ -75,4 +75,4 @@ Say what the capability spec requires, and use it to choose the next skill with 
 
 Look for the same fault elsewhere in the code, and search the tracker again in the cause's words: the failing function, the error, the frame. Then show the user the diagnosis, the tracker item's text ([REFERENCE.md](REFERENCE.md#the-tracker-item)), any item that might be the same bug, and the route, and wait. Revise until they agree.
 
-Once they do, update the item the user named, or create one if they named none; never file a second item for the same bug. Remove the temporary worktrees and logging, and stop anything you started. Finish by reporting the item, the confidence, and what remains unproven, and name the next skill, usually `delta-implementation`. Do not run it.
+Once they do, update the item the user named or confirmed as the same bug, reopening it if it is closed; otherwise create one. Never file a second item for the same bug. Remove the temporary worktrees and logging, and stop anything you started. Finish by reporting the item, the confidence, and what remains unproven, and name the next skill, usually `delta-implementation`. Do not run it.

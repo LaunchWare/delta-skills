@@ -150,7 +150,7 @@ When a PR changes what a user sees, `delta-implementation` SHALL capture the bui
 
 ### Requirement: Bugs Are Diagnosed Before They Are Fixed
 
-`delta-defect-triage` SHALL investigate a reported bug with the evidence sources available to it, requiring no particular product, and SHALL state its cause as confirmed, probable or unknown. It SHALL call a cause confirmed only when the bug reproduces on demand and every link from trigger to symptom has evidence. It SHALL change nothing on a live system, and SHALL NOT read a production database unless `AGENTS.md` explicitly allows it. When users are being hurt, it SHALL recommend a code mitigation before looking for the cause, and build none. It SHALL compare the behavior with the capability spec to choose the next skill, and SHALL wait for the user's agreement before writing the tracker item and handing off.
+`delta-defect-triage` SHALL investigate a reported bug with the evidence sources available to it, requiring no particular product, and SHALL state its cause as confirmed, probable or unknown. It SHALL call a cause confirmed only when the bug reproduces on demand and every link from trigger to symptom has evidence. It SHALL change nothing on a live system, and SHALL NOT read a production database unless `AGENTS.md` explicitly allows it. When users are being hurt, it SHALL recommend a code mitigation before looking for the cause, and build none. It SHALL compare the behavior with the capability spec to choose the next skill, and SHALL wait for the user's agreement before writing the tracker item and handing off. It SHALL search the tracker for the same bug, open or closed, at intake and again before filing, SHALL ask the user when an existing item might match, and SHALL NOT file a second item for the same bug.
 
 #### Scenario: Code that breaks a requirement
 
@@ -175,3 +175,9 @@ When a PR changes what a user sees, `delta-implementation` SHALL capture the bui
 - **Given** a report of behavior that matches its requirement
 - **When** the skill compares it with the spec
 - **Then** it reports that the code does what the spec says, and names `delta-requirements` if the user wants it changed
+
+#### Scenario: A bug that was fixed before
+
+- **Given** a closed tracker item for the same bug
+- **When** the user agrees it matches and agrees to the diagnosis
+- **Then** the skill comments the diagnosis on that item and reopens it, and files no new item
