@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `delta-defect-triage` investigates a bug with whatever telemetry is connected, recommends a mitigation, reproduces it, and hands a diagnosis with a stated confidence to `delta-implementation` or `delta-requirements`. Version 0.8.0 of the standard adds it to the lifecycle, and lets a bug's tracker item hold its diagnosis.
 - `delta-implementation` shows a PR's visible outcome in its description, with screenshots or a short video captured by the repository's own end-to-end tool.
 
 ### Changed

@@ -38,4 +38,6 @@ None recorded.
 - **Decision:** an architecture decision record in `docs/decisions/`, with a status of proposed, accepted or superseded.
 - **Direct change:** a small behavior change shipped as one PR that edits the living docs itself, with no change folder. _Avoid:_ small change, quick fix, fast path.
 - **Story:** a user story, bug or chore in a change's design, which ships as one PR. _Avoid:_ slice, ticket, task.
+- **Diagnosis:** what `delta-defect-triage` finds about a bug: its impact, how to reproduce it, and its cause, stated as confirmed, probable or unknown.
+- **Mitigation:** a change that reduces a bug's harm before its cause is known. _Avoid:_ fix, for anything that leaves the cause in place.
 - **Verb:** a unit of SDLC work delta-v, LaunchWare's proprietary software factory, performs, such as `plan` or `review`.

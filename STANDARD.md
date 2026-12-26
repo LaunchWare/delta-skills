@@ -1,6 +1,6 @@
 # The Delta Documentation Standard
 
-Version 0.7.0 (draft, 2026-12-18)
+Version 0.8.0 (draft, 2026-12-26)
 
 A convention for keeping a repository's documentation true as the software changes. It is plain markdown in the repository, needs no tool to adopt, and works on existing codebases. The `delta-*` skills in this repository carry it out.
 
@@ -30,6 +30,8 @@ flowchart LR
   D4 -->|updates in each PR| L
   D7 -->|merges spec-changes.md| L
   A[delta-audit<br/>periodically] --> L
+  T[delta-defect-triage<br/>when something breaks] -->|agreed fix| D4
+  T -->|needs agreement| D2
 ```
 
 | # | Skill | When | Produces |
@@ -48,6 +50,7 @@ Outside any change:
 | --- | --- | --- |
 | `delta-onboarding` | Once, to adopt the standard | The living layer, built from the code and any existing docs |
 | `delta-audit` | Periodically | Drift findings: places where the docs and the code disagree |
+| `delta-defect-triage` | Something is broken | A diagnosis with a stated confidence, in a tracker item, and the skill that takes it next |
 
 Refactors that change no behavior skip the change lifecycle. A small behavior change may skip it too, as a [direct change](#direct-changes): `delta-implementation` builds it from the request, with no change folder.
 
@@ -227,7 +230,7 @@ It is reviewed like any other PR, and the agent review reports a direct PR that 
 
 The repository is the source of truth. A tracker (GitHub Issues, Shortcut, Linear) only gets tracking items: a short summary and a link to `docs/changes/<id>/`, with one item per story, of the matching type, as sub-items when the tracker supports them. When the change is archived, `delta-archive` repoints those links at `docs/archive/YYYYMMDD-<id>/`.
 
-A tracker item MAY exist before its change folder, for work that still needs shaping: an open question, a gap someone noticed, a fix not yet specified. It holds a short statement of the problem and nothing the change will later decide. When `delta-requirements` creates the change folder, it links the item to it, and from then on the item follows the rules above.
+A tracker item MAY exist before its change folder, for work that still needs shaping: an open question, a gap someone noticed, a fix not yet specified. It holds a short statement of the problem and nothing the change will later decide. A bug's item MAY also hold its diagnosis: the impact, how to reproduce it, the cause with its confidence, and the evidence. When `delta-requirements` creates the change folder, it links the item to it, and from then on the item follows the rules above.
 
 The tracker is inferred: a GitHub remote means GitHub Issues. Any other tracker is named in the documentation section of `AGENTS.md`. With no tracker, the skills print the summaries and links instead.
 

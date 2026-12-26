@@ -147,3 +147,31 @@ When a PR changes what a user sees, `delta-implementation` SHALL capture the bui
 - **Given** a story with no visible outcome
 - **When** `delta-implementation` opens its PR
 - **Then** the description has no capture
+
+### Requirement: Bugs Are Diagnosed Before They Are Fixed
+
+`delta-defect-triage` SHALL investigate a reported bug with the evidence sources available to it, requiring no particular product, and SHALL state its cause as confirmed, probable or unknown. It SHALL call a cause confirmed only when the bug reproduces on demand and every link from trigger to symptom has evidence. It SHALL change nothing on a live system, and SHALL NOT read a production database unless `AGENTS.md` explicitly allows it. When users are being hurt, it SHALL recommend a code mitigation before looking for the cause, and build none. It SHALL compare the behavior with the capability spec to choose the next skill, and SHALL wait for the user's agreement before writing the tracker item and handing off.
+
+#### Scenario: Code that breaks a requirement
+
+- **Given** a bug that reproduces on demand and breaks a requirement no open change edits
+- **When** the user agrees to the diagnosis
+- **Then** the tracker item holds the reproduction and the confirmed cause, and the skill names `delta-implementation` as the next step
+
+#### Scenario: A bug that will not reproduce
+
+- **Given** a bug seen only in telemetry
+- **When** attempts to reproduce it fail
+- **Then** its cause is stated as probable or unknown, with the missing evidence and the probes that would supply it, and no permanent fix is presented as certain
+
+#### Scenario: Users are being hurt now
+
+- **Given** errors that began with a recent merge and are growing
+- **When** the skill has judged the impact
+- **Then** it recommends a mitigation, such as reverting the merge, with its cost and how to undo it, and waits for the user
+
+#### Scenario: Behavior the spec asks for
+
+- **Given** a report of behavior that matches its requirement
+- **When** the skill compares it with the spec
+- **Then** it reports that the code does what the spec says, and names `delta-requirements` if the user wants it changed
