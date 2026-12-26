@@ -1,6 +1,6 @@
 # Change Lifecycle
 
-The `delta-*` skills that take a change from a shaped problem to an archived record, each doing one stage and handing off to the next.
+The `delta-*` skills that take a change from a shaped problem or a diagnosed bug to an archived record, each doing one stage and handing off to the next.
 
 ## Requirements
 

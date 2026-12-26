@@ -31,9 +31,9 @@ PRDs and design docs are written to build something, then left to rot while agen
 | 5   | `delta-agent-review`   | `pr-review`                              |
 | 6   | `delta-human-review`   | (new)                                    |
 | 7   | `delta-archive`        | (new)                                    |
+|     | `delta-defect-triage`  | (new), when something breaks             |
 |     | `delta-onboarding`     | (new), once per repository               |
 |     | `delta-audit`          | the drift part of `improve-architecture` |
-|     | `delta-defect-triage`  | (new), when something breaks             |
 
 ## Relationship to delta-v
 

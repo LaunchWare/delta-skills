@@ -30,8 +30,10 @@ flowchart LR
   D4 -->|updates in each PR| L
   D7 -->|merges spec-changes.md| L
   A[delta-audit<br/>periodically] --> L
-  T[delta-defect-triage<br/>when something breaks] -->|agreed fix| D4
+  T[delta-defect-triage<br/>when something breaks] -->|agreed fix or probe| D4
   T -->|needs agreement| D2
+  T -->|bug story in an open change| D3
+  T -.->|cause outside the repository| X[its owner]
 ```
 
 | # | Skill | When | Produces |
@@ -44,13 +46,14 @@ flowchart LR
 | 6 | `delta-human-review` | The agent findings are addressed | A reading guide for a person's review |
 | 7 | `delta-archive` | The last story has merged | Specs merged, ADRs accepted, a changelog entry, the folder archived |
 
+A bug enters the lifecycle through `delta-defect-triage`, when something is broken. It produces a diagnosis with a stated confidence, in a tracker item, and hands it to step 2, 3 or 4: a mitigation, a probe and a fix are all changes.
+
 Outside any change:
 
 | Skill | When | Produces |
 | --- | --- | --- |
 | `delta-onboarding` | Once, to adopt the standard | The living layer, built from the code and any existing docs |
 | `delta-audit` | Periodically | Drift findings: places where the docs and the code disagree |
-| `delta-defect-triage` | Something is broken | A diagnosis with a stated confidence, in a tracker item, and the skill that takes it next |
 
 Refactors and probes that change no behavior skip the change lifecycle. A probe is temporary logging or a metric, added to diagnose a bug and removed once it reports; its PR links the bug's tracker item and leaves it open. A small behavior change may skip it too, as a [direct change](#direct-changes): `delta-implementation` builds it from the request, with no change folder.
 
