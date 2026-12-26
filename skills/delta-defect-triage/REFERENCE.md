@@ -109,7 +109,7 @@ A bug's item holds the problem and the evidence for its cause. It proposes no de
 Before showing it, check that:
 
 - Every claim has evidence, and inferences are marked as such.
-- It contains no personal data, secrets or raw payloads. In a public repository, it also contains no internal links, and a security vulnerability is reported privately, never in a public item.
+- It contains no personal data, secrets or raw payloads, and in a public repository no internal links or exploit detail ([SKILL.md](SKILL.md#limits)). A security vulnerability gets no item at all.
 - Someone who was not here could reproduce the bug from it.
 
 On GitHub, confirm the target with `gh repo view --json nameWithOwner`; in a fork, ask first. Search with `gh issue list --state all --search "<words>"`. For an existing item, add the diagnosis as a comment (`gh issue comment <number> --body-file <file>`) and leave the reporter's words as they are. A closed item for the same bug is a regression: comment on it and reopen it (`gh issue reopen <number>`) rather than filing a new one. Otherwise use `gh issue create --title "<the wrong behavior>" --label bug --body-file <file>`, leaving out `--label` if the repository has no such label.
