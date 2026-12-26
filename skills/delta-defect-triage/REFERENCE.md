@@ -47,7 +47,7 @@ Only code mitigations are recommended for a skill to build. Match the mitigation
 
 If the team could act faster on the live system, such as rolling back a deploy or turning off a flag, say that the option exists and leave it to them and their own procedure. Never run it.
 
-If no mitigation is safer than the bug, say so. Never invent a new degraded mode in the middle of an incident.
+A revert of a merged PR ships as a direct change without the checklist; the other mitigations must pass it. If no mitigation is safer than the bug, say so. Never invent a new degraded mode in the middle of an incident.
 
 ## Reproducing
 
@@ -78,7 +78,7 @@ Use the first row that fits:
 | The cause is outside the repository: a provider, infrastructure, one user's data | The owner, with the evidence. If the code should have tolerated it, continue down the table for that part |
 | The fix edits a requirement an open change's `spec-changes.md` modifies, removes or renames | A `### Bug:` story in that change's `design.md`, through `delta-design` |
 | The expected behavior is open to debate, or the fix needs a contract, a migration, more than one capability spec or more than one PR | `delta-requirements` |
-| The cause is probable or unknown | `delta-implementation`, for the probes only. Triage resumes when they report |
+| The cause is probable or unknown | `delta-implementation`, for the probes only, as a PR with no behavior change. Triage resumes when they report |
 | The code breaks a requirement | `delta-implementation`, as a direct change |
 | The spec is silent, and the expected behavior is not in doubt | `delta-implementation`, as a direct change that adds the requirement or scenario |
 

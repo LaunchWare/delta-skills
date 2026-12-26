@@ -52,7 +52,7 @@ Outside any change:
 | `delta-audit` | Periodically | Drift findings: places where the docs and the code disagree |
 | `delta-defect-triage` | Something is broken | A diagnosis with a stated confidence, in a tracker item, and the skill that takes it next |
 
-Refactors that change no behavior skip the change lifecycle. A small behavior change may skip it too, as a [direct change](#direct-changes): `delta-implementation` builds it from the request, with no change folder.
+Refactors and probes that change no behavior skip the change lifecycle. A probe is temporary logging or a metric, added to diagnose a bug and removed once it reports; its PR links the bug's tracker item and leaves it open. A small behavior change may skip it too, as a [direct change](#direct-changes): `delta-implementation` builds it from the request, with no change folder.
 
 ## Two layers
 
@@ -223,6 +223,8 @@ When in doubt, open a change. A direct PR:
 - States its acceptance criteria in its description, from `templates/pull-request.md`.
 - Adds a decision record when it makes a choice between alternatives, or crosses a security or privacy boundary, saying what the trade-off is. With no archive step to settle it, the record is `accepted`, agreed when the plan is.
 - Links and closes a tracker item if one exists, and creates none.
+
+A revert of a merged PR ships as a direct change whatever the checklist says, since it returns the docs to a state a review already accepted. It reverts the PR's doc lines with its code, unticks the story's acceptance criteria in `design.md` if the PR was a story, and adds a changelog entry.
 
 It is reviewed like any other PR, and the agent review reports a direct PR that fails the checklist.
 

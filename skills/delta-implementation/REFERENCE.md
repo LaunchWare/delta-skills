@@ -53,6 +53,8 @@ A request that names no story may ship as a direct change: one PR that edits the
 4. **No agreement needed first.** The request states the behavior; nothing in it is still open to debate.
 5. **No requirement an open change also edits.** For each requirement the change edits, search `docs/changes/*/spec-changes.md` for a MODIFIED, REMOVED or RENAMED entry with its name. A match makes the work a story in that change. Adding a requirement is fine.
 
+**A revert of a merged PR** ships as a direct change whatever the checklist says, since it returns the docs to a state a review already accepted. It reverts the PR's doc lines with its code, unticks the story's acceptance criteria in `design.md` if the PR was a story, and adds a changelog entry under Removed or Fixed.
+
 A direct PR's doc lines:
 
 - **The spec:** edit the requirement in `docs/product/capabilities/<name>.md` directly, or add one at the end of its `## Requirements` section, with at least one scenario.

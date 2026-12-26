@@ -106,7 +106,7 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 
 ### Requirement: Direct Changes
 
-A behavior change SHALL skip the change folder, as a direct change, only when every item holds: it ships as one PR within the story size budget; it changes at most one capability spec and adds or removes no capability; it touches no contract or migration; the behavior needs no agreement before it is built; and it edits no requirement that an open change's `spec-changes.md` modifies, removes or renames. When in doubt, it SHALL open a change. A direct PR SHALL edit the capability spec, add a `CHANGELOG.md` entry, state its acceptance criteria in its description, and add a decision record when it makes a choice or crosses a security or privacy boundary. `delta-implementation` SHALL check a request that names no story against these items before planning it, and `delta-agent-review` SHALL report a direct PR that fails them.
+A behavior change SHALL skip the change folder, as a direct change, only when every item holds: it ships as one PR within the story size budget; it changes at most one capability spec and adds or removes no capability; it touches no contract or migration; the behavior needs no agreement before it is built; and it edits no requirement that an open change's `spec-changes.md` modifies, removes or renames. When in doubt, it SHALL open a change. A direct PR SHALL edit the capability spec, add a `CHANGELOG.md` entry, state its acceptance criteria in its description, and add a decision record when it makes a choice or crosses a security or privacy boundary. A revert of a merged PR SHALL ship as a direct change without these items, reverting the PR's doc lines with its code and unticking its story's acceptance criteria. `delta-implementation` SHALL check a request that names no story against these items before planning it, and `delta-agent-review` SHALL report a direct PR that fails them.
 
 #### Scenario: A small change with a security trade-off
 
@@ -125,6 +125,12 @@ A behavior change SHALL skip the change folder, as a direct change, only when ev
 - **Given** a request whose behavior is still open to debate
 - **When** `delta-implementation` checks it
 - **Then** it names the item that failed and hands off to `delta-requirements`
+
+#### Scenario: Reverting a story that broke production
+
+- **Given** a merged story PR of an open change that users are being hurt by
+- **When** the user asks `delta-implementation` to revert it
+- **Then** it builds the revert as a direct change without the checklist: the code and its doc lines reverted, the story's criteria unticked in `design.md`, and a changelog entry
 
 ### Requirement: PRs Show Their Visible Outcome
 

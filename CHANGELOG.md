@@ -13,4 +13,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `delta-implementation` builds a probe as a PR with no behavior change and a revert of a merged PR as a direct change without the checklist, and starts a diagnosed bug from its reproduction as the first failing test.
 - The review gates in `delta-design`, `delta-implementation` and `delta-onboarding` accept a Plannotator approval given as a global comment, and proceed without asking for approval again in chat.
