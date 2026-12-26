@@ -1,11 +1,11 @@
 # Tracker Items May Precede the Change
 
-| Status        | accepted                                     |
-| :------------ | :------------------------------------------- |
-| Date          | 2026-12-18                                   |
-| Change        | `first-skills`                               |
-| Supersedes    | `20261218-repository-is-the-source-of-truth` |
-| Superseded by | none                                         |
+| Status        | superseded                                         |
+| :------------ | :------------------------------------------------- |
+| Date          | 2026-12-18                                         |
+| Change        | `first-skills`                                     |
+| Supersedes    | `20261218-repository-is-the-source-of-truth`       |
+| Superseded by | `20261226-a-bugs-tracker-item-holds-its-diagnosis` |
 
 ## Context
 

@@ -28,4 +28,4 @@ The lifecycle had no way in for a bug whose cause is unknown. `delta-implementat
 - A fix starts from a reproduction and a cause with a stated confidence.
 - A mitigation passes through `delta-implementation`, including its direct-change checklist, so relief takes one more step.
 - Some bugs that only production data explains stay probable until a probe reports.
-- A tracker item for a bug holds more than a summary: the standard now allows its diagnosis there.
+- A tracker item for a bug holds more than a summary: its diagnosis, as [A Bug's Tracker Item Holds Its Diagnosis](20261226-a-bugs-tracker-item-holds-its-diagnosis.md) allows.
