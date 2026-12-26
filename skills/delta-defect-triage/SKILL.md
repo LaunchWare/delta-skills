@@ -40,7 +40,7 @@ List the evidence sources you found and the kinds you lack, and start the invest
 Establish from evidence how many are affected, how badly, whether it is growing, and whether data is being lost, corrupted or exposed. If users are being hurt now, mitigation comes before the cause:
 
 1. Note the time-limited evidence, such as expiring logs or the failing version, before anything changes it.
-2. Recommend the smallest code mitigation that fits the failure ([REFERENCE.md](REFERENCE.md#mitigations)), with what it costs, how to undo it, and the signal that will show it worked.
+2. Recommend the smallest code mitigation that fits the failure ([REFERENCE.md](REFERENCE.md#mitigations)), with what it costs, how to undo it, and the signal that will show it worked. If none is safer than the bug, say so.
 3. Pause. If the user takes it, `delta-implementation` builds it; name it, and do not run it. Continue the diagnosis when the user is ready: a mitigated bug is not a diagnosed one.
 
 If data or secrets may be exposed, say so at once and stop for the user, before any other step.
