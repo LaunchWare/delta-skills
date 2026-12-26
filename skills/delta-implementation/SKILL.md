@@ -34,6 +34,10 @@ Check the request against the standard's direct-change checklist ([REFERENCE.md]
 - **It fails:** do not build. Say which item failed. For an open change's requirement, propose the work as a story in that change; otherwise hand off to `delta-requirements`.
 - **It passes:** the request is the story. Read the capability spec it changes, the `accepted` decisions in the area and the code. The plan states the acceptance criteria, and names the decision record the change needs, if it makes a choice between alternatives or crosses a security or privacy boundary.
 
+Two requests skip the checklist. A **probe**, temporary logging or a metric to diagnose a bug, is a PR with no behavior change: no spec edit and no changelog entry, and it links the bug's tracker item and leaves it open. A **revert** of a merged PR is a direct change whatever the checklist says ([REFERENCE.md](REFERENCE.md#direct-changes)).
+
+When the request is a bug whose tracker item holds a diagnosis, read it, and plan its reproduction as the first failing test.
+
 Work on a new branch from the default branch, named as `AGENTS.md` says branches are named (for an issue, usually by its tracker id), or after the story if it says nothing.
 
 ### Find the quality gates

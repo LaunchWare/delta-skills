@@ -1,6 +1,6 @@
 # Change Lifecycle
 
-The `delta-*` skills that take a change from a shaped problem to an archived record, each doing one stage and handing off to the next.
+The `delta-*` skills that take a change from a shaped problem or a diagnosed bug to an archived record, each doing one stage and handing off to the next.
 
 ## Requirements
 
@@ -106,7 +106,7 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 
 ### Requirement: Direct Changes
 
-A behavior change SHALL skip the change folder, as a direct change, only when every item holds: it ships as one PR within the story size budget; it changes at most one capability spec and adds or removes no capability; it touches no contract or migration; the behavior needs no agreement before it is built; and it edits no requirement that an open change's `spec-changes.md` modifies, removes or renames. When in doubt, it SHALL open a change. A direct PR SHALL edit the capability spec, add a `CHANGELOG.md` entry, state its acceptance criteria in its description, and add a decision record when it makes a choice or crosses a security or privacy boundary. `delta-implementation` SHALL check a request that names no story against these items before planning it, and `delta-agent-review` SHALL report a direct PR that fails them.
+A behavior change SHALL skip the change folder, as a direct change, only when every item holds: it ships as one PR within the story size budget; it changes at most one capability spec and adds or removes no capability; it touches no contract or migration; the behavior needs no agreement before it is built; and it edits no requirement that an open change's `spec-changes.md` modifies, removes or renames. When in doubt, it SHALL open a change. A direct PR SHALL edit the capability spec, add a `CHANGELOG.md` entry, state its acceptance criteria in its description, and add a decision record when it makes a choice or crosses a security or privacy boundary. A revert of a merged PR SHALL ship as a direct change without these items, reverting the PR's doc lines with its code and unticking its story's acceptance criteria. `delta-implementation` SHALL check a request that names no story against these items before planning it, and `delta-agent-review` SHALL report a direct PR that fails them.
 
 #### Scenario: A small change with a security trade-off
 
@@ -125,6 +125,12 @@ A behavior change SHALL skip the change folder, as a direct change, only when ev
 - **Given** a request whose behavior is still open to debate
 - **When** `delta-implementation` checks it
 - **Then** it names the item that failed and hands off to `delta-requirements`
+
+#### Scenario: Reverting a story that broke production
+
+- **Given** a merged story PR of an open change that users are being hurt by
+- **When** the user asks `delta-implementation` to revert it
+- **Then** it builds the revert as a direct change without the checklist: the code and its doc lines reverted, the story's criteria unticked in `design.md`, and a changelog entry
 
 ### Requirement: PRs Show Their Visible Outcome
 
@@ -147,3 +153,37 @@ When a PR changes what a user sees, `delta-implementation` SHALL capture the bui
 - **Given** a story with no visible outcome
 - **When** `delta-implementation` opens its PR
 - **Then** the description has no capture
+
+### Requirement: Bugs Are Diagnosed Before They Are Fixed
+
+`delta-defect-triage` SHALL investigate a reported bug with the evidence sources available to it, requiring no particular product, and SHALL state its cause as confirmed, probable or unknown. It SHALL call a cause confirmed only when the bug reproduces on demand and every link from trigger to symptom has evidence. It SHALL change nothing on a live system, SHALL NOT read a production database unless `AGENTS.md` explicitly allows it, and SHALL NOT put a suspected security vulnerability in a tracker. When users are being hurt, it SHALL recommend a code mitigation, or say that none is safer than the bug, before looking for the cause, and build none. It SHALL compare the behavior with the capability spec to choose the next skill, and SHALL wait for the user's agreement before writing the tracker item and handing off. It SHALL search the tracker for the same bug, open or closed, at intake and again before filing, SHALL ask the user when an existing item might match, and SHALL NOT file a second item for the same bug.
+
+#### Scenario: Code that breaks a requirement
+
+- **Given** a bug that reproduces on demand and breaks a requirement no open change edits
+- **When** the user agrees to the diagnosis
+- **Then** the tracker item holds the reproduction and the confirmed cause, and the skill names `delta-implementation` as the next step
+
+#### Scenario: A bug that will not reproduce
+
+- **Given** a bug seen only in telemetry
+- **When** attempts to reproduce it fail
+- **Then** its cause is stated as probable or unknown, with the missing evidence and the probes that would supply it, and no permanent fix is presented as certain
+
+#### Scenario: Users are being hurt now
+
+- **Given** errors that began with a recent merge and are growing
+- **When** the skill has judged the impact
+- **Then** it recommends a mitigation, such as reverting the merge, with its cost and how to undo it, and waits for the user
+
+#### Scenario: Behavior the spec asks for
+
+- **Given** a report of behavior that matches its requirement
+- **When** the skill compares it with the spec
+- **Then** it reports that the code does what the spec says, and names `delta-requirements` if the user wants it changed
+
+#### Scenario: A bug that was fixed before
+
+- **Given** a closed tracker item for the same bug
+- **When** the user agrees it matches and agrees to the diagnosis
+- **Then** the skill comments the diagnosis on that item and reopens it, and files no new item

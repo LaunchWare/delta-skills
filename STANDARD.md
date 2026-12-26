@@ -1,6 +1,6 @@
 # The Delta Documentation Standard
 
-Version 0.7.0 (draft, 2026-12-18)
+Version 0.8.0 (draft, 2026-12-26)
 
 A convention for keeping a repository's documentation true as the software changes. It is plain markdown in the repository, needs no tool to adopt, and works on existing codebases. The `delta-*` skills in this repository carry it out.
 
@@ -30,6 +30,10 @@ flowchart LR
   D4 -->|updates in each PR| L
   D7 -->|merges spec-changes.md| L
   A[delta-audit<br/>periodically] --> L
+  T[delta-defect-triage<br/>when something breaks] -->|agreed fix or probe| D4
+  T -->|needs agreement| D2
+  T -->|bug story in an open change| D3
+  T -.->|cause outside the repository| X[its owner]
 ```
 
 | # | Skill | When | Produces |
@@ -42,6 +46,8 @@ flowchart LR
 | 6 | `delta-human-review` | The agent findings are addressed | A reading guide for a person's review |
 | 7 | `delta-archive` | The last story has merged | Specs merged, ADRs accepted, a changelog entry, the folder archived |
 
+A bug enters the lifecycle through `delta-defect-triage`, when something is broken. It produces a diagnosis with a stated confidence, in a tracker item, and hands it to step 2, 3 or 4: a mitigation, a probe and a fix are all changes.
+
 Outside any change:
 
 | Skill | When | Produces |
@@ -49,7 +55,7 @@ Outside any change:
 | `delta-onboarding` | Once, to adopt the standard | The living layer, built from the code and any existing docs |
 | `delta-audit` | Periodically | Drift findings: places where the docs and the code disagree |
 
-Refactors that change no behavior skip the change lifecycle. A small behavior change may skip it too, as a [direct change](#direct-changes): `delta-implementation` builds it from the request, with no change folder.
+Refactors and probes that change no behavior skip the change lifecycle. A probe is temporary logging or a metric, added to diagnose a bug and removed once it reports; its PR links the bug's tracker item and leaves it open. A small behavior change may skip it too, as a [direct change](#direct-changes): `delta-implementation` builds it from the request, with no change folder.
 
 ## Two layers
 
@@ -221,13 +227,15 @@ When in doubt, open a change. A direct PR:
 - Adds a decision record when it makes a choice between alternatives, or crosses a security or privacy boundary, saying what the trade-off is. With no archive step to settle it, the record is `accepted`, agreed when the plan is.
 - Links and closes a tracker item if one exists, and creates none.
 
+A revert of a merged PR ships as a direct change whatever the checklist says, since it returns the docs to a state a review already accepted. It reverts the PR's doc lines with its code, unticks the story's acceptance criteria in `design.md` if the PR was a story, and adds a changelog entry.
+
 It is reviewed like any other PR, and the agent review reports a direct PR that fails the checklist.
 
 ## Trackers
 
 The repository is the source of truth. A tracker (GitHub Issues, Shortcut, Linear) only gets tracking items: a short summary and a link to `docs/changes/<id>/`, with one item per story, of the matching type, as sub-items when the tracker supports them. When the change is archived, `delta-archive` repoints those links at `docs/archive/YYYYMMDD-<id>/`.
 
-A tracker item MAY exist before its change folder, for work that still needs shaping: an open question, a gap someone noticed, a fix not yet specified. It holds a short statement of the problem and nothing the change will later decide. When `delta-requirements` creates the change folder, it links the item to it, and from then on the item follows the rules above.
+A tracker item MAY exist before its change folder, for work that still needs shaping: an open question, a gap someone noticed, a fix not yet specified. It holds a short statement of the problem and nothing the change will later decide. A bug's item MAY also hold its diagnosis: the impact, how to reproduce it, the cause with its confidence, and the evidence. When `delta-requirements` creates the change folder, it links the item to it, and from then on the item follows the rules above.
 
 The tracker is inferred: a GitHub remote means GitHub Issues. Any other tracker is named in the documentation section of `AGENTS.md`. With no tracker, the skills print the summaries and links instead.
 

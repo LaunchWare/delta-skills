@@ -4,7 +4,7 @@ A documentation standard and the agent skills that carry it out, so a repository
 
 - **[STANDARD.md](STANDARD.md)** is the standard. Start with its first section, The lifecycle.
 - **[templates/](templates/)** holds a template for each document the standard defines.
-- **[skills/](skills/)** holds the `delta-*` skills. `delta-onboarding`, `delta-requirements`, `delta-design`, `delta-implementation`, `delta-agent-review` and `delta-human-review` are done; the rest are being built in the open change [first-skills](docs/changes/first-skills/prd.md).
+- **[skills/](skills/)** holds the `delta-*` skills. `delta-onboarding`, `delta-requirements`, `delta-design`, `delta-implementation`, `delta-agent-review`, `delta-human-review` and `delta-defect-triage` are done; the rest are being built in the open change [first-skills](docs/changes/first-skills/prd.md).
 
 ## Install
 
@@ -31,6 +31,7 @@ PRDs and design docs are written to build something, then left to rot while agen
 | 5   | `delta-agent-review`   | `pr-review`                              |
 | 6   | `delta-human-review`   | (new)                                    |
 | 7   | `delta-archive`        | (new)                                    |
+|     | `delta-defect-triage`  | (new), when something breaks             |
 |     | `delta-onboarding`     | (new), once per repository               |
 |     | `delta-audit`          | the drift part of `improve-architecture` |
 
