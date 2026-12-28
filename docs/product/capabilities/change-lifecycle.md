@@ -187,3 +187,25 @@ When a PR changes what a user sees, `delta-implementation` SHALL capture the bui
 - **Given** a closed tracker item for the same bug
 - **When** the user agrees it matches and agrees to the diagnosis
 - **Then** the skill comments the diagnosis on that item and reopens it, and files no new item
+
+### Requirement: Archive Brings the Living Layer Current
+
+`delta-archive` SHALL close a change in one PR: rescope away the stories the user drops, apply any spec changes not yet in the specs, accept the change's proposed decisions and delete the dropped ones, write `CHANGELOG.md` entries, and move the folder to `docs/archive/YYYYMMDD-<id>/`, repointing its tracker items there. Applying spec changes SHALL be idempotent. An entry whose requirement a PR outside the change edited after the change opened SHALL be reported and left unapplied.
+
+#### Scenario: Some entries were applied by story PRs
+
+- **Given** a change whose stories applied some of its spec changes
+- **When** `delta-archive` runs
+- **Then** it applies only the remaining entries and reports which ones they were
+
+#### Scenario: A direct change edited the same requirement
+
+- **Given** a MODIFIED entry for a requirement that a direct PR edited after the change opened
+- **When** `delta-archive` runs
+- **Then** it leaves the entry unapplied and reports the requirement and the PR, for the author to reconcile
+
+#### Scenario: A story is dropped
+
+- **Given** a change with a story that did not ship, which the user drops
+- **When** `delta-archive` runs
+- **Then** the story and what only it delivered come out of the change folder, the deferred work is recorded in the product overview, its tracker item is closed as not planned, and a proposed decision only it needed is deleted
