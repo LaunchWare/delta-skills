@@ -1,6 +1,6 @@
 ---
 name: delta-archive
-description: Step 7 of the Delta change lifecycle, after the change's last story passes delta-human-review and merges; the last step of a change. Closes a change in docs/changes/<id>/ in one PR: rescopes away any stories the user drops, applies the spec changes not yet in the specs and reports any a PR outside the change edited, accepts the change's proposed decisions, writes CHANGELOG.md entries, moves the folder to docs/archive/YYYYMMDD-<id>/ and repoints its tracker items there. Use when the user wants to archive, close, finish or wrap up a change, or says its last story has merged, in a repository that follows the Delta Documentation Standard.
+description: Step 7 of the Delta change lifecycle, after the change's last story passes delta-human-review and merges; the last step of a change. Closes a change in docs/changes/<id>/ in one PR. It rescopes away any stories the user drops, applies the spec changes not yet in the specs and reports any a PR outside the change edited, accepts the change's proposed decisions, writes CHANGELOG.md entries, moves the folder to docs/archive/YYYYMMDD-<id>/ and repoints its tracker items there. Use when the user wants to archive, close, finish or wrap up a change, or says its last story has merged, in a repository that follows the Delta Documentation Standard.
 ---
 
 # delta-archive
