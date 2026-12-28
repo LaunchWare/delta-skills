@@ -1,6 +1,6 @@
 # The Delta Documentation Standard
 
-Version 0.8.0 (draft, 2026-12-26)
+Version 0.9.0 (draft, 2026-12-28)
 
 A convention for keeping a repository's documentation true as the software changes. It is plain markdown in the repository, needs no tool to adopt, and works on existing codebases. The `delta-*` skills in this repository carry it out.
 
@@ -199,13 +199,14 @@ Each PR is reviewed twice. First an agent, in a context that did not build it, r
 
 ### Archiving
 
-When the last story merges, `delta-archive`:
+When the last story merges, `delta-archive`, in one PR:
 
-1. Applies any entries of `spec-changes.md` that are not yet in the specs, and reports them.
-2. Moves the change's `proposed` decisions to `accepted`, or to `superseded` if dropped.
-3. Writes `CHANGELOG.md` entries from `spec-changes.md`, under `## [Unreleased]`, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): an ADDED requirement under Added, MODIFIED and RENAMED under Changed, REMOVED under Removed.
-4. Moves the folder to `docs/archive/YYYYMMDD-<id>/`.
-5. Repoints the change's tracker items at the archived folder.
+1. Rescopes the change if the user drops a story that did not ship: the story comes out of `design.md`, and what only it delivered comes out of `prd.md` and `spec-changes.md`. The deferred work goes to the product overview, as a later version or a known limitation, and the story's tracker item is closed as not planned. The archive records what shipped.
+2. Applies any entries of `spec-changes.md` that are not yet in the specs, and reports them. An entry whose requirement a PR outside the change edited after the change opened is reported and left unapplied, for the author to reconcile.
+3. Moves the change's `proposed` decisions to `accepted`, and any record one of them supersedes to `superseded`. A proposed decision the user drops is deleted: it never took effect, and git keeps it.
+4. Writes `CHANGELOG.md` entries under `## [Unreleased]`, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): one bullet per behavior a user or operator notices, from `spec-changes.md` (an ADDED requirement under Added, MODIFIED and RENAMED under Changed, REMOVED under Removed) and from any story whose outcome a user or operator would notice.
+5. Moves the folder to `docs/archive/YYYYMMDD-<id>/`.
+6. Repoints the change's tracker items at the archived folder.
 
 Archived changes are never edited.
 
