@@ -23,7 +23,7 @@ Read the commits one by one as well as the whole diff: `git log --reverse -p <ba
 
 ### Security
 
-- Authentication and authorization: does new code sit behind the same checks as its neighbors?
+- Authentication and authorization: does new code sit behind the same checks as its neighbors, and does it enforce the access the design's Security and Privacy section states?
 - Untrusted input reaching a query, a shell, a file path, a template or a redirect without validation or escaping.
 - Secrets, tokens or keys in code, config, logs or fixtures.
 - New dependencies: are they maintained, and needed?
@@ -40,6 +40,7 @@ Read the commits one by one as well as the whole diff: `git log --reverse -p <ba
 - **Behavior the docs no longer describe:** from the diff, list the behaviors that changed; for each, find the spec requirement or architecture statement that describes it, and check it still does. Read the docs index first, then only the specs it points to.
 - **Spec changes not applied:** each `spec-changes.md` entry the story ships is in the specs, as the standard's Applying the changes section says.
 - **A direct change that does not qualify:** for a PR with no story that is not a revert of a merged PR, each item of the standard's direct-change checklist holds: one PR within the budget, at most one capability spec and none added or removed, no contract or migration, behavior settled before the build, and no requirement an open change's `spec-changes.md` modifies, removes or renames. A failed item is a finding that names it. Also check the PR edits the spec, adds its `CHANGELOG.md` entry under `## [Unreleased]`, and has the decision record a choice or a security or privacy trade-off calls for.
+- **Target Design:** the tables, interfaces, access rules and limits the PR builds match the Target Design in `design.md`, or the PR corrects it. A departure it does not record is a finding, because later stories build from it.
 - **Criteria:** each acceptance criterion the PR meets is ticked in `design.md`, and none it does not meet.
 - **The living layer's rules:** present tense, no history, no plans; a new decision is `proposed`, or `accepted` in a direct change; an existing record is not edited.
 - A PR whose description says "No behavior change" and that changes behavior is a finding.

@@ -15,6 +15,42 @@ Treat the open questions as a tree: each decision unlocks the ones that hang off
    Recommended: <your answer>
 ```
 
+## Target Design
+
+The test of a design: a reviewer can find a wrong table, a missing permission check or an unsafe rollout by reading it, and two people building from it would create the same tables and the same access rules. Depth follows risk: a new table holding members' files gets every topic in full, a changed label gets a sentence.
+
+| Topic | Include it when the change | It must answer |
+| :-- | :-- | :-- |
+| Components and Flow | adds a component, a job or an external service, or a request crosses three or more parts | What calls what, in which order, and what is stored at each step |
+| Data Model | adds or changes a table, column, file layout or stored format | Every new or changed column with its type and whether it can be empty; keys, uniqueness and checks; an index for each new query; what deleting each parent does; the migration and any backfill; the states a row moves through, what moves it and who may |
+| Interfaces | adds or changes a route, procedure, event, job or file others read | Who may call it, what it takes and returns, when it refuses, and whether existing callers keep working |
+| Security and Privacy | always | The questions below |
+| Failure and Concurrency | has a step that can fail halfway, run twice or race another | What the user sees, what is retried, what makes a repeat safe, and what is locked or unique |
+| Scale and Limits | stores or lists something that grows, or adds a job whose work grows with it | How many to expect and where that number comes from, what breaks first at ten times that, which lists are paged, and each limit enforced |
+| Rollout | needs an order, a flag, a backfill, new infrastructure or a client release | Deploy order, old clients, what to watch and how to turn it off |
+| Risks and Dependencies | rests on something unproven, or waits for another change, a decision or a person | How to find out early and the fallback; which stories wait, and for what |
+
+- **Diagram the data model** with a mermaid `erDiagram`: the new and changed tables with their columns, and the existing tables they join, by name only. The table under it holds what the diagram cannot show.
+- **Give numbers, not adjectives.** "Small enough to need no index" can't be checked; "up to 500 resources in a hub" can. An estimate is fine when it says what it rests on.
+- **Prove the riskiest part first.** A risk that could undo the design is tested by the first story it affects, or before the breakdown is approved.
+- **Leave out what lives elsewhere:** alternatives are in the decision records, how the change is tested is in the test seams and acceptance criteria, and screens and wording are in the PRD's mockups and the spec's scenarios.
+- **Say it once.** A durable decision is one line that points to the section with the detail. The behavior is in `spec-changes.md`; the design says how it is met.
+- **Durable detail only.** Name tables, columns, routes, procedures, roles, limits and queues. Leave out file and function names, and code beyond a schema or a contract.
+- **Follow the system that exists.** Where the design departs from how neighboring code does it, say so and why.
+
+### Security and privacy questions
+
+Answer each that applies, from the code and not from memory:
+
+- **Access:** for each operation, who may do it, who may not, and which server check enforces it? Can someone reach another organization's or person's data by changing an id? When access is taken away, what still works, and for how long?
+- **Untrusted input:** what is the limit on size, type and count, and who checks the content is what it claims to be? Where is it later shown, opened or run?
+- **Links and files:** who can open one, for how long, and what does a copied link give away?
+- **Sensitive data:** what personal data is stored, logged, sent to another service or put in a push or an email? How long is it kept, and what does deleting the account do to it?
+- **Abuse:** what could a signed-in person do repeatedly or at scale, and what stops them?
+- **Secrets and infrastructure:** what new permission or secret is needed, and is it the least that works?
+
+A risk left open is written down with the reason, and the user agrees to it.
+
 ## Decision records
 
 ### When a decision deserves a record

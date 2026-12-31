@@ -14,5 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `delta-design` writes a target design for every change, with the data model as a diagram, the interfaces, security and privacy, failure, scale, rollout and risks where they apply, and has it reviewed before breaking the work into stories. Version 0.10.0 of the standard requires the security and privacy section, and the tables a change adds or changes.
+- `delta-implementation` corrects the target design in the PR that departs from it, and `delta-agent-review` reports a departure the PR does not record.
 - `delta-implementation` builds a probe as a PR with no behavior change and a revert of a merged PR as a direct change without the checklist, and starts a diagnosed bug from its reproduction as the first failing test.
 - The review gates in `delta-design`, `delta-implementation` and `delta-onboarding` accept a Plannotator approval given as a global comment, and proceed without asking for approval again in chat.

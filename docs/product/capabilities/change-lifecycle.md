@@ -30,15 +30,37 @@ Each `delta-*` skill's description SHALL state its position in the lifecycle, an
 - **When** it finishes
 - **Then** it names `delta-implementation` as the next step
 
+### Requirement: Designs Are Detailed Enough to Review
+
+`delta-design` SHALL write a target design covering each topic the change touches (components and flow, data model, interfaces, failure and concurrency, scale and limits, rollout, risks and dependencies) and, for every change, security and privacy. It SHALL get the user's approval of the design before it presents the story breakdown.
+
+#### Scenario: A change that adds tables
+
+- **Given** a change that stores files members can open
+- **When** `delta-design` presents its design
+- **Then** it shows an entity relationship diagram, each new column, what deleting each parent does, and who may open a file and what enforces it
+
+#### Scenario: A change that opens nothing new
+
+- **Given** a change that only rewords messages
+- **When** `delta-design` presents its design
+- **Then** Security and Privacy says in one sentence that no access, input or data is new
+
 ### Requirement: Story PRs Update the Living Docs
 
-`delta-implementation` SHALL treat updating the living docs a story makes untrue as part of done, in the same PR as the code, and SHALL tick the story's acceptance criteria that the PR meets.
+`delta-implementation` SHALL treat updating the living docs a story makes untrue as part of done, in the same PR as the code, and SHALL tick the story's acceptance criteria that the PR meets. When the build departs from the target design, it SHALL correct the target design in the same PR.
 
 #### Scenario: A story changes behavior
 
 - **Given** a story that ships behavior described in `spec-changes.md`
 - **When** its PR is opened
 - **Then** the PR applies those entries to the capability specs
+
+#### Scenario: A story builds a different table
+
+- **Given** a target design in which a resource has one category
+- **When** a story builds resources with several
+- **Then** its PR changes the target design to match, and names the later stories that relied on it
 
 #### Scenario: A story meets its criteria
 

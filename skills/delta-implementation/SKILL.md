@@ -7,7 +7,7 @@ description: Step 4 of the Delta change lifecycle, after delta-design and before
 
 Builds one story as one PR a reviewer can read in order: ordered commits, each one behavior with its tests, its code and the doc lines that describe it, and a short description that says how to read them.
 
-**Write scope.** Code, tests, and the living docs the story makes untrue; for a direct change, also `CHANGELOG.md` and a new decision record when the change needs one. Inside the change folder, it ticks the story's acceptance criteria in `design.md` and edits `spec-changes.md` only where the build departed from it. It splits a story in `design.md` only with the user's agreement.
+**Write scope.** Code, tests, and the living docs the story makes untrue; for a direct change, also `CHANGELOG.md` and a new decision record when the change needs one. Inside the change folder, it ticks the story's acceptance criteria in `design.md` and edits `spec-changes.md` and the design's Target Design only where the build departed from them. It splits a story in `design.md` only with the user's agreement.
 
 ## Prerequisites
 
@@ -68,7 +68,7 @@ Follow the approved plan, commit by commit. Match the naming, error handling and
 - **Each commit carries its doc lines.** The living docs a commit makes untrue change in that commit, not in a docs commit at the end ([REFERENCE.md](REFERENCE.md#the-living-docs)): the `spec-changes.md` entries its behavior ships, applied to the capability specs; `docs/architecture/` if it changes the structure; a glossary term the story introduces; and a tick on each acceptance criterion in `design.md` it meets.
 - **Each commit passes the gates** before the next begins. Commit messages follow the repository's convention, read from its log.
 
-If the build forces a change to the plan, stop and say so before continuing. If what is built departs from `spec-changes.md`, edit the entry in the same commit so it describes what was built, and tell the user. If it would push the story over the budget, treat it as over the budget.
+If the build forces a change to the plan, stop and say so before continuing. If what is built departs from `spec-changes.md` or from the Target Design in `design.md`, edit it in the same commit so it describes what was built, name the later stories that relied on the old version, and tell the user. If it would push the story over the budget, treat it as over the budget.
 
 ### Check the docs are done
 

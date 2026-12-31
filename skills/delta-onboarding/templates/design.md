@@ -14,7 +14,72 @@ Decisions unlikely to change during implementation, which every story relies on.
 
 ## Target Design
 
-Only when the change alters the system's structure: the components, data layout, contracts or lifecycle as they will be once the change is built, and how they differ from the architecture overview today. Leave this section out when the structure does not change. When the change is archived, what was built is written into the architecture overview.
+The system as it will be once the change is built, in enough detail to review before any code is written. Start with how it differs from the architecture overview today, or say that the structure does not change. Then one section for each topic below that the change touches; leave out the others, except Security and Privacy, which every design has. A story whose build departs from this section corrects it in the same PR, because later stories rely on it. When the change is archived, what was built is written into the architecture overview.
+
+### Components and Flow
+
+The parts involved and how a request, job or event moves through them. A diagram when three or more parts take part.
+
+### Data Model
+
+```mermaid
+erDiagram
+  EXISTING_TABLE ||--o{ NEW_TABLE : "has"
+  NEW_TABLE {
+    text id PK
+    text existing_table_id FK
+    timestamp published_at "null until published"
+  }
+```
+
+| Table | Column | Type | Rules |
+| :-- | :-- | :-- | :-- |
+| `new_table` | `published_at` | timestamp, nullable | <what the diagram cannot show: defaults, uniqueness, checks> |
+
+- **Indexes:** each with the query it serves.
+- **Deletion:** what happens to these rows, and to anything stored outside the database, when each parent is deleted.
+- **Migration:** what happens to existing rows, and whether it is safe while the old version is still running.
+- **States:** when something moves through stages, each stage, what moves it to the next and who may do that. A `stateDiagram-v2` when there are three or more.
+
+### Interfaces
+
+| Operation | Who may call it | Takes | Returns | Refuses when |
+| :-- | :-- | :-- | :-- | :-- |
+| <route, procedure, event or job> | ... | ... | ... | ... |
+
+### Security and Privacy
+
+| Who | May | May not | Enforced by |
+| :-- | :-- | :-- | :-- |
+| <each role, and someone signed out> | ... | ... | <the check, on the server> |
+
+- **Untrusted input:** what comes from outside, and how it is limited and checked.
+- **Sensitive data:** what is stored, sent to others or logged, who can see it, and when it is deleted.
+- **Abuse:** what someone could do with this on purpose, and what stops them.
+- **Accepted risks:** what is left open, and why.
+
+A change that opens no new access, input or data says so in one sentence instead.
+
+### Failure and Concurrency
+
+What happens when each step fails, repeats or races another, and how it recovers.
+
+### Scale and Limits
+
+| What grows | Expected | At ten times that |
+| :-- | :-- | :-- |
+| <rows, files, members, messages> | <a number, and where it comes from> | <what still holds, and what breaks first> |
+
+Each list that needs paging, and each limit the system enforces.
+
+### Rollout
+
+The order things deploy in, flags, clients still on an old version, what to watch, and how to turn it off.
+
+### Risks and Dependencies
+
+- **<What could prove the design wrong>:** how to find out early, and the fallback.
+- **Needs <a story in another change, a decision, or something from a person>:** which part of this change waits for it.
 
 ## Stories
 
