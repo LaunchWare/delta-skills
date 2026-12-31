@@ -1,0 +1,13 @@
+{
+  "name": "delta-skills",
+  "description": "The delta-* skills that carry out the Delta Documentation Standard",
+  "owner": { "name": "LaunchWare" },
+  "plugins": [
+    {
+      "name": "delta-skills",
+      "source": "./",
+      "description": "The delta-* skills, from shaping a change to archiving it",
+      "strict": false
+    }
+  ]
+}

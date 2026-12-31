@@ -16,6 +16,14 @@ pnpm dlx skills add LaunchWare/delta-skills -g
 
 Leave out `-g` to install into the current project instead, and add `--skill <name>` to install one skill. Nothing requires the CLI: copying a directory from `skills/` into your harness's skills directory installs that skill just as well.
 
+In Claude, add the repository as a plugin marketplace instead. All eight skills install as one plugin, `delta-skills`, which follows `main` with no version to bump. In Claude Code:
+
+```text
+/plugin install delta-skills --marketplace LaunchWare/delta-skills
+```
+
+In Claude on the web, use "Add marketplace" with `LaunchWare/delta-skills`. Claude Code prefixes the skills with the plugin's name, as in `delta-skills:delta-design`.
+
 ## The idea in one paragraph
 
 PRDs and design docs are written to build something, then left to rot while agents keep reading them as truth. delta-skills separates the **living layer** (product overview, capability specs, architecture overview, decisions), which describes the system as it is now and is the only thing that must stay true, from **changes** (PRD, design, spec changes), which record intent and are archived when they ship. Every PR updates the living docs it makes untrue, and a lint catches it when that doesn't happen.
