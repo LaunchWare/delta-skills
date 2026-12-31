@@ -1,6 +1,6 @@
 # The Delta Documentation Standard
 
-Version 0.9.0 (draft, 2026-12-28)
+Version 0.10.0 (draft, 2026-12-31)
 
 A convention for keeping a repository's documentation true as the software changes. It is plain markdown in the repository, needs no tool to adopt, and works on existing codebases. The `delta-*` skills in this repository carry it out.
 
@@ -138,10 +138,12 @@ A change's id is a short slug, for example `saved-searches`. A tracker id, if th
 | File | Written by | Holds |
 | --- | --- | --- |
 | `prd.md` | `delta-requirements` | Why and what: goals, users, scope and non-scope, hypotheses, milestones |
-| `design.md` | `delta-design` | How: durable decisions, the target design where the structure changes, and the stories that deliver it |
+| `design.md` | `delta-design` | How: durable decisions, the target design, and the stories that deliver it |
 | `spec-changes.md` | `delta-requirements`, refined by `delta-design` | The exact edits this change makes to the capability specs |
 
 New decisions start as `proposed` records in `docs/decisions/`, linked from `design.md`.
+
+The **target design** describes the system as it will be, in enough detail to review before any code is written. It has a section for each of these topics the change touches: components and flow, data model, interfaces, failure and concurrency, scale and limits, rollout, and risks and dependencies. A change to stored data SHALL show the tables or formats it adds or changes, with an entity relationship diagram when it adds a table. Every design SHALL have a section on security and privacy: who may do what and where it is enforced, untrusted input, sensitive data and abuse, or one sentence saying the change opens nothing new.
 
 `design.md` breaks the work into **stories**, the same kinds of item a tracker holds, in the order they are built:
 
@@ -184,7 +186,7 @@ The living layer is updated **in the same PR as the code**, story by story:
 - A story PR that ships behavior applies the matching entries of `spec-changes.md` to the capability specs, and updates `docs/architecture/` if the structure changed.
 - A story PR ticks the acceptance criteria it meets in `design.md`, in the same PR. A criterion left unticked after it is met is a doc the PR made untrue.
 - `spec-changes.md` is not edited to record progress. Whether an entry is applied is read from the spec itself: ADDED and MODIFIED text present, REMOVED requirements absent.
-- If the build departs from the plan, update `spec-changes.md` in the same PR so it describes what was actually built.
+- If the build departs from the plan, update `spec-changes.md` and the target design in `design.md` in the same PR so they describe what was actually built. Later stories build from both.
 
 ### Story pull requests
 
